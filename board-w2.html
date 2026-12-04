@@ -3,15 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>Sales Board | Wallonie 2</title>
-
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
   margin: 0;
@@ -33,10 +29,7 @@ header h1 {
   letter-spacing: 2px;
 }
 
-header p {
-  margin: 8px 0;
-  opacity: .9;
-}
+header p { margin: 8px 0; opacity: .9; }
 
 .container {
   max-width: 1050px;
@@ -67,24 +60,11 @@ header p {
   border: 1px solid #ddd5f1;
 }
 
-.btn-manager {
-  background: #4423a0;
-  color: white;
-}
+.btn-manager { background: #4423a0; color: white; }
 
-.shop-title {
-  text-align: center;
-  margin-bottom: 22px;
-}
-
-.shop-title h2 {
-  margin-bottom: 8px;
-  font-size: 27px;
-}
-
-.shop-title p {
-  color: #777;
-}
+.shop-title { text-align: center; margin-bottom: 22px; }
+.shop-title h2 { margin-bottom: 8px; font-size: 27px; }
+.shop-title p { color: #777; }
 
 .periods {
   display: flex;
@@ -105,10 +85,7 @@ header p {
   color: #4423a0;
 }
 
-.period.active {
-  background: #4423a0;
-  color: white;
-}
+.period.active { background: #4423a0; color: white; }
 
 .kpi-grid {
   display: grid;
@@ -131,10 +108,45 @@ header p {
 }
 
 .kpi-score {
-  font-size: 32px;
-  font-weight: bold;
+  display: flex;
+  align-items: center;
+  gap: 5px;
   margin-bottom: 15px;
 }
+
+.kpi-score input {
+  width: 105px;
+  max-width: 45%;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: #28223b;
+  font-size: 32px;
+  font-weight: bold;
+  font-family: inherit;
+  padding: 3px 5px;
+  outline: none;
+  -moz-appearance: textfield;
+}
+
+.kpi-score input::-webkit-inner-spin-button,
+.kpi-score input::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.kpi-score input:hover {
+  background: #f5f1ff;
+  border-color: #ddd5f1;
+  cursor: text;
+}
+
+.kpi-score input:focus {
+  background: #f5f1ff;
+  border: 2px solid #7548d8;
+}
+
+.kpi-score input:disabled { opacity: .6; }
 
 .kpi-score span {
   font-size: 15px;
@@ -172,19 +184,13 @@ header p {
 }
 
 .projection strong {
+  display: block;
   font-size: 19px;
   color: #4423a0;
 }
 
-.projection .good {
-  color: #16825d;
-  font-weight: bold;
-}
-
-.projection .bad {
-  color: #c06b15;
-  font-weight: bold;
-}
+.projection .good { color: #16825d; font-weight: bold; }
+.projection .bad { color: #c06b15; font-weight: bold; }
 
 .kpi-actions {
   display: flex;
@@ -243,24 +249,10 @@ footer {
 }
 
 @media(max-width:600px) {
-  .navigation {
-    gap: 8px;
-  }
-
-  .btn {
-    padding: 10px;
-    font-size: 12px;
-  }
-
-  .period {
-    min-width: 65px;
-    font-size: 12px;
-    padding: 10px 5px;
-  }
-
-  header h1 {
-    font-size: 25px;
-  }
+  .navigation { gap: 8px; }
+  .btn { padding: 10px; font-size: 12px; }
+  .period { min-width: 65px; font-size: 12px; padding: 10px 5px; }
+  header h1 { font-size: 25px; }
 }
 </style>
 </head>
@@ -275,15 +267,8 @@ footer {
 <main class="container">
 
   <div class="navigation">
-
-    <a href="index.html" class="btn btn-light">
-      ← Retour aux shops
-    </a>
-
-    <a id="managerLink" class="btn btn-manager">
-      🔐 Manager
-    </a>
-
+    <a href="index.html" class="btn btn-light">← Retour aux shops</a>
+    <a id="managerLink" class="btn btn-manager">🔐 Manager</a>
   </div>
 
   <div class="shop-title">
@@ -294,69 +279,34 @@ footer {
   <div id="focusLabel" class="focus-label"></div>
 
   <div class="periods">
-
-    <button class="period active" data-period="day">
-      Jour
-    </button>
-
-    <button class="period" data-period="week">
-      Semaine
-    </button>
-
-    <button class="period" data-period="month">
-      Mois
-    </button>
-
-    <button class="period" data-period="quarter">
-      Trimestre
-    </button>
-
+    <button type="button" class="period active" data-period="day">Jour</button>
+    <button type="button" class="period" data-period="week">Semaine</button>
+    <button type="button" class="period" data-period="month">Mois</button>
+    <button type="button" class="period" data-period="quarter">Trimestre</button>
   </div>
 
   <div id="kpiGrid" class="kpi-grid"></div>
 
 </main>
 
-<footer>
-  Sales Board • Wallonie 2
-</footer>
+<footer>Sales Board • Wallonie 2</footer>
 
 <script>
-
 // ==========================================
-// CONFIGURATION SUPABASE
-// ==========================================
-
-const SUPABASE_URL =
-  "https://vhhxnnbqqbdcuddlfksu.supabase.co";
-
-const SUPABASE_KEY =
-  "sb_publishable_ZwIQxnRN7YFDIg5fhf2Ypg_LcyVDLE3";
-
-const db = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY
-);
-
-
-// ==========================================
-// CONFIGURATION SHOP
+// SUPABASE
 // ==========================================
 
-const params = new URLSearchParams(
-  window.location.search
-);
+const SUPABASE_URL = "https://vhhxnnbqqbdcuddlfksu.supabase.co";
+const SUPABASE_KEY = "sb_publishable_ZwIQxnRN7YFDIg5fhf2Ypg_LcyVDLE3";
 
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+const params = new URLSearchParams(window.location.search);
 const shopId = Number(params.get("shop"));
 
-const shopNameEl =
-  document.getElementById("shopName");
-
-const kpiGrid =
-  document.getElementById("kpiGrid");
-
-const focusLabel =
-  document.getElementById("focusLabel");
+const shopNameEl = document.getElementById("shopName");
+const kpiGrid = document.getElementById("kpiGrid");
+const focusLabel = document.getElementById("focusLabel");
 
 document.getElementById("managerLink").href =
   "manager-w2.html?shop=" + shopId;
@@ -369,13 +319,7 @@ let entries = [];
 let loading = false;
 let reloadPending = false;
 let changingScore = false;
-
 let lastDate = "";
-
-
-// ==========================================
-// OBJECTIFS COMMERCIAUX
-// ==========================================
 
 const MULTIPLIERS = {
   day: 1,
@@ -384,25 +328,17 @@ const MULTIPLIERS = {
   quarter: 75
 };
 
-
 // ==========================================
 // DATES BELGES
 // ==========================================
 
-// Les dates sont calculées dans le fuseau
-// horaire Europe/Brussels.
-
 function belgianDate(date = new Date()) {
-
-  const parts = new Intl.DateTimeFormat(
-    "en-CA",
-    {
-      timeZone: "Europe/Brussels",
-      year: "numeric",
-      month: "2-digit",
-      day: "2-digit"
-    }
-  ).formatToParts(date);
+  const parts = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Europe/Brussels",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit"
+  }).formatToParts(date);
 
   const values = {};
 
@@ -410,325 +346,162 @@ function belgianDate(date = new Date()) {
     values[part.type] = part.value;
   });
 
-  return (
-    values.year + "-" +
-    values.month + "-" +
-    values.day
-  );
-
+  return values.year + "-" + values.month + "-" + values.day;
 }
 
-
-// ==========================================
-// UTILITAIRES DATES
-// ==========================================
-
 function parseDate(key) {
-
-  const [year, month, day] =
-    key.split("-").map(Number);
-
-  return new Date(
-    Date.UTC(year, month - 1, day)
-  );
-
+  const [year, month, day] = key.split("-").map(Number);
+  return new Date(Date.UTC(year, month - 1, day));
 }
 
 function formatDate(date) {
-
   return date.toISOString().slice(0, 10);
-
 }
 
 function addDays(key, number) {
-
   const d = parseDate(key);
-
   d.setUTCDate(d.getUTCDate() + number);
-
   return formatDate(d);
-
 }
 
 function todayKey() {
-
   return belgianDate();
-
 }
 
-
 // ==========================================
-// DEBUT DES PERIODES
+// PERIODES
 // ==========================================
 
 function startOfPeriod(period) {
-
   const today = todayKey();
-
   const d = parseDate(today);
 
-  if (period === "day") {
-    return today;
-  }
+  if (period === "day") return today;
 
   if (period === "week") {
-
     const day = (d.getUTCDay() + 6) % 7;
-
     d.setUTCDate(d.getUTCDate() - day);
-
   }
 
   if (period === "month") {
-
     d.setUTCDate(1);
-
   }
 
   if (period === "quarter") {
-
-    d.setUTCMonth(
-      Math.floor(d.getUTCMonth() / 3) * 3,
-      1
-    );
-
+    d.setUTCMonth(Math.floor(d.getUTCMonth() / 3) * 3, 1);
   }
 
   return formatDate(d);
-
 }
 
-
-// ==========================================
-// FIN DES PERIODES
-// ==========================================
-
 function endOfPeriod(period) {
+  const start = parseDate(startOfPeriod(period));
 
-  const start = parseDate(
-    startOfPeriod(period)
-  );
-
-  if (period === "day") {
-
-    return formatDate(start);
-
-  }
+  if (period === "day") return formatDate(start);
 
   if (period === "week") {
-
-    start.setUTCDate(
-      start.getUTCDate() + 5
-    );
-
+    start.setUTCDate(start.getUTCDate() + 5);
   }
 
   if (period === "month") {
-
-    start.setUTCMonth(
-      start.getUTCMonth() + 1,
-      0
-    );
-
+    start.setUTCMonth(start.getUTCMonth() + 1, 0);
   }
 
   if (period === "quarter") {
-
-    start.setUTCMonth(
-      start.getUTCMonth() + 3,
-      0
-    );
-
+    start.setUTCMonth(start.getUTCMonth() + 3, 0);
   }
 
   return formatDate(start);
-
 }
 
-
-// ==========================================
-// JOURS COMMERCIAUX
-// ==========================================
-
-// Un jour commercial = lundi à samedi.
-// Les dimanches sont exclus.
-
 function countBusinessDays(startKey, endKey) {
-
-  if (startKey > endKey) {
-    return 0;
-  }
+  if (startKey > endKey) return 0;
 
   let count = 0;
-
   const date = parseDate(startKey);
   const end = parseDate(endKey);
 
   while (date <= end) {
-
-    if (date.getUTCDay() !== 0) {
-      count++;
-    }
-
-    date.setUTCDate(
-      date.getUTCDate() + 1
-    );
-
+    if (date.getUTCDay() !== 0) count++;
+    date.setUTCDate(date.getUTCDate() + 1);
   }
 
   return count;
-
 }
-
-
-// ==========================================
-// DATE DE DEBUT DU FOCUS
-// ==========================================
 
 function focusStartKey() {
-
-  if (!currentFocus) {
-    return todayKey();
-  }
-
-  return belgianDate(
-    new Date(currentFocus.started_at)
-  );
-
+  if (!currentFocus) return todayKey();
+  return belgianDate(new Date(currentFocus.started_at));
 }
-
-
-// ==========================================
-// DEBUT EFFECTIF DES VENTES
-// ==========================================
 
 function effectiveStart(period) {
+  const periodStart = startOfPeriod(period);
+  const focusStart = focusStartKey();
 
-  const periodStart =
-    startOfPeriod(period);
-
-  const focusStart =
-    focusStartKey();
-
-  return periodStart > focusStart
-    ? periodStart
-    : focusStart;
-
+  return periodStart > focusStart ? periodStart : focusStart;
 }
 
-
 // ==========================================
-// VENTES D'UN KPI
+// CALCUL DES VENTES
 // ==========================================
 
 function salesForKpi(kpiId, period) {
-
   const start = effectiveStart(period);
   const today = todayKey();
 
   return entries
-
     .filter(entry => {
+      if (entry.kpi_id !== kpiId) return false;
 
-      if (entry.kpi_id !== kpiId) {
-        return false;
-      }
-
-      const date = belgianDate(
-        new Date(entry.created_at)
-      );
-
+      const date = belgianDate(new Date(entry.created_at));
       return date >= start && date <= today;
-
     })
-
-    .reduce(
-      (sum, entry) => sum + entry.delta,
-      0
-    );
-
+    .reduce((sum, entry) => sum + entry.delta, 0);
 }
 
-
 // ==========================================
-// CALCUL DE PROJECTION
+// PROJECTIONS
 // ==========================================
 
 function calculateProjection(actual, period) {
-
-  if (period === "day") {
-    return null;
-  }
+  if (period === "day") return null;
 
   const start = effectiveStart(period);
   const today = todayKey();
-
   const periodStart = startOfPeriod(period);
   const periodEnd = endOfPeriod(period);
-
   const totalDays = MULTIPLIERS[period];
-
-  // Jours commerciaux écoulés depuis le
-  // début de la période.
 
   const elapsedPeriod = Math.min(
     countBusinessDays(periodStart, today),
     totalDays
   );
 
-  // Jours réellement observés depuis le
-  // lancement du focus.
+  const observedDays = countBusinessDays(start, today);
 
-  const observedDays = countBusinessDays(
-    start,
-    today
-  );
-
-  // Si le focus vient de commencer,
-  // aucune moyenne n'est disponible.
-
-  if (observedDays <= 0) {
-    return null;
-  }
-
-  // Nombre de jours commerciaux restants,
-  // limité au total prévu pour la période.
+  if (observedDays <= 0) return null;
 
   const remainingDays = Math.min(
-    countBusinessDays(
-      addDays(today, 1),
-      periodEnd
-    ),
+    countBusinessDays(addDays(today, 1), periodEnd),
     Math.max(0, totalDays - elapsedPeriod)
   );
 
-  // Moyenne quotidienne du focus actif.
-
   const average = actual / observedDays;
-
-  // Projection = réalisé +
-  // moyenne × jours commerciaux restants.
-
-  const projected = Math.round(
-    actual + average * remainingDays
-  );
+  const projected = Math.round(actual + average * remainingDays);
 
   return {
-    projected: projected,
-    average: average,
-    observedDays: observedDays,
-    remainingDays: remainingDays
+    projected,
+    average,
+    observedDays,
+    remainingDays
   };
-
 }
 
-
 // ==========================================
-// CHARGEMENT DU SHOP
+// CHARGEMENT SHOP
 // ==========================================
 
 async function loadShop() {
-
   const { data, error } = await db
     .from("shops")
     .select("name")
@@ -736,76 +509,48 @@ async function loadShop() {
     .single();
 
   if (error || !data) {
-
-    shopNameEl.textContent =
-      "Shop introuvable";
-
+    shopNameEl.textContent = "Shop introuvable";
     return;
-
   }
 
   shopNameEl.textContent = data.name;
-
 }
 
-
 // ==========================================
-// CHARGEMENT DE TOUTES LES VENTES
+// RECUPERATION DES VENTES
 // ==========================================
-
-// Pagination pour éviter la limite
-// de 1000 lignes par requête Supabase.
 
 async function loadEntries(kpiIds, startDate) {
-
-  let allEntries = [];
+  const allEntries = [];
   let from = 0;
-
   const pageSize = 1000;
 
   while (true) {
-
     const { data, error } = await db
       .from("sales_entries")
       .select("id,kpi_id,delta,created_at")
       .in("kpi_id", kpiIds)
       .gte("created_at", startDate)
-      .order("created_at", {
-        ascending: true
-      })
-      .order("id", {
-        ascending: true
-      })
-      .range(
-        from,
-        from + pageSize - 1
-      );
+      .order("created_at", { ascending: true })
+      .order("id", { ascending: true })
+      .range(from, from + pageSize - 1);
 
-    if (error) {
-      throw error;
-    }
+    if (error) throw error;
 
     allEntries.push(...(data || []));
 
-    if (!data || data.length < pageSize) {
-      break;
-    }
-
+    if (!data || data.length < pageSize) break;
     from += pageSize;
-
   }
 
   return allEntries;
-
 }
 
-
 // ==========================================
-// CHARGEMENT DU TABLEAU
+// CHARGEMENT TABLEAU
 // ==========================================
 
 async function loadBoard() {
-
   if (loading) {
     reloadPending = true;
     return;
@@ -814,286 +559,340 @@ async function loadBoard() {
   loading = true;
 
   try {
-
-    const {
-      data: focuses,
-      error: focusError
-    } = await db
+    const { data: focuses, error: focusError } = await db
       .from("focuses")
       .select("*")
       .eq("shop_id", shopId)
       .eq("active", true)
       .limit(1);
 
-    if (focusError) {
-      throw focusError;
-    }
+    if (focusError) throw focusError;
 
     currentFocus = focuses?.[0] || null;
 
     if (!currentFocus) {
-
       kpis = [];
       entries = [];
-
       focusLabel.textContent = "";
 
       kpiGrid.innerHTML =
-        '<div class="empty">' +
-        '🎯 Aucun focus actif pour ce shop.' +
-        '<br>Le Manager peut en créer un.' +
-        '</div>';
-
+        '<div class="empty">🎯 Aucun focus actif pour ce shop.<br>Le Manager peut en créer un.</div>';
       return;
-
     }
 
-    focusLabel.textContent =
-      "🚀 " + currentFocus.name;
+    focusLabel.textContent = "🚀 " + currentFocus.name;
 
-    const {
-      data: kpiData,
-      error: kpiError
-    } = await db
+    const { data: kpiData, error: kpiError } = await db
       .from("focus_kpis")
       .select("*")
       .eq("focus_id", currentFocus.id)
       .order("display_order");
 
-    if (kpiError) {
-      throw kpiError;
-    }
+    if (kpiError) throw kpiError;
 
     kpis = kpiData || [];
 
     if (!kpis.length) {
-
       entries = [];
-
-      kpiGrid.innerHTML =
-        '<div class="empty">' +
-        'Aucun KPI configuré.' +
-        '</div>';
-
+      kpiGrid.innerHTML = '<div class="empty">Aucun KPI configuré.</div>';
       return;
-
     }
 
     const ids = kpis.map(kpi => kpi.id);
 
-    // On récupère depuis le début du
-    // trimestre ou du focus actif,
-    // selon la date la plus récente.
+    const quarterStart = startOfPeriod("quarter");
+    const focusStart = focusStartKey();
+    const earliest = quarterStart > focusStart ? quarterStart : focusStart;
+    const fetchStart = addDays(earliest, -1);
 
-    const quarterStart =
-      startOfPeriod("quarter");
-
-    const focusStart =
-      focusStartKey();
-
-    const earliest =
-      quarterStart > focusStart
-        ? quarterStart
-        : focusStart;
-
-    // Marge d'un jour pour les fuseaux
-    // horaires, puis filtrage précis
-    // avec Europe/Brussels.
-
-    const fetchStart =
-      addDays(earliest, -1);
-
-    entries = await loadEntries(
-      ids,
-      fetchStart + "T00:00:00Z"
-    );
+    entries = await loadEntries(ids, fetchStart + "T00:00:00Z");
 
     renderBoard();
 
   } catch (error) {
-
-    console.error(
-      "Erreur Sales Board :",
-      error
-    );
+    console.error("Erreur Sales Board :", error);
 
     kpiGrid.innerHTML =
-      '<div class="empty">' +
-      'Erreur de chargement des données.' +
-      '</div>';
+      '<div class="empty">Erreur de chargement des données.</div>';
 
   } finally {
-
     loading = false;
 
     if (reloadPending) {
-
       reloadPending = false;
-
       loadBoard();
-
     }
-
   }
-
 }
 
+// ==========================================
+// MODIFICATION DES SCORES
+// ==========================================
+
+// Enregistre la différence entre la valeur
+// actuelle et la valeur demandée.
+//
+// Exemple :
+// 15 -> 25 = +10 mouvements
+// 25 -> 20 = -5 mouvements
+
+async function setScore(kpiId, newValue, period) {
+  if (changingScore) return false;
+
+  if (
+    !Number.isSafeInteger(newValue) ||
+    newValue < 0 ||
+    newValue > 100000
+  ) {
+    alert("Introduisez un nombre entier entre 0 et 100000.");
+    return false;
+  }
+
+  const currentValue = salesForKpi(kpiId, period);
+  const difference = newValue - currentValue;
+
+  if (difference === 0) return true;
+
+  // Les corrections sont enregistrées aujourd'hui.
+  // On empêche une correction négative supérieure
+  // aux ventes nettes enregistrées aujourd'hui,
+  // afin de ne pas rendre le compteur journalier négatif.
+
+  const todaySales = salesForKpi(kpiId, "day");
+
+  if (difference < 0 && todaySales + difference < 0) {
+    alert(
+      "Cette diminution rendrait le compteur du jour négatif.\n\n" +
+      "Pour conserver des cumuls cohérents, " +
+      "vous pouvez retirer au maximum " + todaySales +
+      " vente(s) aujourd'hui."
+    );
+    return false;
+  }
+
+  changingScore = true;
+
+  try {
+    const delta = difference > 0 ? 1 : -1;
+    let remaining = Math.abs(difference);
+
+    // Supabase n'accepte que +1 et -1.
+    // On enregistre donc la différence en lots.
+    // Chaque lot est limité à 500 mouvements.
+
+    while (remaining > 0) {
+      const batchSize = Math.min(remaining, 500);
+
+      const movements = Array.from(
+        { length: batchSize },
+        () => ({
+          kpi_id: kpiId,
+          delta: delta
+        })
+      );
+
+      const { error } = await db
+        .from("sales_entries")
+        .insert(movements);
+
+      if (error) throw error;
+
+      remaining -= batchSize;
+    }
+
+    await loadBoard();
+    return true;
+
+  } catch (error) {
+    console.error("Erreur modification compteur :", error);
+
+    alert(
+      "Erreur lors de la modification du compteur.\n" +
+      "Vérifiez le résultat avant de réessayer."
+    );
+
+    await loadBoard();
+    return false;
+
+  } finally {
+    changingScore = false;
+    renderBoard();
+  }
+}
 
 // ==========================================
-// AFFICHAGE DU TABLEAU
+// BOUTONS +1 / -1
+// ==========================================
+
+async function changeScore(kpiId, delta) {
+  if (changingScore) return;
+
+  const currentValue = salesForKpi(kpiId, currentPeriod);
+  await setScore(kpiId, currentValue + delta, currentPeriod);
+}
+
+// ==========================================
+// AFFICHAGE DES KPI
 // ==========================================
 
 function renderBoard() {
+  // Ne pas remplacer les champs pendant
+  // qu'un vendeur est en train de saisir.
+  if (changingScore) return;
 
   kpiGrid.replaceChildren();
 
-  if (!currentFocus || !kpis.length) {
-    return;
-  }
+  if (!currentFocus || !kpis.length) return;
 
   kpis.forEach(kpi => {
+    const actual = salesForKpi(kpi.id, currentPeriod);
+    const target = kpi.daily_target * MULTIPLIERS[currentPeriod];
+    const percent = Math.round(actual / target * 100);
+    const projection = calculateProjection(actual, currentPeriod);
 
-    const actual =
-      salesForKpi(kpi.id, currentPeriod);
-
-    const target =
-      kpi.daily_target *
-      MULTIPLIERS[currentPeriod];
-
-    const percent =
-      Math.round(actual / target * 100);
-
-    const projection =
-      calculateProjection(
-        actual,
-        currentPeriod
-      );
-
-    const card =
-      document.createElement("div");
-
+    const card = document.createElement("div");
     card.className = "kpi-card";
 
+    // NOM KPI
 
-    // NOM
-
-    const title =
-      document.createElement("div");
-
+    const title = document.createElement("div");
     title.className = "kpi-name";
     title.textContent = kpi.name;
 
+    // COMPTEUR MODIFIABLE
 
-    // SCORE
-
-    const score =
-      document.createElement("div");
-
+    const score = document.createElement("div");
     score.className = "kpi-score";
 
-    score.textContent = actual + " ";
+    const scoreInput = document.createElement("input");
+    scoreInput.type = "number";
+    scoreInput.min = "0";
+    scoreInput.max = "100000";
+    scoreInput.step = "1";
+    scoreInput.value = actual;
 
-    const small =
-      document.createElement("span");
+    scoreInput.setAttribute(
+      "aria-label",
+      "Modifier le compteur " + kpi.name
+    );
 
+    scoreInput.title =
+      "Cliquez pour modifier directement le compteur";
+
+    const small = document.createElement("span");
     small.textContent = "/ " + target;
 
-    score.appendChild(small);
+    score.append(scoreInput, small);
 
+    // Sélection automatique du chiffre
 
-    // PROGRESSION
+    scoreInput.addEventListener("focus", () => {
+      scoreInput.select();
+    });
 
-    const progress =
-      document.createElement("div");
+    // Validation Entrée ou clic ailleurs
 
+    let savingInput = false;
+
+    async function saveNewScore() {
+      if (savingInput || changingScore) return;
+
+      const raw = scoreInput.value.trim();
+      const newValue = Number(raw);
+
+      if (
+        !raw ||
+        !Number.isSafeInteger(newValue) ||
+        newValue < 0 ||
+        newValue > 100000
+      ) {
+        alert("Introduisez un nombre entier entre 0 et 100000.");
+        scoreInput.value = actual;
+        return;
+      }
+
+      if (newValue === actual) return;
+
+      savingInput = true;
+      scoreInput.disabled = true;
+
+      const success = await setScore(
+        kpi.id,
+        newValue,
+        currentPeriod
+      );
+
+      if (!success) {
+        scoreInput.value = actual;
+      }
+
+      savingInput = false;
+    }
+
+    scoreInput.addEventListener("keydown", event => {
+      if (event.key === "Enter") {
+        event.preventDefault();
+        scoreInput.blur();
+      }
+
+      if (event.key === "Escape") {
+        scoreInput.value = actual;
+        scoreInput.blur();
+      }
+    });
+
+    scoreInput.addEventListener("blur", saveNewScore);
+
+    // BARRE DE PROGRESSION
+
+    const progress = document.createElement("div");
     progress.className = "progress";
 
-    const fill =
-      document.createElement("div");
-
+    const fill = document.createElement("div");
     fill.className = "progress-fill";
-
-    fill.style.width =
-      Math.min(
-        Math.max(percent, 0),
-        100
-      ) + "%";
+    fill.style.width = Math.min(Math.max(percent, 0), 100) + "%";
 
     progress.appendChild(fill);
 
-
     // POURCENTAGE
 
-    const percentEl =
-      document.createElement("div");
-
+    const percentEl = document.createElement("div");
     percentEl.className = "kpi-percent";
-
-    percentEl.textContent =
-      percent + "% de l'objectif";
-
+    percentEl.textContent = percent + "% de l'objectif";
 
     // PROJECTION
 
-    const projectionEl =
-      document.createElement("div");
-
+    const projectionEl = document.createElement("div");
     projectionEl.className = "projection";
 
     if (currentPeriod === "day") {
-
-      projectionEl.textContent =
-        "🎯 Chaque vente compte !";
+      projectionEl.textContent = "🎯 Chaque vente compte !";
 
     } else if (projection) {
+      const projected = projection.projected;
+      const projectedPercent = Math.round(projected / target * 100);
 
-      const projected =
-        projection.projected;
+      const heading = document.createElement("div");
+      heading.textContent = "🚀 Projection fin de période";
 
-      const projectedPercent =
-        Math.round(
-          projected / target * 100
-        );
+      const value = document.createElement("strong");
+      value.textContent = projected + " / " + target;
 
-      const heading =
-        document.createElement("div");
+      const status = document.createElement("div");
+      status.className = projected >= target ? "good" : "bad";
 
-      heading.textContent =
-        "🚀 Projection fin de période";
+      status.textContent = projected >= target
+        ? "🟢 Dans le bon rythme"
+        : "🟠 Sous le rythme attendu";
 
-      const value =
-        document.createElement("strong");
-
-      value.textContent =
-        projected + " / " + target;
-
-      const status =
-        document.createElement("div");
-
-      status.className =
-        projected >= target
-          ? "good"
-          : "bad";
-
-      status.textContent =
-        projected >= target
-          ? "🟢 Dans le bon rythme"
-          : "🟠 Sous le rythme attendu";
-
-      const average =
-        document.createElement("div");
-
+      const average = document.createElement("div");
       average.textContent =
-        "Moyenne : " +
-        projection.average.toFixed(1) +
+        "Moyenne : " + projection.average.toFixed(1) +
         " / jour commercial";
 
-      const percentage =
-        document.createElement("div");
-
+      const percentage = document.createElement("div");
       percentage.textContent =
-        projectedPercent +
-        "% de l'objectif projeté";
+        projectedPercent + "% de l'objectif projeté";
 
       projectionEl.append(
         heading,
@@ -1104,47 +903,34 @@ function renderBoard() {
       );
 
     } else {
-
       projectionEl.textContent =
-        "Projection disponible après " +
-        "le premier jour commercial.";
-
+        "Projection disponible après le premier jour commercial.";
     }
-
 
     // BOUTONS +1 / -1
 
-    const actions =
-      document.createElement("div");
-
+    const actions = document.createElement("div");
     actions.className = "kpi-actions";
 
-    const minus =
-      document.createElement("button");
-
+    const minus = document.createElement("button");
+    minus.type = "button";
     minus.className = "minus";
     minus.textContent = "−";
     minus.title = "Retirer une vente";
 
-    minus.addEventListener(
-      "click",
-      () => changeScore(kpi.id, -1)
-    );
+    minus.addEventListener("click", () => {
+      changeScore(kpi.id, -1);
+    });
 
-    const plus =
-      document.createElement("button");
-
+    const plus = document.createElement("button");
+    plus.type = "button";
     plus.className = "plus";
     plus.textContent = "+";
     plus.title = "Ajouter une vente";
 
-    plus.addEventListener(
-      "click",
-      () => changeScore(kpi.id, 1)
-    );
-
-    minus.disabled = changingScore;
-    plus.disabled = changingScore;
+    plus.addEventListener("click", () => {
+      changeScore(kpi.id, 1);
+    });
 
     actions.append(minus, plus);
 
@@ -1158,194 +944,80 @@ function renderBoard() {
     );
 
     kpiGrid.appendChild(card);
-
   });
-
 }
-
-
-// ==========================================
-// MODIFICATION DES SCORES
-// ==========================================
-
-async function changeScore(kpiId, delta) {
-
-  if (changingScore) {
-    return;
-  }
-
-  // On empêche le compteur du jour
-  // de descendre sous zéro.
-
-  const todaySales =
-    salesForKpi(kpiId, "day");
-
-  if (delta < 0 && todaySales <= 0) {
-    return;
-  }
-
-  changingScore = true;
-  renderBoard();
-
-  try {
-
-    const { error } = await db
-      .from("sales_entries")
-      .insert({
-        kpi_id: kpiId,
-        delta: delta
-      });
-
-    if (error) {
-      throw error;
-    }
-
-    await loadBoard();
-
-  } catch (error) {
-
-    console.error(error);
-
-    alert(
-      "Impossible de modifier le score."
-    );
-
-  } finally {
-
-    changingScore = false;
-
-    renderBoard();
-
-  }
-
-}
-
 
 // ==========================================
 // CHANGEMENT DE PERIODE
 // ==========================================
 
-document
-  .querySelectorAll(".period")
-  .forEach(button => {
+document.querySelectorAll(".period").forEach(button => {
+  button.addEventListener("click", () => {
+    currentPeriod = button.dataset.period;
 
-    button.addEventListener(
-      "click",
-      () => {
+    document.querySelectorAll(".period").forEach(b => {
+      b.classList.toggle("active", b === button);
+    });
 
-        currentPeriod =
-          button.dataset.period;
-
-        document
-          .querySelectorAll(".period")
-          .forEach(b => {
-
-            b.classList.toggle(
-              "active",
-              b === button
-            );
-
-          });
-
-        renderBoard();
-
-      }
-    );
-
+    renderBoard();
   });
-
+});
 
 // ==========================================
-// SYNCHRONISATION EN TEMPS REEL
+// TEMPS REEL
 // ==========================================
 
 let reloadTimer = null;
 
 function scheduleReload() {
-
   clearTimeout(reloadTimer);
 
-  reloadTimer = setTimeout(
-    () => loadBoard(),
-    350
-  );
-
+  reloadTimer = setTimeout(() => {
+    if (!changingScore) loadBoard();
+    else reloadPending = true;
+  }, 350);
 }
 
 db.channel("sales-board-w2-live")
-
-  .on(
-    "postgres_changes",
-    {
-      event: "*",
-      schema: "public",
-      table: "sales_entries"
-    },
-    scheduleReload
-  )
-
-  .on(
-    "postgres_changes",
-    {
-      event: "*",
-      schema: "public",
-      table: "focuses"
-    },
-    scheduleReload
-  )
-
-  .on(
-    "postgres_changes",
-    {
-      event: "*",
-      schema: "public",
-      table: "focus_kpis"
-    },
-    scheduleReload
-  )
-
+  .on("postgres_changes", {
+    event: "*",
+    schema: "public",
+    table: "sales_entries"
+  }, scheduleReload)
+  .on("postgres_changes", {
+    event: "*",
+    schema: "public",
+    table: "focuses"
+  }, scheduleReload)
+  .on("postgres_changes", {
+    event: "*",
+    schema: "public",
+    table: "focus_kpis"
+  }, scheduleReload)
   .subscribe();
 
-
 // ==========================================
-// CHANGEMENT AUTOMATIQUE DE JOUR
+// CHANGEMENT DE JOUR
 // ==========================================
-
-// Le tableau détecte le changement
-// de date, même si la page reste ouverte.
 
 lastDate = todayKey();
 
 setInterval(() => {
-
   const newDate = todayKey();
 
   if (newDate !== lastDate) {
-
     lastDate = newDate;
-
     loadBoard();
-
   }
-
 }, 30000);
 
-
 // ==========================================
-// ACTUALISATION AU RETOUR SUR LA PAGE
+// RETOUR SUR LA PAGE
 // ==========================================
 
-document.addEventListener(
-  "visibilitychange",
-  () => {
-
-    if (!document.hidden) {
-      loadBoard();
-    }
-
-  }
-);
-
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden) loadBoard();
+});
 
 // ==========================================
 // DEMARRAGE
@@ -1356,22 +1028,12 @@ if (
   shopId < 1 ||
   shopId > 12
 ) {
-
-  shopNameEl.textContent =
-    "Shop inconnu";
-
-  kpiGrid.innerHTML =
-    '<div class="empty">' +
-    'Shop invalide.' +
-    '</div>';
-
+  shopNameEl.textContent = "Shop inconnu";
+  kpiGrid.innerHTML = '<div class="empty">Shop invalide.</div>';
 } else {
-
   loadShop();
   loadBoard();
-
 }
-
 </script>
 
 </body>
