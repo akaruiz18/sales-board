@@ -147,7 +147,7 @@ button:disabled {
 }
 
 /* ==========================================
-   SELECTION DES DEUX FOCUS
+   SELECTION DES FOCUS
    ========================================== */
 
 .focus-selection {
@@ -210,7 +210,7 @@ button:disabled {
 }
 
 /* ==========================================
-   GESTION DES KPI
+   KPI
    ========================================== */
 
 .kpi-item {
@@ -258,6 +258,23 @@ button:disabled {
   font-weight: bold;
   text-align: center;
   margin-bottom: 20px;
+}
+
+.status-message {
+  margin-top: 15px;
+  padding: 12px;
+  border-radius: 10px;
+  font-size: 14px;
+}
+
+.status-message.success {
+  background: #e7f8ef;
+  color: #16825d;
+}
+
+.status-message.error {
+  background: #fff0f3;
+  color: #b72549;
 }
 
 footer {
@@ -360,6 +377,13 @@ footer {
         Gérez indépendamment votre Focus Court
         et votre Focus Trimestre.
       </p>
+
+      <div
+        id="managerStatus"
+        class="status-message hidden"
+        role="status"
+        aria-live="polite"
+      ></div>
 
     </section>
 
@@ -480,11 +504,9 @@ footer {
       </button>
 
       <div class="warning">
-        💡 Si un KPI porte le même nom
-        dans les deux focus, ses ventes
-        seront partagées automatiquement
-        lorsque nous aurons activé
-        la synchronisation dans Sales Board.
+        💡 Si un KPI porte le même nom dans les
+        deux focus, les nouvelles ventes seront
+        synchronisées automatiquement.
       </div>
 
       <div id="editWarning" class="warning hidden">
@@ -493,9 +515,8 @@ footer {
 
         <br><br>
 
-        Supprimer un KPI efface ses ventes
-        propres à ce KPI. Les ventes de l'autre
-        focus ne seront pas supprimées.
+        Supprimer un KPI efface ses ventes propres.
+        Les ventes de l'autre focus sont conservées.
       </div>
 
       <div class="actions">
@@ -518,7 +539,7 @@ footer {
 
       </div>
 
-      <p id="formMessage"></p>
+      <p id="formMessage" aria-live="polite"></p>
 
     </section>
 
@@ -593,6 +614,29 @@ function currentFocus() {
 
 function currentKpis() {
   return kpisByType[selectedType];
+}
+
+// ==========================================
+// MESSAGES
+// ==========================================
+
+function showStatus(message, success = true) {
+
+  const element = $("managerStatus");
+
+  element.textContent = message;
+
+  element.className =
+    "status-message " +
+    (success ? "success" : "error");
+}
+
+function clearStatus() {
+
+  $("managerStatus").textContent = "";
+
+  $("managerStatus").className =
+    "status-message hidden";
 }
 
 // ==========================================
@@ -678,6 +722,8 @@ $("logoutBtn").addEventListener(
     managerUnlocked = false;
     editMode = false;
 
+    clearStatus();
+
     $("managerSection").classList.add("hidden");
     $("loginSection").classList.remove("hidden");
     $("logoutBtn").classList.add("hidden");
@@ -688,9 +734,14 @@ $("logoutBtn").addEventListener(
 // SELECTION DU TYPE DE FOCUS
 // ==========================================
 
-function selectType(type) {
+// CORRECTION :
+// Le paramètre forceRefresh permet
+// d'actualiser l'interface après une
+// sauvegarde même si busy est encore true.
 
-  if (busy) return;
+function selectType(type, forceRefresh = false) {
+
+  if (busy && !forceRefresh) return;
 
   selectedType = type;
 
@@ -713,12 +764,20 @@ function selectType(type) {
 
 $("shortChoice").addEventListener(
   "click",
-  () => selectType("short")
+  () => {
+
+    clearStatus();
+    selectType("short");
+  }
 );
 
 $("quarterChoice").addEventListener(
   "click",
-  () => selectType("quarter")
+  () => {
+
+    clearStatus();
+    selectType("quarter");
+  }
 );
 
 // ==========================================
@@ -737,12 +796,12 @@ async function loadManager() {
 
     if (error) throw error;
 
-    focuses = {
+    const nextFocuses = {
       short: null,
       quarter: null
     };
 
-    kpisByType = {
+    const nextKpis = {
       short: [],
       quarter: []
     };
@@ -753,13 +812,13 @@ async function loadManager() {
         focus.focus_type === "short" ||
         focus.focus_type === "quarter"
       ) {
-        focuses[focus.focus_type] = focus;
+        nextFocuses[focus.focus_type] = focus;
       }
     });
 
     for (const type of ["short", "quarter"]) {
 
-      const focus = focuses[type];
+      const focus = nextFocuses[type];
 
       if (!focus) continue;
 
@@ -773,24 +832,41 @@ async function loadManager() {
         throw result.error;
       }
 
-      kpisByType[type] = result.data || [];
+      nextKpis[type] = result.data || [];
     }
 
+    // Appliquer les données seulement
+    // lorsque tout le chargement a réussi.
+
+    focuses = nextFocuses;
+    kpisByType = nextKpis;
+
     updateBadges();
-    selectType(selectedType);
+
+    // CORRECTION PRINCIPALE :
+    // Forcer l'affichage du focus après
+    // enregistrement, même pendant busy.
+
+    selectType(selectedType, true);
+
+    return true;
 
   } catch (error) {
 
     console.error(error);
 
-    alert(
-      "Erreur de chargement de l'espace Manager."
+    showStatus(
+      "Impossible d'actualiser les focus. " +
+      "Veuillez réessayer.",
+      false
     );
+
+    return false;
   }
 }
 
 // ==========================================
-// BADGES DES FOCUS
+// BADGES
 // ==========================================
 
 function updateBadges() {
@@ -843,6 +919,7 @@ function showActiveFocus() {
   currentKpis().forEach(kpi => {
 
     const div = document.createElement("div");
+
     div.className = "kpi-summary";
 
     div.textContent =
@@ -852,6 +929,11 @@ function showActiveFocus() {
 
     $("activeKpis").appendChild(div);
   });
+
+  // Le formulaire est masqué.
+  // On nettoie également son ancien message.
+
+  $("formMessage").textContent = "";
 }
 
 // ==========================================
@@ -903,6 +985,7 @@ function addKpi(data = null) {
   );
 
   const removeBtn = document.createElement("button");
+
   removeBtn.type = "button";
   removeBtn.className = "btn-remove";
   removeBtn.textContent = "🗑️ Supprimer ce KPI";
@@ -950,7 +1033,7 @@ $("addKpiBtn").addEventListener(
 );
 
 // ==========================================
-// FORMULAIRE NOUVEAU FOCUS
+// NOUVEAU FOCUS
 // ==========================================
 
 function showCreateForm() {
@@ -990,6 +1073,8 @@ function showEditForm() {
   const focus = currentFocus();
 
   if (!focus || busy) return;
+
+  clearStatus();
 
   editMode = true;
 
@@ -1033,7 +1118,10 @@ $("cancelEditBtn").addEventListener(
   "click",
   () => {
 
-    if (!busy) showActiveFocus();
+    if (!busy) {
+      clearStatus();
+      showActiveFocus();
+    }
   }
 );
 
@@ -1140,10 +1228,15 @@ async function saveFocus() {
   if (!form) return;
 
   const typeToSave = selectedType;
+  const wasEditing = editMode;
 
   busy = true;
 
   $("saveFocusBtn").disabled = true;
+  $("shortChoice").disabled = true;
+  $("quarterChoice").disabled = true;
+
+  clearStatus();
 
   $("formMessage").className = "";
   $("formMessage").textContent =
@@ -1151,16 +1244,61 @@ async function saveFocus() {
 
   try {
 
-    if (editMode) {
+    let completed = true;
 
-      await updateFocus(form, typeToSave);
+    if (wasEditing) {
+
+      completed = await updateFocus(
+        form,
+        typeToSave
+      );
 
     } else {
 
-      await createFocus(form, typeToSave);
+      await createFocus(
+        form,
+        typeToSave
+      );
     }
 
-    await loadManager();
+    if (!completed) {
+
+      $("formMessage").textContent =
+        "Modification annulée.";
+
+      return;
+    }
+
+    // Recharge les données et affiche
+    // immédiatement le focus actif.
+
+    const refreshed = await loadManager();
+
+    if (!refreshed) {
+
+      $("formMessage").className = "error";
+
+      $("formMessage").textContent =
+        "Enregistrement effectué, mais " +
+        "l'affichage n'a pas pu être actualisé. " +
+        "Rechargez la page.";
+
+      return;
+    }
+
+    // Confirmation visible en haut
+    // de l'espace Manager.
+
+    showStatus(
+      wasEditing
+        ? "✅ Modifications enregistrées avec succès."
+        : "✅ Focus créé et activé avec succès."
+    );
+
+    // Le formulaire est déjà masqué
+    // par loadManager().
+
+    $("formMessage").textContent = "";
 
   } catch (error) {
 
@@ -1175,7 +1313,10 @@ async function saveFocus() {
   } finally {
 
     busy = false;
+
     $("saveFocusBtn").disabled = false;
+    $("shortChoice").disabled = false;
+    $("quarterChoice").disabled = false;
   }
 }
 
@@ -1236,6 +1377,7 @@ async function createFocus(form, type) {
         .eq("id", createdFocusId);
 
       if (cleanup.error) {
+
         console.error(
           "Nettoyage incomplet :",
           cleanup.error
@@ -1270,6 +1412,7 @@ async function updateFocus(form, type) {
     keptIds.some(id => !oldIds.includes(id)) ||
     new Set(keptIds).size !== keptIds.length
   ) {
+
     throw new Error("Identifiant KPI invalide.");
   }
 
@@ -1288,11 +1431,11 @@ async function updateFocus(form, type) {
     );
 
     if (!confirmed) {
-      return;
+      return false;
     }
   }
 
-  // 1. Nom du focus
+  // Modifier le nom du focus
 
   const focusResult = await db
     .from("focuses")
@@ -1305,7 +1448,7 @@ async function updateFocus(form, type) {
     throw focusResult.error;
   }
 
-  // 2. KPI existants
+  // Modifier les KPI existants
 
   for (const kpi of form.kpis) {
 
@@ -1326,7 +1469,7 @@ async function updateFocus(form, type) {
     if (result.error) throw result.error;
   }
 
-  // 3. Nouveaux KPI
+  // Ajouter les nouveaux KPI
 
   const newKpis = form.kpis
     .filter(kpi => kpi.id === null)
@@ -1348,7 +1491,7 @@ async function updateFocus(form, type) {
     if (result.error) throw result.error;
   }
 
-  // 4. KPI supprimés
+  // Supprimer les KPI retirés
 
   if (removedIds.length) {
 
@@ -1360,6 +1503,8 @@ async function updateFocus(form, type) {
 
     if (result.error) throw result.error;
   }
+
+  return true;
 }
 
 // ==========================================
@@ -1386,7 +1531,12 @@ async function closeFocus() {
   if (!confirmed) return;
 
   busy = true;
+
   $("closeFocusBtn").disabled = true;
+  $("shortChoice").disabled = true;
+  $("quarterChoice").disabled = true;
+
+  clearStatus();
 
   try {
 
@@ -1399,22 +1549,39 @@ async function closeFocus() {
 
     if (error) throw error;
 
-    alert("Focus clôturé avec succès.");
+    const refreshed = await loadManager();
 
-    await loadManager();
+    if (refreshed) {
+
+      showStatus(
+        "✅ Focus clôturé avec succès."
+      );
+
+    } else {
+
+      showStatus(
+        "Focus clôturé, mais l'affichage " +
+        "n'a pas pu être actualisé.",
+        false
+      );
+    }
 
   } catch (error) {
 
     console.error(error);
 
-    alert(
-      "Erreur lors de la clôture du focus."
+    showStatus(
+      "Erreur lors de la clôture du focus.",
+      false
     );
 
   } finally {
 
     busy = false;
+
     $("closeFocusBtn").disabled = false;
+    $("shortChoice").disabled = false;
+    $("quarterChoice").disabled = false;
   }
 }
 
