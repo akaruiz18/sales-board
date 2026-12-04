@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sales Board | Wallonie 2</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f5f3fb;
+      color: #25213a;
+    }
+
+    header {
+      background: linear-gradient(120deg, #32138c, #7548d8);
+      color: white;
+      text-align: center;
+      padding: 48px 20px;
+    }
+
+    header h1 {
+      font-size: 38px;
+      margin: 0 0 10px;
+      letter-spacing: 2px;
+    }
+
+    header p {
+      font-size: 16px;
+      opacity: 0.9;
+      margin: 0;
+    }
+
+    .container {
+      max-width: 1050px;
+      margin: 35px auto;
+      padding: 0 20px;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .section-title h2 {
+      font-size: 24px;
+      margin-bottom: 8px;
+    }
+
+    .section-title p {
+      color: #777;
+    }
+
+    .shops {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 18px;
+    }
+
+    .shop {
+      background: white;
+      border-radius: 16px;
+      padding: 28px 20px;
+      text-align: center;
+      text-decoration: none;
+      color: #32138c;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+      border: 1px solid #eae5f5;
+      transition: 0.2s;
+    }
+
+    .shop:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 25px rgba(70,30,150,0.15);
+      border-color: #7548d8;
+    }
+
+    .shop-icon {
+      font-size: 34px;
+      margin-bottom: 14px;
+    }
+
+    .shop-name {
+      font-size: 17px;
+      font-weight: bold;
+    }
+
+    .shop-arrow {
+      margin-top: 14px;
+      font-size: 22px;
+      color: #8758e8;
+    }
+
+    footer {
+      text-align: center;
+      color: #999;
+      padding: 35px 15px;
+      font-size: 13px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <h1>SALES BOARD</h1>
+    <p>Every Sale Counts.</p>
+  </header>
+
+  <main class="container">
+
+    <div class="section-title">
+      <h2>🎯 Wallonie 2</h2>
+      <p>Sélectionnez votre shop pour suivre vos objectifs.</p>
+    </div>
+
+    <div class="shops" id="shops"></div>
+
+  </main>
+
+  <footer>
+    Sales Board • Wallonie 2
+  </footer>
+
+  <script>
+    const shops = [
+      { name: "Charleroi Rive Gauche", id: 1 },
+      { name: "Arlon", id: 2 },
+      { name: "Bastogne", id: 3 },
+      { name: "Châtelineau", id: 4 },
+      { name: "Corbais", id: 5 },
+      { name: "Dinant", id: 6 },
+      { name: "Louvain-la-Neuve", id: 7 },
+      { name: "Marche-en-Famenne", id: 8 },
+      { name: "Namur", id: 9 },
+      { name: "BelleFleur", id: 10 },
+      { name: "Wavre", id: 11 },
+      { name: "Flying", id: 12 }
+    ];
+
+    const container = document.getElementById("shops");
+
+    shops.forEach(shop => {
+      const link = document.createElement("a");
+      link.className = "shop";
+      link.href = "board.html?shop=" + shop.id;
+
+      const icon = document.createElement("div");
+      icon.className = "shop-icon";
+      icon.textContent = shop.name === "Flying" ? "✈️" : "🏬";
+
+      const name = document.createElement("div");
+      name.className = "shop-name";
+      name.textContent = shop.name;
+
+      const arrow = document.createElement("div");
+      arrow.className = "shop-arrow";
+      arrow.textContent = "→";
+
+      link.append(icon, name, arrow);
+      container.appendChild(link);
+    });
+  </script>
+
+</body>
+</html>
