@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Sales Board | Wallonie 2</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f5f3fb;
+  color: #28223b;
+}
+
+header {
+  background: linear-gradient(120deg, #32138c, #7548d8);
+  color: white;
+  padding: 28px 20px;
+  text-align: center;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 30px;
+  letter-spacing: 2px;
+}
+
+header p {
+  margin: 8px 0;
+  opacity: .9;
+}
+
+.container {
+  max-width: 1050px;
+  margin: 30px auto;
+  padding: 0 18px;
+}
+
+.navigation {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 25px;
+}
+
+.btn {
+  border: none;
+  border-radius: 10px;
+  padding: 11px 17px;
+  font-weight: bold;
+  cursor: pointer;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.btn-light {
+  background: white;
+  color: #4423a0;
+  border: 1px solid #ddd5f1;
+}
+
+.btn-manager {
+  background: #4423a0;
+  color: white;
+}
+
+.shop-title {
+  text-align: center;
+  margin-bottom: 22px;
+}
+
+.shop-title h2 {
+  margin-bottom: 8px;
+  font-size: 27px;
+}
+
+.shop-title p {
+  color: #777;
+}
+
+.periods {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 25px;
+  flex-wrap: wrap;
+}
+
+.period {
+  flex: 1;
+  min-width: 90px;
+  padding: 12px;
+  background: white;
+  border: 1px solid #ddd5f1;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: bold;
+  color: #4423a0;
+}
+
+.period.active {
+  background: #4423a0;
+  color: white;
+}
+
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+  gap: 18px;
+}
+
+.kpi-card {
+  background: white;
+  border-radius: 16px;
+  padding: 22px;
+  box-shadow: 0 4px 16px rgba(0,0,0,.06);
+  border: 1px solid #eae5f5;
+}
+
+.kpi-name {
+  font-size: 19px;
+  font-weight: bold;
+  margin-bottom: 18px;
+}
+
+.kpi-score {
+  font-size: 32px;
+  font-weight: bold;
+  margin-bottom: 15px;
+}
+
+.kpi-score span {
+  font-size: 15px;
+  color: #999;
+  font-weight: normal;
+}
+
+.progress {
+  background: #e8e3f5;
+  border-radius: 30px;
+  height: 15px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #7551df, #28c7a2);
+  border-radius: 30px;
+  transition: width .4s ease;
+}
+
+.kpi-percent {
+  margin-top: 9px;
+  font-weight: bold;
+  color: #6845c4;
+}
+
+.projection {
+  margin-top: 12px;
+  font-size: 13px;
+  color: #666;
+}
+
+.kpi-actions {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 22px;
+}
+
+.kpi-actions button {
+  width: 55px;
+  height: 45px;
+  font-size: 25px;
+  font-weight: bold;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.minus {
+  background: white;
+  border: 1px solid #ddd5f1;
+  color: #4423a0;
+}
+
+.plus {
+  background: #4423a0;
+  border: none;
+  color: white;
+}
+
+.empty {
+  text-align: center;
+  background: white;
+  padding: 45px 20px;
+  border-radius: 16px;
+  color: #777;
+}
+
+footer {
+  text-align: center;
+  padding: 35px;
+  font-size: 13px;
+  color: #999;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>🎯 SALES BOARD</h1>
+  <p>Every Sale Counts.</p>
+</header>
+
+<main class="container">
+
+  <div class="navigation">
+    <a href="index.html" class="btn btn-light">
+      ← Retour aux shops
+    </a>
+
+    <a id="managerLink" class="btn btn-manager">
+      🔐 Manager
+    </a>
+  </div>
+
+  <div class="shop-title">
+    <h2 id="shopName">Chargement...</h2>
+    <p>Notre progression commerciale</p>
+  </div>
+
+  <div class="periods">
+    <button class="period active" data-period="day">
+      Jour
+    </button>
+
+    <button class="period" data-period="week">
+      Semaine
+    </button>
+
+    <button class="period" data-period="month">
+      Mois
+    </button>
+
+    <button class="period" data-period="quarter">
+      Trimestre
+    </button>
+  </div>
+
+  <div id="kpiGrid" class="kpi-grid"></div>
+
+</main>
+
+<footer>
+  Sales Board • Wallonie 2
+</footer>
+
+<script>
+
+// ==========================================
+// CONNEXION SUPABASE
+// ==========================================
+
+const SUPABASE_URL =
+  "https://vhhxnnbqqbdcuddlfksu.supabase.co";
+
+const SUPABASE_KEY =
+  "sb_publishable_ZwIQxnRN7YFDIg5fhf2Ypg_LcyVDLE3";
+
+const db = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+
+// ==========================================
+// IDENTIFICATION DU SHOP
+// ==========================================
+
+const params = new URLSearchParams(
+  window.location.search
+);
+
+const shopId = Number(params.get("shop"));
+
+let currentPeriod = "day";
+let currentFocus = null;
+let kpis = [];
+let entries = [];
+
+const shopNameEl =
+  document.getElementById("shopName");
+
+const kpiGrid =
+  document.getElementById("kpiGrid");
+
+
+// ==========================================
+// LIEN VERS MANAGER WALLONIE 2
+// ==========================================
+
+document.getElementById("managerLink").href =
+  "manager-w2.html?shop=" + shopId;
+
+
+// ==========================================
+// GESTION DES DATES
+// ==========================================
+
+function startOfPeriod(period) {
+
+  const d = new Date();
+
+  d.setHours(0, 0, 0, 0);
+
+  if (period === "week") {
+
+    const day = (d.getDay() + 6) % 7;
+
+    d.setDate(d.getDate() - day);
+
+  }
+
+  if (period === "month") {
+
+    d.setDate(1);
+
+  }
+
+  if (period === "quarter") {
+
+    d.setMonth(
+      Math.floor(d.getMonth() / 3) * 3,
+      1
+    );
+
+  }
+
+  return d;
+
+}
+
+
+// ==========================================
+// OBJECTIFS PAR PERIODE
+// ==========================================
+
+function targetMultiplier(period) {
+
+  return {
+    day: 1,
+    week: 6,
+    month: 25,
+    quarter: 75
+  }[period];
+
+}
+
+
+// ==========================================
+// CALCUL DES VENTES
+// ==========================================
+
+function salesForKpi(kpiId) {
+
+  const start = startOfPeriod(currentPeriod);
+
+  return entries
+
+    .filter(e =>
+
+      e.kpi_id === kpiId &&
+
+      new Date(e.created_at) >= start
+
+    )
+
+    .reduce(
+      (sum, e) => sum + e.delta,
+      0
+    );
+
+}
+
+
+// ==========================================
+// PROJECTION FIN DE PERIODE
+// ==========================================
+
+function projectionForKpi(actual) {
+
+  if (currentPeriod === "day") {
+    return null;
+  }
+
+  const now = new Date();
+
+  let elapsed;
+
+  if (currentPeriod === "week") {
+
+    elapsed =
+      ((now.getDay() + 6) % 7) + 1;
+
+  }
+
+  if (currentPeriod === "month") {
+
+    elapsed = Math.min(
+      now.getDate(),
+      25
+    );
+
+  }
+
+  if (currentPeriod === "quarter") {
+
+    const start =
+      startOfPeriod("quarter");
+
+    elapsed = Math.min(
+
+      Math.floor(
+        (now - start) / 86400000
+      ) + 1,
+
+      75
+
+    );
+
+  }
+
+  const total =
+    targetMultiplier(currentPeriod);
+
+  return Math.round(
+
+    actual / Math.max(elapsed, 1) * total
+
+  );
+
+}
+
+
+// ==========================================
+// CHARGEMENT DU SHOP
+// ==========================================
+
+async function loadShop() {
+
+  const { data } = await db
+
+    .from("shops")
+
+    .select("name")
+
+    .eq("id", shopId)
+
+    .single();
+
+  if (data) {
+
+    shopNameEl.textContent = data.name;
+
+  }
+
+}
+
+
+// ==========================================
+// CHARGEMENT DU FOCUS
+// ==========================================
+
+async function loadBoard() {
+
+  const {
+    data: focuses,
+    error: focusError
+  } = await db
+
+    .from("focuses")
+
+    .select("*")
+
+    .eq("shop_id", shopId)
+
+    .eq("active", true)
+
+    .limit(1);
+
+  if (focusError) {
+
+    kpiGrid.innerHTML =
+      '<div class="empty">Erreur de chargement.</div>';
+
+    return;
+
+  }
+
+  currentFocus = focuses?.[0] || null;
+
+  if (!currentFocus) {
+
+    kpis = [];
+    entries = [];
+
+    kpiGrid.innerHTML =
+      '<div class="empty">🎯 Aucun focus actif pour ce shop.<br>Le Manager peut en créer un.</div>';
+
+    return;
+
+  }
+
+  const {
+    data: kpiData,
+    error: kpiError
+  } = await db
+
+    .from("focus_kpis")
+
+    .select("*")
+
+    .eq("focus_id", currentFocus.id)
+
+    .order("display_order");
+
+  if (kpiError) {
+
+    kpiGrid.innerHTML =
+      '<div class="empty">Erreur de chargement des KPI.</div>';
+
+    return;
+
+  }
+
+  kpis = kpiData || [];
+
+  const ids = kpis.map(k => k.id);
+
+  if (!ids.length) {
+
+    entries = [];
+
+    kpiGrid.innerHTML =
+      '<div class="empty">Aucun KPI configuré.</div>';
+
+    return;
+
+  }
+
+  const {
+    data: entryData,
+    error: entryError
+  } = await db
+
+    .from("sales_entries")
+
+    .select("*")
+
+    .in("kpi_id", ids)
+
+    .gte(
+      "created_at",
+      startOfPeriod("quarter").toISOString()
+    )
+
+    .order("created_at", {
+      ascending: true
+    })
+
+    .limit(10000);
+
+  if (entryError) {
+
+    kpiGrid.innerHTML =
+      '<div class="empty">Erreur de chargement des ventes.</div>';
+
+    return;
+
+  }
+
+  entries = entryData || [];
+
+  renderBoard();
+
+}
+
+
+// ==========================================
+// AFFICHAGE DES KPI
+// ==========================================
+
+function renderBoard() {
+
+  kpiGrid.innerHTML = "";
+
+  kpis.forEach(kpi => {
+
+    const actual =
+      salesForKpi(kpi.id);
+
+    const target =
+      kpi.daily_target *
+      targetMultiplier(currentPeriod);
+
+    const percent =
+      Math.round(actual / target * 100);
+
+    const projection =
+      projectionForKpi(actual);
+
+    const card =
+      document.createElement("div");
+
+    card.className = "kpi-card";
+
+
+    // NOM DU KPI
+
+    const title =
+      document.createElement("div");
+
+    title.className = "kpi-name";
+
+    title.textContent = kpi.name;
+
+
+    // SCORE
+
+    const score =
+      document.createElement("div");
+
+    score.className = "kpi-score";
+
+    score.textContent = actual + " ";
+
+    const small =
+      document.createElement("span");
+
+    small.textContent = "/ " + target;
+
+    score.appendChild(small);
+
+
+    // BARRE DE PROGRESSION
+
+    const progress =
+      document.createElement("div");
+
+    progress.className = "progress";
+
+    const fill =
+      document.createElement("div");
+
+    fill.className = "progress-fill";
+
+    fill.style.width =
+      Math.min(
+        Math.max(percent, 0),
+        100
+      ) + "%";
+
+    progress.appendChild(fill);
+
+
+    // POURCENTAGE
+
+    const percentEl =
+      document.createElement("div");
+
+    percentEl.className = "kpi-percent";
+
+    percentEl.textContent =
+      percent + "% de l'objectif";
+
+
+    // PROJECTION
+
+    const projectionEl =
+      document.createElement("div");
+
+    projectionEl.className = "projection";
+
+    if (projection !== null) {
+
+      projectionEl.textContent =
+
+        "Projection fin de période : " +
+
+        projection +
+
+        " / " +
+
+        target +
+
+        (projection >= target
+          ? " 🟢"
+          : " 🟠");
+
+    } else {
+
+      projectionEl.textContent =
+        "Chaque vente compte !";
+
+    }
+
+
+    // BOUTONS +1 / -1
+
+    const actions =
+      document.createElement("div");
+
+    actions.className = "kpi-actions";
+
+    const minus =
+      document.createElement("button");
+
+    minus.className = "minus";
+
+    minus.textContent = "−";
+
+    minus.onclick = () =>
+      changeScore(kpi.id, -1);
+
+
+    const plus =
+      document.createElement("button");
+
+    plus.className = "plus";
+
+    plus.textContent = "+";
+
+    plus.onclick = () =>
+      changeScore(kpi.id, 1);
+
+
+    actions.append(minus, plus);
+
+    card.append(
+      title,
+      score,
+      progress,
+      percentEl,
+      projectionEl,
+      actions
+    );
+
+    kpiGrid.appendChild(card);
+
+  });
+
+}
+
+
+// ==========================================
+// MODIFICATION DES SCORES
+// ==========================================
+
+async function changeScore(kpiId, delta) {
+
+  // Empêcher les scores négatifs
+
+  if (
+    delta < 0 &&
+    salesForKpi(kpiId) <= 0
+  ) {
+    return;
+  }
+
+  const { error } = await db
+
+    .from("sales_entries")
+
+    .insert({
+      kpi_id: kpiId,
+      delta: delta
+    });
+
+  if (error) {
+
+    alert(
+      "Impossible de modifier le score."
+    );
+
+    return;
+
+  }
+
+  await loadBoard();
+
+}
+
+
+// ==========================================
+// CHANGEMENT DE PERIODE
+// ==========================================
+
+document
+  .querySelectorAll(".period")
+  .forEach(button => {
+
+    button.addEventListener(
+      "click",
+      () => {
+
+        currentPeriod =
+          button.dataset.period;
+
+        document
+          .querySelectorAll(".period")
+          .forEach(b => {
+
+            b.classList.toggle(
+              "active",
+              b === button
+            );
+
+          });
+
+        renderBoard();
+
+      }
+    );
+
+  });
+
+
+// ==========================================
+// ACTUALISATION EN TEMPS REEL
+// ==========================================
+
+db.channel("sales-board-w2-live")
+
+  .on(
+    "postgres_changes",
+    {
+      event: "*",
+      schema: "public",
+      table: "sales_entries"
+    },
+    () => loadBoard()
+  )
+
+  .on(
+    "postgres_changes",
+    {
+      event: "*",
+      schema: "public",
+      table: "focuses"
+    },
+    () => loadBoard()
+  )
+
+  .on(
+    "postgres_changes",
+    {
+      event: "*",
+      schema: "public",
+      table: "focus_kpis"
+    },
+    () => loadBoard()
+  )
+
+  .subscribe();
+
+
+// ==========================================
+// DEMARRAGE
+// ==========================================
+
+if (
+  !Number.isInteger(shopId) ||
+  shopId < 1 ||
+  shopId > 12
+) {
+
+  shopNameEl.textContent =
+    "Shop inconnu";
+
+  kpiGrid.innerHTML =
+    '<div class="empty">Shop invalide.</div>';
+
+} else {
+
+  loadShop();
+
+  loadBoard();
+
+}
+
+</script>
+
+</body>
+</html>
