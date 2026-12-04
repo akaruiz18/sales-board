@@ -92,6 +92,11 @@ button, .btn {
   display: inline-block;
 }
 
+button:disabled {
+  opacity: .5;
+  cursor: wait;
+}
+
 .btn-primary {
   background: #4423a0;
   color: white;
@@ -157,7 +162,25 @@ button, .btn {
 }
 
 .hidden {
-  display: none;
+  display: none !important;
+}
+
+.kpi-summary {
+  padding: 13px;
+  background: #f8f6fd;
+  border-radius: 10px;
+  margin-bottom: 10px;
+}
+
+.warning {
+  background: #fff5e8;
+  border: 1px solid #f2d6ad;
+  color: #88521a;
+  border-radius: 10px;
+  padding: 13px;
+  font-size: 13px;
+  line-height: 1.6;
+  margin-top: 15px;
 }
 
 footer {
@@ -167,7 +190,7 @@ footer {
   color: #999;
 }
 
-@media(max-width: 600px) {
+@media(max-width:600px) {
   .card {
     padding: 20px;
   }
@@ -189,6 +212,7 @@ footer {
 <main class="container">
 
   <div class="navigation">
+
     <a id="backLink" class="btn btn-light">
       ← Retour au Sales Board
     </a>
@@ -200,7 +224,10 @@ footer {
     >
       🔒 Verrouiller
     </button>
+
   </div>
+
+  <!-- CONNEXION -->
 
   <section id="loginSection" class="card">
 
@@ -232,6 +259,8 @@ footer {
 
   </section>
 
+  <!-- ESPACE MANAGER -->
+
   <div id="managerSection" class="hidden">
 
     <section class="card">
@@ -239,11 +268,13 @@ footer {
       <h2 id="managerShop">Manager</h2>
 
       <p class="info">
-        Configurez les objectifs commerciaux
-        de votre shop.
+        Configurez et adaptez les objectifs
+        commerciaux de votre shop.
       </p>
 
     </section>
+
+    <!-- FOCUS ACTIF -->
 
     <section id="activeSection" class="card hidden">
 
@@ -253,24 +284,40 @@ footer {
 
       <div id="activeKpis"></div>
 
-      <p class="info">
-        La clôture supprimera les compteurs
-        du focus actuel. Cette action est définitive.
-      </p>
+      <div class="actions">
 
-      <button
-        id="closeFocusBtn"
-        class="btn-danger"
-        type="button"
-      >
-        🏁 Clôturer le focus
-      </button>
+        <button
+          id="editFocusBtn"
+          class="btn-primary"
+          type="button"
+        >
+          ✏️ Modifier le focus
+        </button>
+
+        <button
+          id="closeFocusBtn"
+          class="btn-danger"
+          type="button"
+        >
+          🏁 Clôturer le focus
+        </button>
+
+      </div>
+
+      <p class="info">
+        Vous pouvez modifier les objectifs
+        sans perdre les ventes enregistrées.
+      </p>
 
     </section>
 
-    <section id="createSection" class="card hidden">
+    <!-- FORMULAIRE CREATION / MODIFICATION -->
 
-      <h2>🎯 Nouveau focus commercial</h2>
+    <section id="formSection" class="card hidden">
+
+      <h2 id="formTitle">
+        🎯 Nouveau focus commercial
+      </h2>
 
       <label for="focusName">Nom du focus</label>
 
@@ -293,19 +340,38 @@ footer {
         + Ajouter un KPI
       </button>
 
+      <div id="editWarning" class="warning hidden">
+        ⚠️ Modifier un objectif recalcule
+        les objectifs de toutes les périodes.
+        Les ventes sont conservées.
+
+        <br><br>
+
+        Supprimer un KPI effacera
+        définitivement ses ventes.
+      </div>
+
       <div class="actions">
 
         <button
-          id="startFocusBtn"
+          id="saveFocusBtn"
           class="btn-primary"
           type="button"
         >
           🚀 Lancer le focus
         </button>
 
+        <button
+          id="cancelEditBtn"
+          class="btn-light hidden"
+          type="button"
+        >
+          Annuler
+        </button>
+
       </div>
 
-      <p id="createMessage"></p>
+      <p id="formMessage"></p>
 
     </section>
 
@@ -343,36 +409,20 @@ const params = new URLSearchParams(
 const shopId = Number(params.get("shop"));
 
 let currentFocus = null;
-let kpiCounter = 0;
+let existingKpis = [];
+
+let editMode = false;
 let busy = false;
+let kpiCounter = 0;
 
-const loginSection =
-  document.getElementById("loginSection");
+const $ = id => document.getElementById(id);
 
-const managerSection =
-  document.getElementById("managerSection");
-
-const activeSection =
-  document.getElementById("activeSection");
-
-const createSection =
-  document.getElementById("createSection");
-
-const kpiContainer =
-  document.getElementById("kpiContainer");
-
-const createMessage =
-  document.getElementById("createMessage");
-
-const backLink =
-  document.getElementById("backLink");
-
-backLink.href =
+$("backLink").href =
   "board-w2.html?shop=" + shopId;
 
 
 // ==========================================
-// CHARGEMENT DU SHOP
+// CHARGEMENT SHOP
 // ==========================================
 
 async function loadShop() {
@@ -385,118 +435,133 @@ async function loadShop() {
 
   if (error || !data) {
 
-    document.getElementById("loginShop")
-      .textContent = "Shop introuvable.";
+    $("loginShop").textContent =
+      "Shop introuvable.";
 
+    $("loginBtn").disabled = true;
     return;
 
   }
 
-  document.getElementById("loginShop")
-    .textContent = data.name;
+  $("loginShop").textContent = data.name;
 
-  document.getElementById("managerShop")
-    .textContent = "🏬 " + data.name;
+  $("managerShop").textContent =
+    "🏬 " + data.name;
 
 }
 
 
 // ==========================================
-// CONNEXION MANAGER
+// CONNEXION
 // ==========================================
 
 function login() {
 
-  const pin =
-    document.getElementById("pinInput").value;
+  const pin = $("pinInput").value;
 
   if (pin !== MANAGER_PIN) {
 
-    document.getElementById("loginError")
-      .textContent = "Code PIN incorrect.";
+    $("loginError").textContent =
+      "Code PIN incorrect.";
 
     return;
 
   }
 
-  document.getElementById("loginError")
-    .textContent = "";
+  $("loginError").textContent = "";
+  $("pinInput").value = "";
 
-  document.getElementById("pinInput").value = "";
+  $("loginSection").classList.add("hidden");
 
-  loginSection.classList.add("hidden");
+  $("managerSection").classList.remove("hidden");
 
-  managerSection.classList.remove("hidden");
-
-  document.getElementById("logoutBtn")
-    .classList.remove("hidden");
+  $("logoutBtn").classList.remove("hidden");
 
   loadManager();
 
 }
 
-document.getElementById("loginBtn")
-  .addEventListener("click", login);
+$("loginBtn").addEventListener("click", login);
 
-document.getElementById("pinInput")
-  .addEventListener("keydown", event => {
+$("pinInput").addEventListener(
+  "keydown",
+  event => {
 
     if (event.key === "Enter") {
       login();
     }
 
-  });
+  }
+);
 
 
 // ==========================================
 // VERROUILLAGE
 // ==========================================
 
-document.getElementById("logoutBtn")
-  .addEventListener("click", () => {
+$("logoutBtn").addEventListener(
+  "click",
+  () => {
 
-    managerSection.classList.add("hidden");
+    if (busy) return;
 
-    loginSection.classList.remove("hidden");
+    $("managerSection").classList.add("hidden");
 
-    document.getElementById("logoutBtn")
-      .classList.add("hidden");
+    $("loginSection").classList.remove("hidden");
 
-  });
+    $("logoutBtn").classList.add("hidden");
+
+    editMode = false;
+
+  }
+);
 
 
 // ==========================================
-// AJOUT DES KPI
+// CREATION DES CHAMPS KPI
 // ==========================================
 
-function addKpi() {
+function addKpi(data = null) {
 
   kpiCounter++;
 
   const item = document.createElement("div");
+
   item.className = "kpi-item";
 
+  // ID Supabase conservé pour les KPI existants
+
+  item.dataset.kpiId = data?.id || "";
+
   const title = document.createElement("h3");
+
   title.textContent = "KPI " + kpiCounter;
 
   const nameLabel = document.createElement("label");
   nameLabel.textContent = "Nom du KPI";
 
   const nameInput = document.createElement("input");
+
   nameInput.type = "text";
   nameInput.className = "kpi-name-input";
-  nameInput.placeholder = "Exemple : Postpaid";
   nameInput.maxLength = 100;
+  nameInput.placeholder = "Exemple : Postpaid";
+  nameInput.value = data?.name || "";
 
   const targetLabel = document.createElement("label");
   targetLabel.textContent = "Objectif quotidien";
 
   const targetInput = document.createElement("input");
+
   targetInput.type = "number";
   targetInput.className = "kpi-target-input";
   targetInput.min = "1";
   targetInput.step = "1";
   targetInput.placeholder = "Exemple : 10";
+
+  if (data) {
+    targetInput.value = data.daily_target;
+  }
 
   item.append(
     title,
@@ -506,27 +571,56 @@ function addKpi() {
     targetInput
   );
 
-  if (kpiCounter > 1) {
+  const removeBtn = document.createElement("button");
 
-    const removeBtn = document.createElement("button");
-    removeBtn.type = "button";
-    removeBtn.className = "btn-remove";
-    removeBtn.textContent = "Supprimer ce KPI";
+  removeBtn.type = "button";
+  removeBtn.className = "btn-remove";
+  removeBtn.textContent = "🗑️ Supprimer ce KPI";
 
-    removeBtn.addEventListener("click", () => {
-      item.remove();
-    });
+  removeBtn.addEventListener("click", () => {
 
-    item.appendChild(removeBtn);
+    if (busy) return;
 
-  }
+    const items = document.querySelectorAll(
+      ".kpi-item"
+    );
 
-  kpiContainer.appendChild(item);
+    if (items.length <= 1) {
+
+      alert(
+        "Le focus doit contenir au moins un KPI."
+      );
+
+      return;
+
+    }
+
+    if (item.dataset.kpiId) {
+
+      const confirmed = confirm(
+        "Retirer ce KPI du focus ?\n\n" +
+        "Ses ventes seront définitivement " +
+        "supprimées lors de l'enregistrement."
+      );
+
+      if (!confirmed) return;
+
+    }
+
+    item.remove();
+
+  });
+
+  item.appendChild(removeBtn);
+
+  $("kpiContainer").appendChild(item);
 
 }
 
-document.getElementById("addKpiBtn")
-  .addEventListener("click", addKpi);
+$("addKpiBtn").addEventListener(
+  "click",
+  () => addKpi()
+);
 
 
 // ==========================================
@@ -535,64 +629,48 @@ document.getElementById("addKpiBtn")
 
 async function loadManager() {
 
-  const { data, error } = await db
-    .from("focuses")
-    .select("*")
-    .eq("shop_id", shopId)
-    .eq("active", true)
-    .limit(1);
+  try {
 
-  if (error) {
-    alert("Erreur de chargement du focus.");
-    return;
-  }
-
-  currentFocus = data?.[0] || null;
-
-  if (currentFocus) {
-
-    createSection.classList.add("hidden");
-    activeSection.classList.remove("hidden");
-
-    document.getElementById("activeFocusName")
-      .textContent = currentFocus.name;
-
-    const { data: kpis, error: kpiError } = await db
-      .from("focus_kpis")
+    const { data, error } = await db
+      .from("focuses")
       .select("*")
-      .eq("focus_id", currentFocus.id)
-      .order("display_order");
+      .eq("shop_id", shopId)
+      .eq("active", true)
+      .limit(1);
 
-    if (kpiError) {
-      alert("Erreur de chargement des KPI.");
-      return;
+    if (error) throw error;
+
+    currentFocus = data?.[0] || null;
+
+    existingKpis = [];
+
+    if (currentFocus) {
+
+      const result = await db
+        .from("focus_kpis")
+        .select("*")
+        .eq("focus_id", currentFocus.id)
+        .order("display_order");
+
+      if (result.error) throw result.error;
+
+      existingKpis = result.data || [];
+
+      showActiveFocus();
+
+    } else {
+
+      showCreateForm();
+
     }
 
-    const container =
-      document.getElementById("activeKpis");
+  } catch (error) {
 
-    container.replaceChildren();
+    console.error(error);
 
-    (kpis || []).forEach(kpi => {
-
-      const p = document.createElement("p");
-
-      p.textContent =
-        "🎯 " + kpi.name +
-        " : " + kpi.daily_target + " / jour";
-
-      container.appendChild(p);
-
-    });
-
-  } else {
-
-    activeSection.classList.add("hidden");
-    createSection.classList.remove("hidden");
-
-    kpiContainer.replaceChildren();
-    kpiCounter = 0;
-    addKpi();
+    alert(
+      "Erreur de chargement de l'espace Manager."
+    );
 
   }
 
@@ -600,37 +678,172 @@ async function loadManager() {
 
 
 // ==========================================
-// CREATION DU FOCUS
+// AFFICHAGE FOCUS ACTIF
 // ==========================================
 
-async function startFocus() {
+function showActiveFocus() {
 
-  if (busy) return;
+  editMode = false;
 
-  const name =
-    document.getElementById("focusName")
-      .value.trim();
+  $("activeSection").classList.remove("hidden");
+  $("formSection").classList.add("hidden");
+
+  $("activeFocusName").textContent =
+    currentFocus.name;
+
+  $("activeKpis").replaceChildren();
+
+  existingKpis.forEach(kpi => {
+
+    const div = document.createElement("div");
+
+    div.className = "kpi-summary";
+
+    div.textContent =
+      "🎯 " + kpi.name +
+      " : " + kpi.daily_target +
+      " / jour";
+
+    $("activeKpis").appendChild(div);
+
+  });
+
+}
+
+
+// ==========================================
+// NOUVEAU FOCUS
+// ==========================================
+
+function showCreateForm() {
+
+  editMode = false;
+
+  $("activeSection").classList.add("hidden");
+  $("formSection").classList.remove("hidden");
+
+  $("formTitle").textContent =
+    "🎯 Nouveau focus commercial";
+
+  $("saveFocusBtn").textContent =
+    "🚀 Lancer le focus";
+
+  $("cancelEditBtn").classList.add("hidden");
+  $("editWarning").classList.add("hidden");
+
+  $("focusName").value = "";
+
+  $("kpiContainer").replaceChildren();
+
+  $("formMessage").textContent = "";
+
+  kpiCounter = 0;
+
+  addKpi();
+
+}
+
+
+// ==========================================
+// MODIFIER UN FOCUS
+// ==========================================
+
+function showEditForm() {
+
+  if (!currentFocus) return;
+
+  editMode = true;
+
+  $("activeSection").classList.add("hidden");
+  $("formSection").classList.remove("hidden");
+
+  $("formTitle").textContent =
+    "✏️ Modifier le focus";
+
+  $("saveFocusBtn").textContent =
+    "💾 Enregistrer les modifications";
+
+  $("cancelEditBtn").classList.remove("hidden");
+  $("editWarning").classList.remove("hidden");
+
+  $("focusName").value =
+    currentFocus.name;
+
+  $("kpiContainer").replaceChildren();
+
+  $("formMessage").textContent = "";
+
+  kpiCounter = 0;
+
+  existingKpis.forEach(kpi => {
+    addKpi(kpi);
+  });
+
+  if (!existingKpis.length) {
+    addKpi();
+  }
+
+}
+
+$("editFocusBtn").addEventListener(
+  "click",
+  showEditForm
+);
+
+
+// ==========================================
+// ANNULER MODIFICATION
+// ==========================================
+
+$("cancelEditBtn").addEventListener(
+  "click",
+  () => {
+
+    if (busy) return;
+
+    showActiveFocus();
+
+  }
+);
+
+
+// ==========================================
+// LECTURE ET VALIDATION FORMULAIRE
+// ==========================================
+
+function readForm() {
+
+  const name = $("focusName").value.trim();
 
   if (!name) {
+
     alert("Indiquez un nom pour le focus.");
-    return;
+    return null;
+
   }
 
   const items = [
     ...document.querySelectorAll(".kpi-item")
   ];
 
+  if (!items.length) {
+
+    alert("Ajoutez au moins un KPI.");
+    return null;
+
+  }
+
   const kpis = [];
 
   for (const item of items) {
 
-    const kpiName =
-      item.querySelector(".kpi-name-input")
-        .value.trim();
+    const kpiName = item
+      .querySelector(".kpi-name-input")
+      .value.trim();
 
-    const rawTarget =
-      item.querySelector(".kpi-target-input")
-        .value.trim();
+    const rawTarget = item
+      .querySelector(".kpi-target-input")
+      .value.trim();
 
     const target = Number(rawTarget);
 
@@ -642,69 +855,73 @@ async function startFocus() {
     ) {
 
       alert(
-        "Complétez chaque KPI avec un nom " +
-        "et un objectif entier supérieur à zéro."
+        "Chaque KPI doit avoir un nom et " +
+        "un objectif entier supérieur à zéro."
       );
 
-      return;
+      return null;
 
     }
 
     kpis.push({
+
+      id: item.dataset.kpiId
+        ? Number(item.dataset.kpiId)
+        : null,
+
       name: kpiName,
+
       daily_target: target,
+
       display_order: kpis.length
+
     });
 
   }
 
-  if (!kpis.length) {
-    alert("Ajoutez au moins un KPI.");
-    return;
-  }
+  return {
+    name,
+    kpis
+  };
+
+}
+
+
+// ==========================================
+// ENREGISTRER FOCUS
+// ==========================================
+
+async function saveFocus() {
+
+  if (busy) return;
+
+  const form = readForm();
+
+  if (!form) return;
 
   busy = true;
 
-  const startBtn =
-    document.getElementById("startFocusBtn");
+  $("saveFocusBtn").disabled = true;
 
-  startBtn.disabled = true;
-  createMessage.textContent = "Création en cours...";
-
-  let createdFocusId = null;
+  $("formMessage").className = "";
+  $("formMessage").textContent =
+    "Enregistrement en cours...";
 
   try {
 
-    const { data: focus, error: focusError } = await db
-      .from("focuses")
-      .insert({
-        shop_id: shopId,
-        name: name,
-        active: true
-      })
-      .select()
-      .single();
+    if (editMode) {
 
-    if (focusError) throw focusError;
+      await updateFocus(form);
 
-    createdFocusId = focus.id;
+    } else {
 
-    const payload = kpis.map(kpi => ({
-      ...kpi,
-      focus_id: focus.id
-    }));
+      await createFocus(form);
 
-    const { error: kpiError } = await db
-      .from("focus_kpis")
-      .insert(payload);
+    }
 
-    if (kpiError) throw kpiError;
-
-    createMessage.className = "success";
-    createMessage.textContent =
-      "Focus créé avec succès !";
-
-    document.getElementById("focusName").value = "";
+    $("formMessage").className = "success";
+    $("formMessage").textContent =
+      "Enregistrement réussi !";
 
     await loadManager();
 
@@ -712,35 +929,255 @@ async function startFocus() {
 
     console.error(error);
 
-    // Nettoyer un focus incomplet si possible
-    if (createdFocusId) {
+    $("formMessage").className = "error";
 
-      await db
-        .from("focuses")
-        .delete()
-        .eq("id", createdFocusId);
-
-    }
-
-    createMessage.className = "error";
-    createMessage.textContent =
-      "Impossible de créer le focus. Vérifiez les données.";
+    $("formMessage").textContent =
+      "Erreur lors de l'enregistrement. " +
+      "Vérifiez les données avant de réessayer.";
 
   } finally {
 
     busy = false;
-    startBtn.disabled = false;
+
+    $("saveFocusBtn").disabled = false;
 
   }
 
 }
 
-document.getElementById("startFocusBtn")
-  .addEventListener("click", startFocus);
+$("saveFocusBtn").addEventListener(
+  "click",
+  saveFocus
+);
 
 
 // ==========================================
-// CLOTURE DU FOCUS
+// CREER UN FOCUS
+// ==========================================
+
+async function createFocus(form) {
+
+  let createdFocusId = null;
+
+  try {
+
+    const { data, error } = await db
+      .from("focuses")
+      .insert({
+
+        shop_id: shopId,
+
+        name: form.name,
+
+        active: true
+
+      })
+      .select()
+      .single();
+
+    if (error) throw error;
+
+    createdFocusId = data.id;
+
+    const payload = form.kpis.map(kpi => ({
+
+      focus_id: data.id,
+
+      name: kpi.name,
+
+      daily_target: kpi.daily_target,
+
+      display_order: kpi.display_order
+
+    }));
+
+    const result = await db
+      .from("focus_kpis")
+      .insert(payload);
+
+    if (result.error) {
+      throw result.error;
+    }
+
+  } catch (error) {
+
+    if (createdFocusId) {
+
+      const cleanup = await db
+        .from("focuses")
+        .delete()
+        .eq("id", createdFocusId);
+
+      if (cleanup.error) {
+        console.error(
+          "Nettoyage incomplet :",
+          cleanup.error
+        );
+      }
+
+    }
+
+    throw error;
+
+  }
+
+}
+
+
+// ==========================================
+// MODIFIER UN FOCUS
+// ==========================================
+
+async function updateFocus(form) {
+
+  if (!currentFocus) {
+    throw new Error("Aucun focus actif.");
+  }
+
+  const focusId = currentFocus.id;
+
+  const oldIds = existingKpis.map(kpi => kpi.id);
+
+  const keptIds = form.kpis
+    .filter(kpi => kpi.id !== null)
+    .map(kpi => kpi.id);
+
+  // Vérifier que les identifiants existants
+  // appartiennent bien au focus.
+
+  if (
+    keptIds.some(id => !oldIds.includes(id)) ||
+    new Set(keptIds).size !== keptIds.length
+  ) {
+
+    throw new Error("Identifiant KPI invalide.");
+
+  }
+
+  const removedIds = oldIds.filter(
+    id => !keptIds.includes(id)
+  );
+
+  // Confirmation supplémentaire
+  // avant toute suppression définitive.
+
+  if (removedIds.length) {
+
+    const confirmed = confirm(
+
+      "Attention !\n\n" +
+
+      removedIds.length +
+
+      " KPI vont être supprimés.\n" +
+
+      "Leurs ventes seront définitivement effacées.\n\n" +
+
+      "Continuer ?"
+
+    );
+
+    if (!confirmed) {
+
+      throw new Error(
+        "Suppression annulée. Aucune modification enregistrée."
+      );
+
+    }
+
+  }
+
+  // 1. Modifier le nom du focus
+
+  const focusResult = await db
+    .from("focuses")
+    .update({
+      name: form.name
+    })
+    .eq("id", focusId)
+    .eq("shop_id", shopId);
+
+  if (focusResult.error) {
+    throw focusResult.error;
+  }
+
+  // 2. Modifier les KPI existants
+
+  for (const kpi of form.kpis) {
+
+    if (kpi.id === null) continue;
+
+    const result = await db
+      .from("focus_kpis")
+      .update({
+
+        name: kpi.name,
+
+        daily_target: kpi.daily_target,
+
+        display_order: kpi.display_order
+
+      })
+      .eq("id", kpi.id)
+      .eq("focus_id", focusId);
+
+    if (result.error) {
+      throw result.error;
+    }
+
+  }
+
+  // 3. Ajouter les nouveaux KPI
+
+  const newKpis = form.kpis
+    .filter(kpi => kpi.id === null)
+    .map(kpi => ({
+
+      focus_id: focusId,
+
+      name: kpi.name,
+
+      daily_target: kpi.daily_target,
+
+      display_order: kpi.display_order
+
+    }));
+
+  if (newKpis.length) {
+
+    const result = await db
+      .from("focus_kpis")
+      .insert(newKpis);
+
+    if (result.error) {
+      throw result.error;
+    }
+
+  }
+
+  // 4. Supprimer les KPI retirés
+  // Les ventes liées sont supprimées
+  // automatiquement par Supabase.
+
+  if (removedIds.length) {
+
+    const result = await db
+      .from("focus_kpis")
+      .delete()
+      .eq("focus_id", focusId)
+      .in("id", removedIds);
+
+    if (result.error) {
+      throw result.error;
+    }
+
+  }
+
+}
+
+
+// ==========================================
+// CLOTURER FOCUS
 // ==========================================
 
 async function closeFocus() {
@@ -748,42 +1185,36 @@ async function closeFocus() {
   if (busy || !currentFocus) return;
 
   const confirmed = confirm(
+
     "Clôturer ce focus ?\n\n" +
-    "Tous les compteurs associés seront supprimés.\n" +
+
+    "Tous les compteurs seront supprimés.\n" +
+
     "Cette action est définitive."
+
   );
 
   if (!confirmed) return;
 
   busy = true;
 
-  const closeBtn =
-    document.getElementById("closeFocusBtn");
-
-  closeBtn.disabled = true;
+  $("closeFocusBtn").disabled = true;
 
   try {
 
     const focusId = currentFocus.id;
 
-    // Supprimer les KPI.
-    // Les ventes liées sont supprimées en cascade.
+    // Supprimer le focus.
+    // Les KPI et leurs ventes sont
+    // supprimés en cascade.
 
-    const { error: kpiError } = await db
-      .from("focus_kpis")
-      .delete()
-      .eq("focus_id", focusId);
-
-    if (kpiError) throw kpiError;
-
-    // Supprimer le focus
-
-    const { error: focusError } = await db
+    const { error } = await db
       .from("focuses")
       .delete()
-      .eq("id", focusId);
+      .eq("id", focusId)
+      .eq("shop_id", shopId);
 
-    if (focusError) throw focusError;
+    if (error) throw error;
 
     currentFocus = null;
 
@@ -794,19 +1225,25 @@ async function closeFocus() {
   } catch (error) {
 
     console.error(error);
-    alert("Erreur lors de la clôture du focus.");
+
+    alert(
+      "Erreur lors de la clôture du focus."
+    );
 
   } finally {
 
     busy = false;
-    closeBtn.disabled = false;
+
+    $("closeFocusBtn").disabled = false;
 
   }
 
 }
 
-document.getElementById("closeFocusBtn")
-  .addEventListener("click", closeFocus);
+$("closeFocusBtn").addEventListener(
+  "click",
+  closeFocus
+);
 
 
 // ==========================================
@@ -819,10 +1256,10 @@ if (
   shopId > 12
 ) {
 
-  document.getElementById("loginShop")
-    .textContent = "Shop invalide.";
+  $("loginShop").textContent =
+    "Shop invalide.";
 
-  document.getElementById("loginBtn").disabled = true;
+  $("loginBtn").disabled = true;
 
 } else {
 
