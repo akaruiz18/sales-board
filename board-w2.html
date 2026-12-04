@@ -110,8 +110,6 @@ header p {
   color: white;
 }
 
-/* BANDEAU DE PERIODE */
-
 .period-label {
   background: #eae3fa;
   color: #4423a0;
@@ -144,24 +142,39 @@ header p {
   margin-bottom: 18px;
 }
 
+/* ==========================================
+   NOUVELLE DISPOSITION DES COMPTEURS
+   ========================================== */
+
+.kpi-counter-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
 .kpi-score {
   display: flex;
   align-items: center;
+  justify-content: center;
   gap: 5px;
-  margin-bottom: 15px;
+  min-width: 0;
+  flex: 1;
 }
 
 .kpi-score input {
-  width: 105px;
-  max-width: 45%;
+  width: 85px;
+  min-width: 0;
   border: 1px solid transparent;
   border-radius: 8px;
   background: transparent;
   color: #28223b;
-  font-size: 32px;
+  font-size: 30px;
   font-weight: bold;
   font-family: inherit;
-  padding: 3px 5px;
+  text-align: center;
+  padding: 3px;
   outline: none;
   -moz-appearance: textfield;
 }
@@ -191,7 +204,39 @@ header p {
   font-size: 15px;
   color: #999;
   font-weight: normal;
+  white-space: nowrap;
 }
+
+.counter-btn {
+  flex-shrink: 0;
+  width: 50px;
+  height: 46px;
+  font-size: 25px;
+  font-weight: bold;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.counter-btn:disabled {
+  opacity: .5;
+  cursor: wait;
+}
+
+.minus {
+  background: white;
+  border: 1px solid #ddd5f1;
+  color: #4423a0;
+}
+
+.plus {
+  background: #4423a0;
+  border: none;
+  color: white;
+}
+
+/* ==========================================
+   BARRES DE PROGRESSION
+   ========================================== */
 
 .progress {
   background: #e8e3f5;
@@ -236,38 +281,6 @@ header p {
 .projection .bad {
   color: #c06b15;
   font-weight: bold;
-}
-
-.kpi-actions {
-  display: flex;
-  justify-content: space-between;
-  margin-top: 22px;
-}
-
-.kpi-actions button {
-  width: 55px;
-  height: 45px;
-  font-size: 25px;
-  font-weight: bold;
-  border-radius: 10px;
-  cursor: pointer;
-}
-
-.kpi-actions button:disabled {
-  opacity: .5;
-  cursor: wait;
-}
-
-.minus {
-  background: white;
-  border: 1px solid #ddd5f1;
-  color: #4423a0;
-}
-
-.plus {
-  background: #4423a0;
-  border: none;
-  color: white;
 }
 
 .empty {
@@ -317,6 +330,20 @@ footer {
   header h1 {
     font-size: 25px;
   }
+
+  .kpi-counter-row {
+    gap: 6px;
+  }
+
+  .counter-btn {
+    width: 45px;
+    height: 43px;
+  }
+
+  .kpi-score input {
+    width: 75px;
+    font-size: 27px;
+  }
 }
 </style>
 </head>
@@ -331,6 +358,7 @@ footer {
 <main class="container">
 
   <div class="navigation">
+
     <a href="index.html" class="btn btn-light">
       ← Retour aux shops
     </a>
@@ -338,27 +366,34 @@ footer {
     <a id="managerLink" class="btn btn-manager">
       🔐 Manager
     </a>
+
   </div>
 
   <div class="shop-title">
     <h2 id="shopName">Chargement...</h2>
-    <p>Notre progression commerciale</p>
+    <p>Évolution du Focus</p>
   </div>
 
   <div id="focusLabel" class="focus-label"></div>
 
   <div class="periods">
-    <button type="button" class="period active"
-      data-period="day">Jour</button>
 
-    <button type="button" class="period"
-      data-period="week">Semaine</button>
+    <button type="button" class="period active" data-period="day">
+      Jour
+    </button>
 
-    <button type="button" class="period"
-      data-period="month">Mois</button>
+    <button type="button" class="period" data-period="week">
+      Semaine
+    </button>
 
-    <button type="button" class="period"
-      data-period="quarter">Trimestre</button>
+    <button type="button" class="period" data-period="month">
+      Mois
+    </button>
+
+    <button type="button" class="period" data-period="quarter">
+      Trimestre
+    </button>
+
   </div>
 
   <div id="periodLabel" class="period-label"></div>
@@ -367,7 +402,9 @@ footer {
 
 </main>
 
-<footer>Sales Board • Wallonie 2</footer>
+<footer>
+  Sales Board • Wallonie 2
+</footer>
 
 <script>
 
@@ -470,6 +507,7 @@ function todayKey() {
 // ==========================================
 
 function parseDate(key) {
+
   const [year, month, day] =
     key.split("-").map(Number);
 
@@ -483,8 +521,13 @@ function formatDate(date) {
 }
 
 function addDays(key, number) {
+
   const date = parseDate(key);
-  date.setUTCDate(date.getUTCDate() + number);
+
+  date.setUTCDate(
+    date.getUTCDate() + number
+  );
+
   return formatDate(date);
 }
 
@@ -503,9 +546,6 @@ function startOfPeriod(period) {
 
   if (period === "week") {
 
-    // Lundi = début de semaine.
-    // Dimanche = dernier jour.
-
     const weekday =
       (date.getUTCDay() + 6) % 7;
 
@@ -519,6 +559,7 @@ function startOfPeriod(period) {
   }
 
   if (period === "quarter") {
+
     date.setUTCMonth(
       Math.floor(date.getUTCMonth() / 3) * 3,
       1
@@ -567,13 +608,11 @@ function endOfPeriod(period) {
 // JOURS COMMERCIAUX
 // ==========================================
 
-// Lundi à samedi uniquement.
-// Dimanche exclu de la moyenne,
-// mais ses ventes sont comptabilisées.
-
 function countBusinessDays(startKey, endKey) {
 
-  if (startKey > endKey) return 0;
+  if (startKey > endKey) {
+    return 0;
+  }
 
   let count = 0;
 
@@ -605,8 +644,6 @@ function isoWeekInfo(key) {
   const weekday =
     date.getUTCDay() || 7;
 
-  // Le jeudi détermine l'année ISO.
-
   date.setUTCDate(
     date.getUTCDate() + 4 - weekday
   );
@@ -620,9 +657,7 @@ function isoWeekInfo(key) {
 
   const week = Math.ceil(
     (
-      (
-        date - firstDay
-      ) / 86400000 + 1
+      (date - firstDay) / 86400000 + 1
     ) / 7
   );
 
@@ -658,7 +693,6 @@ function updatePeriodLabel() {
       "📅 " +
       text.charAt(0).toUpperCase() +
       text.slice(1);
-
   }
 
   if (currentPeriod === "week") {
@@ -670,7 +704,6 @@ function updatePeriodLabel() {
       info.week +
       " • " +
       info.year;
-
   }
 
   if (currentPeriod === "month") {
@@ -688,7 +721,6 @@ function updatePeriodLabel() {
       "📊 " +
       text.charAt(0).toUpperCase() +
       text.slice(1);
-
   }
 
   if (currentPeriod === "quarter") {
@@ -701,7 +733,6 @@ function updatePeriodLabel() {
       quarter +
       " • " +
       date.getUTCFullYear();
-
   }
 }
 
@@ -766,22 +797,6 @@ function salesForKpi(kpiId, period) {
 // PROJECTIONS COMMERCIALES
 // ==========================================
 
-// Les objectifs restent fixes :
-// 6 jours / semaine
-// 25 jours / mois
-// 75 jours / trimestre
-//
-// Le calendrier réel sert à mesurer
-// l'avancement de la période.
-//
-// Les dimanches apportent des ventes
-// supplémentaires sans augmenter
-// le nombre de jours observés.
-//
-// Un focus commencé en cours de période
-// ne projette que les jours restants
-// à partir de son lancement.
-
 function calculateProjection(actual, period) {
 
   if (period === "day") {
@@ -826,9 +841,6 @@ function calculateProjection(actual, period) {
       periodEnd
     );
 
-  // Pas de moyenne exploitable
-  // avant le premier jour commercial.
-
   if (observedDays <= 0) {
     return null;
   }
@@ -836,22 +848,11 @@ function calculateProjection(actual, period) {
   const average =
     actual / observedDays;
 
-  // Les références fixes sont réparties
-  // proportionnellement aux jours
-  // commerciaux du calendrier réel.
-  //
-  // Cela permet de respecter les mois
-  // de 28, 29, 30 et 31 jours.
-
   const remainingReferenceDays =
     calendarTotal > 0
       ? remainingCalendar *
         referenceDays / calendarTotal
       : 0;
-
-  // Le résultat déjà réalisé est acquis.
-  // On ajoute la production attendue
-  // sur les jours restants.
 
   const projected = Math.max(
     actual,
@@ -1056,7 +1057,6 @@ async function loadBoard() {
 
       reloadPending = false;
       loadBoard();
-
     }
   }
 }
@@ -1064,15 +1064,6 @@ async function loadBoard() {
 // ==========================================
 // MODIFICATION DES SCORES
 // ==========================================
-
-// Le vendeur remplace directement
-// la valeur affichée.
-//
-// Exemple :
-// 15 -> 25 = +10
-// 25 -> 20 = -5
-//
-// Les corrections sont datées du jour.
 
 async function setScore(kpiId, newValue, period) {
 
@@ -1217,7 +1208,6 @@ function renderBoard() {
 
   if (changingScore) return;
 
-  // Ne pas effacer une saisie en cours.
   if (
     kpiGrid.contains(document.activeElement) &&
     document.activeElement.matches(
@@ -1257,7 +1247,7 @@ function renderBoard() {
 
     card.className = "kpi-card";
 
-    // NOM KPI
+    // NOM DU KPI
 
     const title =
       document.createElement("div");
@@ -1265,7 +1255,37 @@ function renderBoard() {
     title.className = "kpi-name";
     title.textContent = kpi.name;
 
-    // COMPTEUR MODIFIABLE
+    // ======================================
+    // NOUVELLE LIGNE : - COMPTEUR +
+    // ======================================
+
+    const counterRow =
+      document.createElement("div");
+
+    counterRow.className =
+      "kpi-counter-row";
+
+    // BOUTON MOINS
+
+    const minus =
+      document.createElement("button");
+
+    minus.type = "button";
+    minus.className = "counter-btn minus";
+    minus.textContent = "−";
+    minus.title = "Retirer une vente";
+
+    minus.setAttribute(
+      "aria-label",
+      "Retirer une vente " + kpi.name
+    );
+
+    minus.addEventListener(
+      "click",
+      () => changeScore(kpi.id, -1)
+    );
+
+    // COMPTEUR CENTRAL
 
     const score =
       document.createElement("div");
@@ -1390,7 +1410,37 @@ function renderBoard() {
       saveNewScore
     );
 
+    // BOUTON PLUS
+
+    const plus =
+      document.createElement("button");
+
+    plus.type = "button";
+    plus.className = "counter-btn plus";
+    plus.textContent = "+";
+    plus.title = "Ajouter une vente";
+
+    plus.setAttribute(
+      "aria-label",
+      "Ajouter une vente " + kpi.name
+    );
+
+    plus.addEventListener(
+      "click",
+      () => changeScore(kpi.id, 1)
+    );
+
+    // ASSEMBLAGE DE LA LIGNE
+
+    counterRow.append(
+      minus,
+      score,
+      plus
+    );
+
+    // ======================================
     // BARRE DE PROGRESSION
+    // ======================================
 
     const progress =
       document.createElement("div");
@@ -1421,7 +1471,9 @@ function renderBoard() {
     percentEl.textContent =
       percent + "% de l'objectif";
 
+    // ======================================
     // PROJECTION
+    // ======================================
 
     const projectionEl =
       document.createElement("div");
@@ -1499,49 +1551,14 @@ function renderBoard() {
         "le premier jour commercial.";
     }
 
-    // BOUTONS +1 / -1
-
-    const actions =
-      document.createElement("div");
-
-    actions.className =
-      "kpi-actions";
-
-    const minus =
-      document.createElement("button");
-
-    minus.type = "button";
-    minus.className = "minus";
-    minus.textContent = "−";
-    minus.title = "Retirer une vente";
-
-    minus.addEventListener(
-      "click",
-      () => changeScore(kpi.id, -1)
-    );
-
-    const plus =
-      document.createElement("button");
-
-    plus.type = "button";
-    plus.className = "plus";
-    plus.textContent = "+";
-    plus.title = "Ajouter une vente";
-
-    plus.addEventListener(
-      "click",
-      () => changeScore(kpi.id, 1)
-    );
-
-    actions.append(minus, plus);
+    // ASSEMBLAGE DE LA CARTE
 
     card.append(
       title,
-      score,
+      counterRow,
       progress,
       percentEl,
-      projectionEl,
-      actions
+      projectionEl
     );
 
     kpiGrid.appendChild(card);
@@ -1559,9 +1576,6 @@ document
     button.addEventListener(
       "click",
       () => {
-
-        // Valider une éventuelle saisie
-        // avant de changer de période.
 
         if (
           document.activeElement &&
