@@ -1407,7 +1407,9 @@ function createKpiCard(kpi, focus, type) {
 
 const remainingEl = document.createElement("div");
 remainingEl.className = "kpi-remaining";
-
+if (actual === target) {
+ remainingEl.style.display = "none";
+}
 const remaining = Math.max(0, target - actual);
 const exceeded = Math.max(0, actual - target);
 
