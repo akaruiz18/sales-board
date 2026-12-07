@@ -1356,10 +1356,14 @@ function createFocusNotification(type) {
   "Partageons cette victoire avec le manager ! 🚀";
 
  const button = document.createElement("button");
- button.type = "button";
- button.className = "manager-notification-btn";
- button.disabled = true;
- button.textContent = "⏳ Vérification...";
+button.type = "button";
+button.className = "manager-notification-btn";
+button.disabled = true;
+button.textContent = "⏳ Vérification...";
+
+// Masquer le bloc tant que son statut
+// n'est pas connu.
+box.style.visibility = "hidden";
 
  const errorEl = document.createElement("div");
  errorEl.className = "manager-notification-error";
@@ -1486,6 +1490,9 @@ function createFocusNotification(type) {
 
    showReady();
   }
+  // Afficher uniquement lorsque le statut
+// est correctement déterminé.
+box.style.visibility = "visible";
  }
 
  // ==========================================
