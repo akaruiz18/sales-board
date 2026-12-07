@@ -693,6 +693,9 @@ let changingScore = false;
 let lastDate = "";
 
 let boardReady = false;
+  // Dernier statut connu de la notification collective
+let collectiveNotificationStatus = null;
+let collectiveNotificationDate = todayKey();
 
 const celebratedKpis = new Set();
 
@@ -1307,8 +1310,27 @@ function createCollectiveNotification() {
 
  box.append(title, text, button, errorEl);
 
- let state = "checking";
- let busy = false;
+let state = "checking";
+let busy = false;
+
+// Réinitialiser le cache au changement de jour
+if (collectiveNotificationDate !== todayKey()) {
+ collectiveNotificationDate = todayKey();
+ collectiveNotificationStatus = null;
+}
+
+// Réafficher immédiatement le dernier statut connu
+if (collectiveNotificationStatus === "sent") {
+
+ state = "sent";
+
+ button.disabled = true;
+ button.textContent = "✅ Manager prévenu ! 🎉";
+
+ text.textContent =
+  "🏆 Bravo l'équipe ! Votre victoire a été partagée.";
+
+}
 
  // Conserver une préparation en cours
  // pendant les actualisations du tableau.
@@ -1342,6 +1364,7 @@ function createCollectiveNotification() {
 
    state = "sent";
    sessionStorage.removeItem(pendingKey);
+    collectiveNotificationStatus = "sent";
 
    button.disabled = true;
    button.classList.remove("pending");
@@ -1497,6 +1520,7 @@ function createCollectiveNotification() {
 
      state = "sent";
      sessionStorage.removeItem(pendingKey);
+      collectiveNotificationStatus = "sent";
 
      button.classList.remove("pending");
      button.textContent = "✅ Manager prévenu ! 🎉";
