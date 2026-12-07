@@ -10,363 +10,364 @@
 
 <style>
 * {
-  box-sizing: border-box;
+ box-sizing: border-box;
 }
 
 body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: #f5f3fb;
-  color: #28223b;
+ margin: 0;
+ font-family: Arial, sans-serif;
+ background: #f5f3fb;
+ color: #28223b;
 }
 
 header {
-  background: linear-gradient(120deg, #32138c, #7548d8);
-  color: white;
-  padding: 28px 20px;
-  text-align: center;
+ background: linear-gradient(120deg, #32138c, #7548d8);
+ color: white;
+ padding: 28px 20px;
+ text-align: center;
 }
 
 header h1 {
-  margin: 0;
-  font-size: 30px;
-  letter-spacing: 2px;
+ margin: 0;
+ font-size: 30px;
+ letter-spacing: 2px;
 }
 
 header p {
-  margin: 8px 0;
-  opacity: .9;
+ margin: 8px 0;
+ opacity: .9;
 }
 
 .container {
-  max-width: 1050px;
-  margin: 30px auto;
-  padding: 0 18px;
+ max-width: 1050px;
+ margin: 30px auto;
+ padding: 0 18px;
 }
 
 .navigation {
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 25px;
+ display: flex;
+ justify-content: space-between;
+ gap: 12px;
+ margin-bottom: 25px;
 }
 
 .btn {
-  border: none;
-  border-radius: 10px;
-  padding: 11px 17px;
-  font-weight: bold;
-  cursor: pointer;
-  text-decoration: none;
-  font-size: 14px;
+ border: none;
+ border-radius: 10px;
+ padding: 11px 17px;
+ font-weight: bold;
+ cursor: pointer;
+ text-decoration: none;
+ font-size: 14px;
 }
 
 .btn-light {
-  background: white;
-  color: #4423a0;
-  border: 1px solid #ddd5f1;
+ background: white;
+ color: #4423a0;
+ border: 1px solid #ddd5f1;
 }
 
 .btn-manager {
-  background: #4423a0;
-  color: white;
+ background: #4423a0;
+ color: white;
 }
 
 .shop-title {
-  text-align: center;
-  margin-bottom: 22px;
+ text-align: center;
+ margin-bottom: 22px;
 }
 
 .shop-title h2 {
-  margin-bottom: 8px;
-  font-size: 27px;
+ margin-bottom: 8px;
+ font-size: 27px;
 }
 
 .shop-title p {
-  color: #777;
+ color: #777;
 }
 
 .periods {
-  display: flex;
-  gap: 8px;
-  margin-bottom: 15px;
-  flex-wrap: wrap;
+ display: flex;
+ gap: 8px;
+ margin-bottom: 15px;
+ flex-wrap: wrap;
 }
 
 .period {
-  flex: 1;
-  min-width: 80px;
-  padding: 12px;
-  background: white;
-  border: 1px solid #ddd5f1;
-  border-radius: 10px;
-  cursor: pointer;
-  font-weight: bold;
-  color: #4423a0;
+ flex: 1;
+ min-width: 80px;
+ padding: 12px;
+ background: white;
+ border: 1px solid #ddd5f1;
+ border-radius: 10px;
+ cursor: pointer;
+ font-weight: bold;
+ color: #4423a0;
 }
 
 .period.active {
-  background: #4423a0;
-  color: white;
+ background: #4423a0;
+ color: white;
 }
 
 .period-label {
-  background: #eae3fa;
-  color: #4423a0;
-  border: 1px solid #ded2f6;
-  border-radius: 12px;
-  padding: 14px;
-  text-align: center;
-  font-size: 17px;
-  font-weight: bold;
-  margin-bottom: 25px;
+ background: #eae3fa;
+ color: #4423a0;
+ border: 1px solid #ded2f6;
+ border-radius: 12px;
+ padding: 14px;
+ text-align: center;
+ font-size: 17px;
+ font-weight: bold;
+ margin-bottom: 25px;
 }
 
 /* ==========================================
-   SECTIONS FOCUS
-   ========================================== */
+ SECTIONS FOCUS
+ ========================================== */
 
 .focus-section {
-  margin-bottom: 28px;
-  padding: 22px;
-  border-radius: 19px;
-  background: #fff;
-  border: 1px solid #e5def3;
+ margin-bottom: 28px;
+ padding: 22px;
+ border-radius: 19px;
+ background: #fff;
+ border: 1px solid #e5def3;
 }
 
 .focus-section.short {
-  border: 2px solid #e66a78;
-  background: linear-gradient(
-    145deg,
-    #fffafb,
-    #faf7ff
-  );
-  box-shadow:
-    0 0 12px rgba(231, 85, 109, .13),
-    0 5px 22px rgba(65, 30, 100, .06);
+ border: 2px solid #e66a78;
+ background: linear-gradient(
+ 145deg,
+ #fffafb,
+ #faf7ff
+ );
+ box-shadow:
+ 0 0 12px rgba(231, 85, 109, .13),
+ 0 5px 22px rgba(65, 30, 100, .06);
 }
 
 .focus-section.quarter {
-  border: 1px solid #ded5f2;
-  background: #f9f7ff;
+ border: 1px solid #ded5f2;
+ background: #f9f7ff;
 }
 
 .focus-heading {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  flex-wrap: wrap;
-  margin-bottom: 8px;
+ display: flex;
+ align-items: center;
+ justify-content: space-between;
+ gap: 10px;
+ flex-wrap: wrap;
+ margin-bottom: 8px;
 }
 
 .focus-heading h3 {
-  margin: 0;
-  font-size: 21px;
-  color: #32138c;
+ margin: 0;
+ font-size: 21px;
+ color: #32138c;
 }
 
 .focus-section.short .focus-heading h3 {
-  color: #9e334c;
+ color: #9e334c;
 }
 
 .priority-badge {
-  background: #fff0f1;
-  border: 1px solid #efbac3;
-  color: #a3354b;
-  border-radius: 20px;
-  padding: 7px 11px;
-  font-size: 11px;
-  font-weight: bold;
-  letter-spacing: .4px;
+ background: #fff0f1;
+ border: 1px solid #efbac3;
+ color: #a3354b;
+ border-radius: 20px;
+ padding: 7px 11px;
+ font-size: 11px;
+ font-weight: bold;
+ letter-spacing: .4px;
 }
 
 .focus-name {
-  color: #6b617a;
-  font-size: 14px;
-  margin-bottom: 20px;
+ color: #6b617a;
+ font-size: 14px;
+ margin-bottom: 20px;
 }
 
 .kpi-grid {
-  display: grid;
-  grid-template-columns:
-    repeat(auto-fit, minmax(min(100%, 270px), 1fr));
-  gap: 18px;
+ display: grid;
+ grid-template-columns:
+ repeat(auto-fit, minmax(min(100%, 270px), 1fr));
+ gap: 18px;
 }
 
 .kpi-card {
-  background: #fff;
-  border-radius: 16px;
-  padding: 22px;
-  border: 1px solid #e5def3;
-  box-shadow: 0 4px 16px rgba(49, 24, 109, .06);
+ background: #fff;
+ border-radius: 16px;
+ padding: 22px;
+ border: 1px solid #e5def3;
+ box-shadow: 0 4px 16px rgba(49, 24, 109, .06);
 }
 
 .kpi-card:nth-child(even) {
-  background: #faf8ff;
+ background: #faf8ff;
 }
 
 .kpi-card.goal-reached {
-  border-color: #9cddc5;
+ border-color: #9cddc5;
 }
 
 .kpi-name {
-  font-size: 19px;
-  font-weight: bold;
-  margin-bottom: 18px;
+ font-size: 19px;
+ font-weight: bold;
+ margin-bottom: 18px;
 }
 
 /* ==========================================
-   COMPTEURS
-   ========================================== */
+ COMPTEURS
+ ========================================== */
 
 .kpi-counter-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  margin-bottom: 20px;
+ display: flex;
+ align-items: center;
+ justify-content: space-between;
+ gap: 8px;
+ margin-bottom: 20px;
 }
 
 .kpi-score {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 5px;
-  min-width: 0;
-  flex: 1;
+ display: flex;
+ align-items: center;
+ justify-content: center;
+ gap: 5px;
+ min-width: 0;
+ flex: 1;
 }
 
 .kpi-score input {
-  width: 85px;
-  min-width: 0;
-  border: 1px solid transparent;
-  border-radius: 8px;
-  background: transparent;
-  color: #28223b;
-  font-size: 30px;
-  font-weight: bold;
-  font-family: inherit;
-  text-align: center;
-  padding: 3px;
-  outline: none;
-  -moz-appearance: textfield;
+ width: 85px;
+ min-width: 0;
+ border: 1px solid transparent;
+ border-radius: 8px;
+ background: transparent;
+ color: #28223b;
+ font-size: 30px;
+ font-weight: bold;
+ font-family: inherit;
+ text-align: center;
+ padding: 3px;
+ outline: none;
+ -moz-appearance: textfield;
 }
 
 .kpi-score input::-webkit-inner-spin-button,
 .kpi-score input::-webkit-outer-spin-button {
-  -webkit-appearance: none;
-  margin: 0;
+ -webkit-appearance: none;
+ margin: 0;
 }
 
 .kpi-score input:hover,
 .kpi-score input:focus {
-  background: #f5f1ff;
-  border-color: #7548d8;
+ background: #f5f1ff;
+ border-color: #7548d8;
 }
 
 .kpi-score span {
-  font-size: 15px;
-  color: #999;
-  white-space: nowrap;
+ font-size: 15px;
+ color: #999;
+ white-space: nowrap;
 }
 
 .counter-btn {
-  flex-shrink: 0;
-  width: 50px;
-  height: 46px;
-  font-size: 25px;
-  font-weight: bold;
-  border-radius: 10px;
-  cursor: pointer;
+ flex-shrink: 0;
+ width: 50px;
+ height: 46px;
+ font-size: 25px;
+ font-weight: bold;
+ border-radius: 10px;
+ cursor: pointer;
 }
 
 .counter-btn:disabled,
 .kpi-score input:disabled {
-  opacity: .5;
-  cursor: wait;
+ opacity: .5;
+ cursor: wait;
 }
 
 .minus {
-  background: white;
-  border: 1px solid #ddd5f1;
-  color: #4423a0;
+ background: white;
+ border: 1px solid #ddd5f1;
+ color: #4423a0;
 }
 
 .plus {
-  background: #4423a0;
-  border: none;
-  color: white;
+ background: #4423a0;
+ border: none;
+ color: white;
 }
 
 /* ==========================================
-   PROGRESSION
-   ========================================== */
+ PROGRESSION
+ ========================================== */
 
 .progress {
-  background: #e8e3f5;
-  border-radius: 30px;
-  height: 15px;
-  overflow: hidden;
+ background: #e8e3f5;
+ border-radius: 30px;
+ height: 15px;
+ overflow: hidden;
 }
 
 .progress-fill {
-  height: 100%;
-  border-radius: 30px;
-  transition: width .4s ease;
+ height: 100%;
+ border-radius: 30px;
+ transition: width .4s ease;
 }
 
 .progress-fill.behind {
-  background: linear-gradient(90deg, #f3ad57, #ee8548);
+ background: linear-gradient(90deg, #f3ad57, #ee8548);
 }
 
 .progress-fill.ontrack {
-  background: linear-gradient(90deg, #7651df, #35b8aa);
+ background: linear-gradient(90deg, #7651df, #35b8aa);
 }
 
 .progress-fill.reached {
-  background: linear-gradient(90deg, #36c6a0, #159a6b);
+ background: linear-gradient(90deg, #36c6a0, #159a6b);
 }
 
 .kpi-percent {
-  margin-top: 9px;
-  font-weight: bold;
-  color: #6845c4;
-  font-size: 14px;
+ margin-top: 9px;
+ font-weight: bold;
+ color: #6845c4;
+ font-size: 14px;
 }
 
 .kpi-percent.reached {
-  color: #16825d;
+ color: #16825d;
 }
 
 .achievement {
-  margin-top: 12px;
-  padding: 10px;
-  border-radius: 10px;
-  background: #e7f8ef;
-  color: #15794e;
-  font-size: 13px;
-  font-weight: bold;
-  text-align: center;
+ margin-top: 12px;
+ padding: 10px;
+ border-radius: 10px;
+ background: #e7f8ef;
+ color: #15794e;
+ font-size: 13px;
+ font-weight: bold;
+ text-align: center;
 }
 
 .achievement.celebrate {
-  animation: achievementPop .7s ease;
+ animation: achievementPop .7s ease;
 }
 
 @keyframes achievementPop {
-  0% {
-    transform: scale(.94);
-    opacity: .4;
-  }
-  55% {
-    transform: scale(1.03);
-    opacity: 1;
-  }
-  100% {
-    transform: scale(1);
-  }
+ 0% {
+  transform: scale(.94);
+  opacity: .4;
+ }
+ 55% {
+  transform: scale(1.03);
+  opacity: 1;
+ }
+ 100% {
+  transform: scale(1);
+ }
 }
+
 /* ==========================================
  VENTES RESTANTES
  ========================================== */
@@ -392,13 +393,14 @@ header p {
  background: #e7f8ef;
  color: #15794e;
 }
-  /* ==========================================
- NOTIFICATION MANAGER
+
+/* ==========================================
+ NOTIFICATIONS MANAGER
  ========================================== */
 
 .manager-notification {
- margin-top: 15px;
- padding: 16px;
+ margin-top: 18px;
+ padding: 18px;
  border-radius: 14px;
  background: linear-gradient(135deg, #f0fff5, #f2edff);
  border: 1px solid #a9dfc4;
@@ -446,151 +448,183 @@ header p {
  color: #a3354b;
  font-size: 12px;
 }
+
 /* ==========================================
-   PROJECTIONS
-   ========================================== */
+ NOTIFICATION FOCUS COURT
+ ========================================== */
+
+.focus-section.short .manager-notification {
+ background: linear-gradient(135deg, #fff0f3, #fff8fb);
+ border: 1px solid #efbac3;
+}
+
+.focus-section.short .manager-notification-title {
+ color: #a3354b;
+}
+
+.focus-section.short
+.manager-notification-btn:not(:disabled):not(.pending) {
+ background: linear-gradient(120deg, #b83c59, #e66a78);
+}
+
+/* ==========================================
+ NOTIFICATION FOCUS TRIMESTRE
+ ========================================== */
+
+.focus-section.quarter .manager-notification {
+ background: linear-gradient(135deg, #f2edff, #faf8ff);
+ border: 1px solid #d6c5f5;
+}
+
+.focus-section.quarter .manager-notification-title {
+ color: #4423a0;
+}
+
+/* ==========================================
+ PROJECTIONS
+ ========================================== */
 
 .projection {
-  margin-top: 15px;
-  padding: 15px;
-  background: #f2effa;
-  border: 1px solid #e8e1f5;
-  border-radius: 12px;
-  font-size: 13px;
-  line-height: 1.55;
+ margin-top: 15px;
+ padding: 15px;
+ background: #f2effa;
+ border: 1px solid #e8e1f5;
+ border-radius: 12px;
+ font-size: 13px;
+ line-height: 1.55;
 }
 
 .projection-heading {
-  font-size: 12px;
-  font-weight: bold;
-  text-transform: uppercase;
-  color: #6952a3;
-  margin-bottom: 9px;
+ font-size: 12px;
+ font-weight: bold;
+ text-transform: uppercase;
+ color: #6952a3;
+ margin-bottom: 9px;
 }
 
 .projection-current {
-  color: #6b657a;
-  margin-bottom: 5px;
+ color: #6b657a;
+ margin-bottom: 5px;
 }
 
 .projection-current strong {
-  color: #28223b;
+ color: #28223b;
 }
 
 .projection-divider {
-  height: 1px;
-  background: #ded5ef;
-  margin: 11px 0;
+ height: 1px;
+ background: #ded5ef;
+ margin: 11px 0;
 }
 
 .projection-label {
-  color: #6b657a;
-  font-size: 12px;
+ color: #6b657a;
+ font-size: 12px;
 }
 
 .projection-value {
-  display: block;
-  font-size: 25px;
-  font-weight: bold;
-  color: #4423a0;
-  margin: 3px 0 8px;
+ display: block;
+ font-size: 25px;
+ font-weight: bold;
+ color: #4423a0;
+ margin: 3px 0 8px;
 }
 
 .projection-status {
-  display: inline-block;
-  border-radius: 8px;
-  padding: 6px 9px;
-  font-size: 12px;
-  font-weight: bold;
-  margin-bottom: 10px;
+ display: inline-block;
+ border-radius: 8px;
+ padding: 6px 9px;
+ font-size: 12px;
+ font-weight: bold;
+ margin-bottom: 10px;
 }
 
 .projection-status.good {
-  background: #e1f7ec;
-  color: #15794e;
+ background: #e1f7ec;
+ color: #15794e;
 }
 
 .projection-status.bad {
-  background: #fff0dc;
-  color: #a85b0c;
+ background: #fff0dc;
+ color: #a85b0c;
 }
 
 .projection-detail {
-  color: #625c71;
-  font-size: 12px;
-  margin-top: 3px;
+ color: #625c71;
+ font-size: 12px;
+ margin-top: 3px;
 }
 
 .projection-percent {
-  font-weight: bold;
-  color: #4423a0;
-  margin-top: 7px;
+ font-weight: bold;
+ color: #4423a0;
+ margin-top: 7px;
 }
 
 .empty {
-  text-align: center;
-  background: white;
-  padding: 45px 20px;
-  border-radius: 16px;
-  color: #777;
+ text-align: center;
+ background: white;
+ padding: 45px 20px;
+ border-radius: 16px;
+ color: #777;
 }
 
 footer {
-  text-align: center;
-  padding: 35px;
-  font-size: 13px;
-  color: #999;
+ text-align: center;
+ padding: 35px;
+ font-size: 13px;
+ color: #999;
 }
 
 @media(max-width:600px) {
-  .navigation {
-    gap: 8px;
-  }
+ .navigation {
+  gap: 8px;
+ }
 
-  .btn {
-    padding: 10px;
-    font-size: 12px;
-  }
+ .btn {
+  padding: 10px;
+  font-size: 12px;
+ }
 
-  .period {
-    min-width: 65px;
-    font-size: 12px;
-    padding: 10px 5px;
-  }
+ .period {
+  min-width: 65px;
+  font-size: 12px;
+  padding: 10px 5px;
+ }
 
-  .period-label {
-    font-size: 15px;
-  }
+ .period-label {
+  font-size: 15px;
+ }
 
-  header h1 {
-    font-size: 25px;
-  }
+ header h1 {
+  font-size: 25px;
+ }
 
-  .focus-section {
-    padding: 14px;
-  }
+ .focus-section {
+  padding: 14px;
+ }
 
-  .kpi-card {
-    padding: 18px;
-  }
+ .kpi-card {
+  padding: 18px;
+ }
 
-  .counter-btn {
-    width: 43px;
-    height: 43px;
-  }
+ .counter-btn {
+  width: 43px;
+  height: 43px;
+ }
 
-  .kpi-score input {
-    width: 70px;
-    font-size: 27px;
-  }
+ .kpi-score input {
+  width: 70px;
+  font-size: 27px;
+ }
 }
 
 @media(prefers-reduced-motion:reduce) {
-  .progress-fill,
-  .achievement {
-    animation: none !important;
-    transition: none !important;
-  }
+ .progress-fill,
+ .achievement {
+  animation: none !important;
+  transition: none !important;
+ }
 }
 </style>
 </head>
@@ -598,54 +632,54 @@ footer {
 <body>
 
 <header>
-  <h1>🎯 SALES BOARD 🎯</h1>
-  <p>Every Sale Counts.</p>
+ <h1>🎯 SALES BOARD 🎯</h1>
+ <p>Every Sale Counts.</p>
 </header>
 
 <main class="container">
 
-  <div class="navigation">
-    <a href="index.html" class="btn btn-light">
-      ← Retour aux shops
-    </a>
+ <div class="navigation">
+  <a href="index.html" class="btn btn-light">
+   ← Retour aux shops
+  </a>
 
-    <a id="managerLink" class="btn btn-manager">
-      🔐 Manager
-    </a>
-  </div>
+  <a id="managerLink" class="btn btn-manager">
+   🔐 Manager
+  </a>
+ </div>
 
-  <div class="shop-title">
-    <h2 id="shopName">Chargement...</h2>
-    <p>Évolution du Focus</p>
-  </div>
+ <div class="shop-title">
+  <h2 id="shopName">Chargement...</h2>
+  <p>Évolution du Focus</p>
+ </div>
 
-  <div class="periods">
-    <button class="period active" data-period="day">
-      Jour
-    </button>
-    <button class="period" data-period="week">
-      Semaine
-    </button>
-    <button class="period" data-period="month">
-      Mois
-    </button>
-    <button class="period" data-period="quarter">
-      Trimestre
-    </button>
-  </div>
+ <div class="periods">
+  <button class="period active" data-period="day">
+   Jour
+  </button>
+  <button class="period" data-period="week">
+   Semaine
+  </button>
+  <button class="period" data-period="month">
+   Mois
+  </button>
+  <button class="period" data-period="quarter">
+   Trimestre
+  </button>
+ </div>
 
-  <div id="periodLabel" class="period-label"></div>
+ <div id="periodLabel" class="period-label"></div>
 
-  <div id="boardContent"></div>
+ <div id="boardContent"></div>
 
 </main>
 
 <footer>
-  Sales Board • Wallonie 2
-  <br>
-  <span style="font-size: 11px; color: #8b849b;">
-    Designed &amp; Developed by Jordi Meda
-  </span>
+ Sales Board • Wallonie 2
+ <br>
+ <span style="font-size: 11px; color: #8b849b;">
+  Designed &amp; Developed by Jordi Meda
+ </span>
 </footer>
 
 <script>
@@ -655,14 +689,14 @@ footer {
 // ==========================================
 
 const SUPABASE_URL =
-  "https://vhhxnnbqqbdcuddlfksu.supabase.co";
+ "https://vhhxnnbqqbdcuddlfksu.supabase.co";
 
 const SUPABASE_KEY =
-  "sb_publishable_ZwIQxnRN7YFDIg5fhf2Ypg_LcyVDLE3";
+ "sb_publishable_ZwIQxnRN7YFDIg5fhf2Ypg_LcyVDLE3";
 
 const db = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY
+ SUPABASE_URL,
+ SUPABASE_KEY
 );
 
 const params = new URLSearchParams(location.search);
@@ -671,18 +705,18 @@ const shopId = Number(params.get("shop"));
 const $ = id => document.getElementById(id);
 
 $("managerLink").href =
-  "manager-w2.html?shop=" + shopId;
+ "manager-w2.html?shop=" + shopId;
 
 let currentPeriod = "day";
 
 let focuses = {
-  short: null,
-  quarter: null
+ short: null,
+ quarter: null
 };
 
 let kpisByType = {
-  short: [],
-  quarter: []
+ short: [],
+ quarter: []
 };
 
 let entries = [];
@@ -693,18 +727,39 @@ let changingScore = false;
 let lastDate = "";
 
 let boardReady = false;
-  // Dernier statut connu de la notification collective
-let collectiveNotificationStatus = null;
-let collectiveNotificationDate = todayKey();
 
 const celebratedKpis = new Set();
 
 const MULTIPLIERS = {
-  day: 1,
-  week: 6,
-  month: 25,
-  quarter: 75
+ day: 1,
+ week: 6,
+ month: 25,
+ quarter: 75
 };
+
+// ==========================================
+// CACHE DES NOTIFICATIONS PAR FOCUS
+// ==========================================
+
+const focusNotificationCache = {
+ short: null,
+ quarter: null
+};
+
+let focusNotificationCacheDate = todayKey();
+
+function refreshNotificationCacheDate() {
+
+ const today = todayKey();
+
+ if (focusNotificationCacheDate !== today) {
+
+  focusNotificationCacheDate = today;
+
+  focusNotificationCache.short = null;
+  focusNotificationCache.quarter = null;
+ }
+}
 
 // ==========================================
 // DATES BELGES
@@ -712,125 +767,125 @@ const MULTIPLIERS = {
 
 function belgianDate(date = new Date()) {
 
-  const parts = new Intl.DateTimeFormat(
-    "en-CA",
-    {
-      timeZone: "Europe/Brussels",
-      year: "numeric",
-      month: "2-digit",
-      day: "2-digit"
-    }
-  ).formatToParts(date);
+ const parts = new Intl.DateTimeFormat(
+  "en-CA",
+  {
+   timeZone: "Europe/Brussels",
+   year: "numeric",
+   month: "2-digit",
+   day: "2-digit"
+  }
+ ).formatToParts(date);
 
-  const values = {};
+ const values = {};
 
-  parts.forEach(p => {
-    values[p.type] = p.value;
-  });
+ parts.forEach(p => {
+  values[p.type] = p.value;
+ });
 
-  return values.year + "-" +
-    values.month + "-" +
-    values.day;
+ return values.year + "-" +
+  values.month + "-" +
+  values.day;
 }
 
 function todayKey() {
-  return belgianDate();
+ return belgianDate();
 }
 
 function parseDate(key) {
-  const [y, m, d] = key.split("-").map(Number);
-  return new Date(Date.UTC(y, m - 1, d));
+ const [y, m, d] = key.split("-").map(Number);
+ return new Date(Date.UTC(y, m - 1, d));
 }
 
 function formatDate(date) {
-  return date.toISOString().slice(0, 10);
+ return date.toISOString().slice(0, 10);
 }
 
 function addDays(key, number) {
-  const d = parseDate(key);
-  d.setUTCDate(d.getUTCDate() + number);
-  return formatDate(d);
+ const d = parseDate(key);
+ d.setUTCDate(d.getUTCDate() + number);
+ return formatDate(d);
 }
 
 function startOfPeriod(period) {
 
-  const d = parseDate(todayKey());
+ const d = parseDate(todayKey());
 
-  if (period === "day") {
-    return todayKey();
-  }
+ if (period === "day") {
+  return todayKey();
+ }
 
-  if (period === "week") {
-    const weekday = (d.getUTCDay() + 6) % 7;
-    d.setUTCDate(d.getUTCDate() - weekday);
-  }
+ if (period === "week") {
+  const weekday = (d.getUTCDay() + 6) % 7;
+  d.setUTCDate(d.getUTCDate() - weekday);
+ }
 
-  if (period === "month") {
-    d.setUTCDate(1);
-  }
+ if (period === "month") {
+  d.setUTCDate(1);
+ }
 
-  if (period === "quarter") {
-    d.setUTCMonth(
-      Math.floor(d.getUTCMonth() / 3) * 3,
-      1
-    );
-  }
+ if (period === "quarter") {
+  d.setUTCMonth(
+   Math.floor(d.getUTCMonth() / 3) * 3,
+   1
+  );
+ }
 
-  return formatDate(d);
+ return formatDate(d);
 }
 
 function endOfPeriod(period) {
 
-  const d = parseDate(startOfPeriod(period));
+ const d = parseDate(startOfPeriod(period));
 
-  if (period === "week") {
-    d.setUTCDate(d.getUTCDate() + 6);
-  }
+ if (period === "week") {
+  d.setUTCDate(d.getUTCDate() + 6);
+ }
 
-  if (period === "month") {
-    d.setUTCMonth(d.getUTCMonth() + 1, 0);
-  }
+ if (period === "month") {
+  d.setUTCMonth(d.getUTCMonth() + 1, 0);
+ }
 
-  if (period === "quarter") {
-    d.setUTCMonth(d.getUTCMonth() + 3, 0);
-  }
+ if (period === "quarter") {
+  d.setUTCMonth(d.getUTCMonth() + 3, 0);
+ }
 
-  return formatDate(d);
+ return formatDate(d);
 }
 
 function countBusinessDays(start, end) {
 
-  if (start > end) return 0;
+ if (start > end) return 0;
 
-  const d = parseDate(start);
-  const last = parseDate(end);
+ const d = parseDate(start);
+ const last = parseDate(end);
 
-  let count = 0;
+ let count = 0;
 
-  while (d <= last) {
-    if (d.getUTCDay() !== 0) count++;
-    d.setUTCDate(d.getUTCDate() + 1);
-  }
+ while (d <= last) {
+  if (d.getUTCDay() !== 0) count++;
+  d.setUTCDate(d.getUTCDate() + 1);
+ }
 
-  return count;
+ return count;
 }
 
 function isoWeekInfo(key) {
 
-  const d = parseDate(key);
-  const weekday = d.getUTCDay() || 7;
+ const d = parseDate(key);
+ const weekday = d.getUTCDay() || 7;
 
-  d.setUTCDate(d.getUTCDate() + 4 - weekday);
+ d.setUTCDate(d.getUTCDate() + 4 - weekday);
 
-  const year = d.getUTCFullYear();
+ const year = d.getUTCFullYear();
 
-  const first = new Date(Date.UTC(year, 0, 1));
+ const first = new Date(Date.UTC(year, 0, 1));
 
-  const week = Math.ceil(
-    ((d - first) / 86400000 + 1) / 7
-  );
+ const week = Math.ceil(
+  ((d - first) / 86400000 + 1) / 7
+ );
 
-  return { week, year };
+ return { week, year };
 }
 
 // ==========================================
@@ -839,59 +894,59 @@ function isoWeekInfo(key) {
 
 function updatePeriodLabel() {
 
-  const today = todayKey();
-  const d = parseDate(today);
+ const today = todayKey();
+ const d = parseDate(today);
 
-  if (currentPeriod === "day") {
+ if (currentPeriod === "day") {
 
-    const text = new Intl.DateTimeFormat(
-      "fr-BE",
-      {
-        timeZone: "UTC",
-        weekday: "long",
-        day: "numeric",
-        month: "long",
-        year: "numeric"
-      }
-    ).format(d);
+  const text = new Intl.DateTimeFormat(
+   "fr-BE",
+   {
+    timeZone: "UTC",
+    weekday: "long",
+    day: "numeric",
+    month: "long",
+    year: "numeric"
+   }
+  ).format(d);
 
-    $("periodLabel").textContent =
-      "📅 " + text.charAt(0).toUpperCase() +
-      text.slice(1);
-  }
+  $("periodLabel").textContent =
+   "📅 " + text.charAt(0).toUpperCase() +
+   text.slice(1);
+ }
 
-  if (currentPeriod === "week") {
+ if (currentPeriod === "week") {
 
-    const info = isoWeekInfo(today);
+  const info = isoWeekInfo(today);
 
-    $("periodLabel").textContent =
-      "📆 Semaine " + info.week +
-      " • " + info.year;
-  }
+  $("periodLabel").textContent =
+   "📆 Semaine " + info.week +
+   " • " + info.year;
+ }
 
-  if (currentPeriod === "month") {
+ if (currentPeriod === "month") {
 
-    const text = new Intl.DateTimeFormat(
-      "fr-BE",
-      {
-        timeZone: "UTC",
-        month: "long",
-        year: "numeric"
-      }
-    ).format(d);
+  const text = new Intl.DateTimeFormat(
+   "fr-BE",
+   {
+    timeZone: "UTC",
+    month: "long",
+    year: "numeric"
+   }
+  ).format(d);
 
-    $("periodLabel").textContent =
-      "📊 " + text.charAt(0).toUpperCase() +
-      text.slice(1);
-  }
+  $("periodLabel").textContent =
+   "📊 " + text.charAt(0).toUpperCase() +
+   text.slice(1);
+ }
 
-  if (currentPeriod === "quarter") {
+ if (currentPeriod === "quarter") {
 
-    const q = Math.floor(d.getUTCMonth() / 3) + 1;
+  const q = Math.floor(d.getUTCMonth() / 3) + 1;
 
-    $("periodLabel").textContent =
-      "🚀 Q" + q + " • " + d.getUTCFullYear();
-  }
+  $("periodLabel").textContent =
+   "🚀 Q" + q + " • " + d.getUTCFullYear();
+ }
 }
 
 // ==========================================
@@ -899,34 +954,34 @@ function updatePeriodLabel() {
 // ==========================================
 
 function focusStartKey(focus) {
-  return belgianDate(new Date(focus.started_at));
+ return belgianDate(new Date(focus.started_at));
 }
 
 function effectiveStart(focus, period) {
 
-  const start = startOfPeriod(period);
-  const focusStart = focusStartKey(focus);
+ const start = startOfPeriod(period);
+ const focusStart = focusStartKey(focus);
 
-  return start > focusStart ? start : focusStart;
+ return start > focusStart ? start : focusStart;
 }
 
 function salesForKpi(kpiId, focus, period) {
 
-  const start = effectiveStart(focus, period);
-  const today = todayKey();
+ const start = effectiveStart(focus, period);
+ const today = todayKey();
 
-  return entries
-    .filter(e => {
+ return entries
+  .filter(e => {
 
-      if (e.kpi_id !== kpiId) return false;
+   if (e.kpi_id !== kpiId) return false;
 
-      const date = belgianDate(
-        new Date(e.created_at)
-      );
+   const date = belgianDate(
+    new Date(e.created_at)
+   );
 
-      return date >= start && date <= today;
-    })
-    .reduce((sum, e) => sum + e.delta, 0);
+   return date >= start && date <= today;
+  })
+  .reduce((sum, e) => sum + e.delta, 0);
 }
 
 // ==========================================
@@ -935,45 +990,45 @@ function salesForKpi(kpiId, focus, period) {
 
 function calculateProjection(actual, focus, period) {
 
-  if (period === "day") return null;
+ if (period === "day") return null;
 
-  const today = todayKey();
-  const periodStart = startOfPeriod(period);
-  const periodEnd = endOfPeriod(period);
-  const start = effectiveStart(focus, period);
+ const today = todayKey();
+ const periodStart = startOfPeriod(period);
+ const periodEnd = endOfPeriod(period);
+ const start = effectiveStart(focus, period);
 
-  const total = countBusinessDays(
-    periodStart,
-    periodEnd
-  );
+ const total = countBusinessDays(
+  periodStart,
+  periodEnd
+ );
 
-  const observed = countBusinessDays(
-    start,
-    today
-  );
+ const observed = countBusinessDays(
+  start,
+  today
+ );
 
-  const remaining = countBusinessDays(
-    addDays(today, 1),
-    periodEnd
-  );
+ const remaining = countBusinessDays(
+  addDays(today, 1),
+  periodEnd
+ );
 
-  if (observed <= 0) return null;
+ if (observed <= 0) return null;
 
-  const average = actual / observed;
+ const average = actual / observed;
 
-  const remainingReference = total > 0
-    ? remaining * MULTIPLIERS[period] / total
-    : 0;
+ const remainingReference = total > 0
+  ? remaining * MULTIPLIERS[period] / total
+  : 0;
 
-  const projected = Math.max(
-    actual,
-    Math.round(actual + average * remainingReference)
-  );
+ const projected = Math.max(
+  actual,
+  Math.round(actual + average * remainingReference)
+ );
 
-  return {
-    projected,
-    average
-  };
+ return {
+  projected,
+  average
+ };
 }
 
 // ==========================================
@@ -982,16 +1037,16 @@ function calculateProjection(actual, focus, period) {
 
 async function loadShop() {
 
-  const { data, error } = await db
-    .from("shops")
-    .select("name")
-    .eq("id", shopId)
-    .single();
+ const { data, error } = await db
+  .from("shops")
+  .select("name")
+  .eq("id", shopId)
+  .single();
 
-  $("shopName").textContent =
-    error || !data
-      ? "Shop introuvable"
-      : data.name;
+ $("shopName").textContent =
+  error || !data
+   ? "Shop introuvable"
+   : data.name;
 }
 
 // ==========================================
@@ -1000,30 +1055,30 @@ async function loadShop() {
 
 async function loadEntries(ids, startDate) {
 
-  const result = [];
-  let from = 0;
+ const result = [];
+ let from = 0;
 
-  while (true) {
+ while (true) {
 
-    const { data, error } = await db
-      .from("sales_entries")
-      .select("id,kpi_id,delta,created_at")
-      .in("kpi_id", ids)
-      .gte("created_at", startDate)
-      .order("created_at", { ascending: true })
-      .order("id", { ascending: true })
-      .range(from, from + 999);
+  const { data, error } = await db
+   .from("sales_entries")
+   .select("id,kpi_id,delta,created_at")
+   .in("kpi_id", ids)
+   .gte("created_at", startDate)
+   .order("created_at", { ascending: true })
+   .order("id", { ascending: true })
+   .range(from, from + 999);
 
-    if (error) throw error;
+  if (error) throw error;
 
-    result.push(...(data || []));
+  result.push(...(data || []));
 
-    if (!data || data.length < 1000) break;
+  if (!data || data.length < 1000) break;
 
-    from += 1000;
-  }
+  from += 1000;
+ }
 
-  return result;
+ return result;
 }
 
 // ==========================================
@@ -1032,271 +1087,273 @@ async function loadEntries(ids, startDate) {
 
 async function loadBoard() {
 
-  if (loading || changingScore) {
-    reloadPending = true;
-    return;
+ if (loading || changingScore) {
+  reloadPending = true;
+  return;
+ }
+
+ loading = true;
+
+ try {
+
+  const { data, error } = await db
+   .from("focuses")
+   .select("*")
+   .eq("shop_id", shopId)
+   .eq("active", true);
+
+  if (error) throw error;
+
+  const oldIds = [
+   focuses.short?.id,
+   focuses.quarter?.id
+  ].join(":");
+
+  focuses = {
+   short: null,
+   quarter: null
+  };
+
+  (data || []).forEach(f => {
+
+   if (
+    f.focus_type === "short" ||
+    f.focus_type === "quarter"
+   ) {
+    focuses[f.focus_type] = f;
+   }
+  });
+
+  const newIds = [
+   focuses.short?.id,
+   focuses.quarter?.id
+  ].join(":");
+
+  if (oldIds !== newIds) {
+   celebratedKpis.clear();
   }
 
-  loading = true;
+  kpisByType = {
+   short: [],
+   quarter: []
+  };
 
-  try {
+  entries = [];
 
-    const { data, error } = await db
-      .from("focuses")
-      .select("*")
-      .eq("shop_id", shopId)
-      .eq("active", true);
+  const allIds = [];
 
-    if (error) throw error;
+  for (const type of ["short", "quarter"]) {
 
-    const oldIds = [
-      focuses.short?.id,
-      focuses.quarter?.id
-    ].join(":");
+   const focus = focuses[type];
 
-    focuses = {
-      short: null,
-      quarter: null
-    };
+   if (!focus) continue;
 
-    (data || []).forEach(f => {
-      if (f.focus_type === "short" ||
-          f.focus_type === "quarter") {
-        focuses[f.focus_type] = f;
-      }
-    });
+   const result = await db
+    .from("focus_kpis")
+    .select("*")
+    .eq("focus_id", focus.id)
+    .order("display_order");
 
-    const newIds = [
-      focuses.short?.id,
-      focuses.quarter?.id
-    ].join(":");
+   if (result.error) throw result.error;
 
-    if (oldIds !== newIds) {
-      celebratedKpis.clear();
-    }
+   kpisByType[type] = result.data || [];
 
-    kpisByType = {
-      short: [],
-      quarter: []
-    };
-
-    entries = [];
-
-    const allIds = [];
-
-    for (const type of ["short", "quarter"]) {
-
-      const focus = focuses[type];
-
-      if (!focus) continue;
-
-      const result = await db
-        .from("focus_kpis")
-        .select("*")
-        .eq("focus_id", focus.id)
-        .order("display_order");
-
-      if (result.error) throw result.error;
-
-      kpisByType[type] = result.data || [];
-
-      allIds.push(
-        ...kpisByType[type].map(k => k.id)
-      );
-    }
-
-    if (allIds.length) {
-
-      const quarterStart = startOfPeriod("quarter");
-
-      const starts = Object.values(focuses)
-        .filter(Boolean)
-        .map(f => focusStartKey(f));
-
-      const earliestFocus = starts.sort()[0];
-
-      const earliest =
-        quarterStart > earliestFocus
-          ? quarterStart
-          : earliestFocus;
-
-      entries = await loadEntries(
-        allIds,
-        addDays(earliest, -1) + "T00:00:00Z"
-      );
-    }
-
-    renderBoard();
-
-  } catch (error) {
-
-    console.error(error);
-
-    $("boardContent").innerHTML =
-      '<div class="empty">Erreur de chargement.</div>';
-
-  } finally {
-
-    loading = false;
-
-    if (reloadPending && !changingScore) {
-      reloadPending = false;
-      loadBoard();
-    }
+   allIds.push(
+    ...kpisByType[type].map(k => k.id)
+   );
   }
+
+  if (allIds.length) {
+
+   const quarterStart = startOfPeriod("quarter");
+
+   const starts = Object.values(focuses)
+    .filter(Boolean)
+    .map(f => focusStartKey(f));
+
+   const earliestFocus = starts.sort()[0];
+
+   const earliest =
+    quarterStart > earliestFocus
+     ? quarterStart
+     : earliestFocus;
+
+   entries = await loadEntries(
+    allIds,
+    addDays(earliest, -1) + "T00:00:00Z"
+   );
+  }
+
+  renderBoard();
+
+ } catch (error) {
+
+  console.error(error);
+
+  $("boardContent").innerHTML =
+   '<div class="empty">Erreur de chargement.</div>';
+
+ } finally {
+
+  loading = false;
+
+  if (reloadPending && !changingScore) {
+   reloadPending = false;
+   loadBoard();
+  }
+ }
 }
 
 // ==========================================
 // SYNCHRONISATION DES VENTES
 // ==========================================
 
-// Utilisation de la fonction SQL
-// sales_board_add_sales.
-//
-// Elle ajoute le mouvement dans le KPI
-// sélectionné et, si un KPI du même nom
-// existe dans l'autre focus, dans celui-ci.
-//
-// Chaque appel est atomique.
+// Fonction SQL sales_board_add_sales.
+// Synchronisation atomique des KPI communs.
 
 async function setScore(kpi, focus, newValue, period) {
 
-  if (changingScore) return false;
+ if (changingScore) return false;
 
-  if (
-    !Number.isSafeInteger(newValue) ||
-    newValue < 0 ||
-    newValue > 100000
-  ) {
-    alert("Introduisez un entier entre 0 et 100000.");
-    return false;
-  }
+ if (
+  !Number.isSafeInteger(newValue) ||
+  newValue < 0 ||
+  newValue > 100000
+ ) {
+  alert("Introduisez un entier entre 0 et 100000.");
+  return false;
+ }
 
-  const actual = salesForKpi(
-    kpi.id,
-    focus,
-    period
+ const actual = salesForKpi(
+  kpi.id,
+  focus,
+  period
+ );
+
+ const difference = newValue - actual;
+
+ if (difference === 0) return true;
+
+ const today = salesForKpi(
+  kpi.id,
+  focus,
+  "day"
+ );
+
+ if (difference < 0 && today + difference < 0) {
+
+  alert(
+   "Cette correction rendrait le compteur " +
+   "du jour négatif."
   );
 
-  const difference = newValue - actual;
+  return false;
+ }
 
-  if (difference === 0) return true;
+ changingScore = true;
 
-  const today = salesForKpi(
-    kpi.id,
-    focus,
-    "day"
+ try {
+
+  const delta = difference > 0 ? 1 : -1;
+  let remaining = Math.abs(difference);
+
+  while (remaining > 0) {
+
+   const { error } = await db.rpc(
+    "sales_board_add_sales",
+    {
+     p_shop_id: shopId,
+     p_kpi_id: kpi.id,
+     p_delta: delta
+    }
+   );
+
+   if (error) throw error;
+
+   remaining--;
+  }
+
+  changingScore = false;
+
+  await loadBoard();
+
+  return true;
+
+ } catch (error) {
+
+  console.error(error);
+
+  alert(
+   "Erreur d'enregistrement.\n" +
+   "Vérifiez les compteurs avant de réessayer."
   );
 
-  if (difference < 0 && today + difference < 0) {
+  changingScore = false;
 
-    alert(
-      "Cette correction rendrait le compteur " +
-      "du jour négatif."
-    );
+  await loadBoard();
 
-    return false;
+  return false;
+
+ } finally {
+
+  changingScore = false;
+
+  if (reloadPending && !loading) {
+   reloadPending = false;
+   loadBoard();
   }
-
-  changingScore = true;
-
-  try {
-
-    const delta = difference > 0 ? 1 : -1;
-    let remaining = Math.abs(difference);
-
-    // Chaque mouvement utilise la fonction
-    // SQL qui synchronise les deux focus.
-    //
-    // Les appels sont effectués en série
-    // pour préserver l'ordre des corrections.
-
-    while (remaining > 0) {
-
-      const { error } = await db.rpc(
-        "sales_board_add_sales",
-        {
-          p_shop_id: shopId,
-          p_kpi_id: kpi.id,
-          p_delta: delta
-        }
-      );
-
-      if (error) throw error;
-
-      remaining--;
-    }
-
-    changingScore = false;
-
-    await loadBoard();
-
-    return true;
-
-  } catch (error) {
-
-    console.error(error);
-
-    alert(
-      "Erreur d'enregistrement.\n" +
-      "Vérifiez les compteurs avant de réessayer."
-    );
-
-    changingScore = false;
-    await loadBoard();
-
-    return false;
-
-  } finally {
-
-    changingScore = false;
-
-    if (reloadPending && !loading) {
-      reloadPending = false;
-      loadBoard();
-    }
-  }
+ }
 }
 
 async function changeScore(kpi, focus, delta) {
 
-  if (changingScore) return;
+ if (changingScore) return;
 
-  const current = salesForKpi(
-    kpi.id,
-    focus,
-    currentPeriod
-  );
+ const current = salesForKpi(
+  kpi.id,
+  focus,
+  currentPeriod
+ );
 
-  await setScore(
-    kpi,
-    focus,
-    current + delta,
-    currentPeriod
-  );
+ await setScore(
+  kpi,
+  focus,
+  current + delta,
+  currentPeriod
+ );
 }
-// ==========================================
-// NOTIFICATION MANAGER
-// ==========================================
 
 // ==========================================
-// NOTIFICATION COLLECTIVE MANAGER
+// NOTIFICATIONS INDEPENDANTES PAR FOCUS
 // ==========================================
 
-function createCollectiveNotification() {
+function createFocusNotification(type) {
+
+ const focus = focuses[type];
+
+ const focusLabel = type === "short"
+  ? "FOCUS COURT"
+  : "FOCUS TRIMESTRE";
+
+ const focusIcon = type === "short"
+  ? "⚡"
+  : "📊";
 
  const box = document.createElement("div");
  box.className = "manager-notification";
 
  const title = document.createElement("div");
  title.className = "manager-notification-title";
- title.textContent = "🏆 MISSION COLLECTIVE ACCOMPLIE ! 🎉";
+
+ title.textContent =
+  "🏆 MISSION " + focusLabel + " ACCOMPLIE ! 🎉";
 
  const text = document.createElement("div");
  text.className = "manager-notification-text";
+
  text.textContent =
- "Tous les objectifs du jour sont atteints ! " +
- "Partageons cette victoire avec le manager ! 🚀";
+  "Tous les objectifs journaliers de ce Focus sont atteints ! " +
+  "Partageons cette victoire avec le manager ! 🚀";
 
  const button = document.createElement("button");
  button.type = "button";
@@ -1310,51 +1367,106 @@ function createCollectiveNotification() {
 
  box.append(title, text, button, errorEl);
 
-let state = "checking";
-let busy = false;
+ let state = "checking";
+ let busy = false;
 
-// Réinitialiser le cache au changement de jour
-if (collectiveNotificationDate !== todayKey()) {
- collectiveNotificationDate = todayKey();
- collectiveNotificationStatus = null;
-}
-
-// Réafficher immédiatement le dernier statut connu
-if (collectiveNotificationStatus === "sent") {
-
- state = "sent";
-
- button.disabled = true;
- button.textContent = "✅ Manager prévenu ! 🎉";
-
- text.textContent =
-  "🏆 Bravo l'équipe ! Votre victoire a été partagée.";
-
-}
-
- // Conserver une préparation en cours
- // pendant les actualisations du tableau.
+ refreshNotificationCacheDate();
 
  const pendingKey =
-  "sb-collective-pending-" + shopId + "-" + todayKey();
+  "sb-focus-pending-" +
+  shopId + "-" + type + "-" + todayKey();
+
+ // ==========================================
+ // AFFICHAGE DES ETATS
+ // ==========================================
+
+ function showSent() {
+
+  state = "sent";
+
+  focusNotificationCache[type] = "sent";
+
+  sessionStorage.removeItem(pendingKey);
+
+  button.disabled = true;
+  button.classList.remove("pending");
+
+  button.textContent =
+   "✅ Manager prévenu ! 🎉";
+
+  text.textContent =
+   "🏆 Bravo l'équipe ! Votre victoire a été partagée.";
+ }
+
+ function showPending() {
+
+  state = "pending";
+
+  button.disabled = false;
+  button.classList.add("pending");
+
+  button.textContent =
+   "✅ J'ai envoyé le mail !";
+
+  text.textContent =
+   "📧 Envoyez le message depuis votre messagerie, " +
+   "puis revenez confirmer ici.";
+ }
+
+ function showReady() {
+
+  state = "ready";
+
+  button.disabled = false;
+  button.classList.remove("pending");
+
+  button.textContent =
+   "📣 Prévenir le manager ! 🚀";
+
+  text.textContent =
+   "Tous les objectifs journaliers de ce Focus sont atteints ! " +
+   "Partageons cette victoire avec le manager ! 🚀";
+ }
+
+ // Réaffichage immédiat du statut connu.
+
+ if (focusNotificationCache[type] === "sent") {
+
+  showSent();
+
+ } else if (sessionStorage.getItem(pendingKey) === "1") {
+
+  showPending();
+ }
+
+ // ==========================================
+ // VERIFICATION SUPABASE
+ // ==========================================
 
  async function checkStatus() {
 
   if (busy) return;
 
   const { data, error } = await db.rpc(
-   "sb_shop_notification_sent",
-   { p_shop_id: shopId }
+   "sb_focus_notification_sent",
+   {
+    p_shop_id: shopId,
+    p_focus_type: type
+   }
   );
 
   if (!box.isConnected) return;
 
   if (error) {
+
    console.error(error);
+
    button.disabled = true;
    button.textContent = "⚠️ Statut indisponible";
+
    errorEl.textContent =
     "Impossible de vérifier la notification.";
+
    return;
   }
 
@@ -1362,40 +1474,33 @@ if (collectiveNotificationStatus === "sent") {
 
   if (data === true) {
 
-   state = "sent";
-   sessionStorage.removeItem(pendingKey);
-    collectiveNotificationStatus = "sent";
-
-   button.disabled = true;
-   button.classList.remove("pending");
-   button.textContent = "✅ Manager prévenu ! 🎉";
-
-   text.textContent =
-    "🏆 Bravo l'équipe ! Votre victoire a été partagée.";
+   showSent();
 
   } else if (sessionStorage.getItem(pendingKey) === "1") {
 
-   state = "pending";
-   button.disabled = false;
-   button.classList.add("pending");
-   button.textContent = "✅ J'ai envoyé le mail !";
-
-   text.textContent =
-    "📧 Envoyez le message depuis votre messagerie, " +
-    "puis revenez confirmer ici.";
+   showPending();
 
   } else {
 
-   state = "ready";
-   button.disabled = false;
-   button.textContent =
-    "📣 Annoncer notre victoire au manager ! 🚀";
+   focusNotificationCache[type] = null;
+
+   showReady();
   }
  }
 
+ // ==========================================
+ // CLIC SUR LE BOUTON
+ // ==========================================
+
  button.addEventListener("click", async () => {
 
-  if (busy || state === "sent") return;
+  if (
+   busy ||
+   state === "sent" ||
+   state === "checking"
+  ) {
+   return;
+  }
 
   busy = true;
   button.disabled = true;
@@ -1403,11 +1508,18 @@ if (collectiveNotificationStatus === "sent") {
 
   try {
 
+   // ========================================
+   // PREPARATION DU MAIL
+   // ========================================
+
    if (state === "ready") {
 
     const { data: recipient, error } = await db.rpc(
-     "sb_prepare_shop_notification",
-     { p_shop_id: shopId }
+     "sb_prepare_focus_notification",
+     {
+      p_shop_id: shopId,
+      p_focus_type: type
+     }
     );
 
     if (error) throw error;
@@ -1415,6 +1527,7 @@ if (collectiveNotificationStatus === "sent") {
     if (!recipient) {
 
      state = "checking";
+
      errorEl.textContent =
       "Notification indisponible. Vérifiez les objectifs.";
 
@@ -1425,45 +1538,31 @@ if (collectiveNotificationStatus === "sent") {
      $("shopName").textContent.trim();
 
     const subject =
-     "🏆 MISSION ACCOMPLIE ! Focus du jour atteint à " +
+     "🏆 MISSION ACCOMPLIE ! " +
+     focusLabel + " du jour atteint à " +
      shopName + " !";
 
     const results = [];
 
-    for (const type of ["short", "quarter"]) {
+    for (const kpi of kpisByType[type]) {
 
-     const focus = focuses[type];
-
-     if (!focus) continue;
-
-     results.push(
-      type === "short"
-       ? "⚡ FOCUS COURT : " + focus.name
-       : "📊 FOCUS TRIMESTRE : " + focus.name
+     const actual = salesForKpi(
+      kpi.id,
+      focus,
+      "day"
      );
 
-     for (const kpi of kpisByType[type]) {
+     const target = kpi.daily_target;
 
-      const actual = salesForKpi(
-       kpi.id,
-       focus,
-       "day"
-      );
+     const percent = Math.round(
+      actual / target * 100
+     );
 
-      const target = kpi.daily_target;
-
-      const percent = Math.round(
-       actual / target * 100
-      );
-
-      results.push(
-       "🎯 " + kpi.name +
-       " : " + actual + "/" + target +
-       " ventes (" + percent + " %) ✅"
-      );
-     }
-
-     results.push("");
+     results.push(
+      "🎯 " + kpi.name +
+      " : " + actual + "/" + target +
+      " ventes (" + percent + " %) ✅"
+     );
     }
 
     const body = [
@@ -1472,9 +1571,13 @@ if (collectiveNotificationStatus === "sent") {
      "L'équipe de " + shopName +
      " vient de remplir sa mission du jour !",
      "",
+     focusIcon + " " + focusLabel +
+     " : " + focus.name,
+     "",
      "🏆 RÉSULTATS DU JOUR",
      "",
      ...results,
+     "",
      "💪 Une belle victoire collective !",
      "",
      "🚀 Et maintenant, pourquoi ne pas dépasser les objectifs ?",
@@ -1490,47 +1593,43 @@ if (collectiveNotificationStatus === "sent") {
 
     sessionStorage.setItem(pendingKey, "1");
 
-    state = "pending";
-    button.classList.add("pending");
-    button.textContent = "✅ J'ai envoyé le mail !";
-
-    text.textContent =
-     "📧 Envoyez le message depuis votre messagerie, " +
-     "puis revenez confirmer ici.";
+    showPending();
 
     window.location.href = mailto;
 
-   } else if (state === "pending") {
+   }
+
+   // ========================================
+   // CONFIRMATION DE L'ENVOI
+   // ========================================
+
+   else if (state === "pending") {
 
     const confirmed = window.confirm(
      "Avez-vous réellement envoyé l'e-mail " +
-     "récapitulatif au manager ?"
+     focusLabel + " au manager ?"
     );
 
     if (!confirmed) return;
 
     const { data, error } = await db.rpc(
-     "sb_confirm_shop_notification",
-     { p_shop_id: shopId }
+     "sb_confirm_focus_notification",
+     {
+      p_shop_id: shopId,
+      p_focus_type: type
+     }
     );
 
     if (error) throw error;
 
     if (data === true) {
 
-     state = "sent";
-     sessionStorage.removeItem(pendingKey);
-      collectiveNotificationStatus = "sent";
-
-     button.classList.remove("pending");
-     button.textContent = "✅ Manager prévenu ! 🎉";
-
-     text.textContent =
-      "🏆 Bravo l'équipe ! Votre victoire a été partagée.";
+     showSent();
 
     } else {
 
      state = "checking";
+
      errorEl.textContent =
       "Confirmation non enregistrée. Vérifiez le statut.";
 
@@ -1549,425 +1648,458 @@ if (collectiveNotificationStatus === "sent") {
 
    busy = false;
 
-   if (state !== "sent" && box.isConnected) {
+   if (
+    state === "ready" ||
+    state === "pending"
+   ) {
     button.disabled = false;
    }
   }
  });
 
- // Attendre que le bloc soit ajouté à la page.
+ // Attendre l'insertion du bloc dans la page.
  setTimeout(checkStatus, 0);
 
  return box;
 }
+
 // ==========================================
 // CREATION DES CARTES KPI
 // ==========================================
 
 function createKpiCard(kpi, focus, type) {
 
-  const actual = salesForKpi(
-    kpi.id,
-    focus,
-    currentPeriod
-  );
+ const actual = salesForKpi(
+  kpi.id,
+  focus,
+  currentPeriod
+ );
 
-  const target =
-    kpi.daily_target *
-    MULTIPLIERS[currentPeriod];
+ const target =
+  kpi.daily_target *
+  MULTIPLIERS[currentPeriod];
 
-  const percent = Math.round(
-    actual / target * 100
-  );
+ const percent = Math.round(
+  actual / target * 100
+ );
 
-  const card = document.createElement("div");
-  card.className = "kpi-card";
+ const card = document.createElement("div");
+ card.className = "kpi-card";
 
-  if (actual >= target) {
-    card.classList.add("goal-reached");
-  }
-
-  // NOM KPI
-
-  const title = document.createElement("div");
-  title.className = "kpi-name";
-  title.textContent = kpi.name;
-
-  // COMPTEUR
-
-  const row = document.createElement("div");
-  row.className = "kpi-counter-row";
-
-  const minus = document.createElement("button");
-  minus.type = "button";
-  minus.className = "counter-btn minus";
-  minus.textContent = "−";
-  minus.setAttribute(
-    "aria-label",
-    "Retirer une vente " + kpi.name
-  );
-
-  const score = document.createElement("div");
-  score.className = "kpi-score";
-
-  const input = document.createElement("input");
-  input.type = "number";
-  input.min = "0";
-  input.max = "100000";
-  input.step = "1";
-  input.value = actual;
-  input.setAttribute(
-    "aria-label",
-    "Modifier le compteur " + kpi.name
-  );
-
-  const small = document.createElement("span");
-  small.textContent = "/ " + target;
-
-  score.append(input, small);
-
-  const plus = document.createElement("button");
-  plus.type = "button";
-  plus.className = "counter-btn plus";
-  plus.textContent = "+";
-  plus.setAttribute(
-    "aria-label",
-    "Ajouter une vente " + kpi.name
-  );
-
-  async function handleCounterClick(delta) {
-
- if (changingScore) return;
-
- // Bloquer temporairement les boutons
- minus.disabled = true;
- plus.disabled = true;
-
- try {
-
-  await changeScore(kpi, focus, delta);
-
- } finally {
-
-  // Réactiver les boutons
-  minus.disabled = false;
-  plus.disabled = false;
-
+ if (actual >= target) {
+  card.classList.add("goal-reached");
  }
-}
 
-minus.addEventListener("click", () => {
- handleCounterClick(-1);
-});
+ // NOM KPI
 
-plus.addEventListener("click", () => {
- handleCounterClick(1);
-});
+ const title = document.createElement("div");
+ title.className = "kpi-name";
+ title.textContent = kpi.name;
 
-  row.append(minus, score, plus);
+ // COMPTEUR
 
-  // SAISIE DIRECTE
+ const row = document.createElement("div");
+ row.className = "kpi-counter-row";
 
-  input.addEventListener("focus", () => {
-    input.select();
-  });
+ const minus = document.createElement("button");
+ minus.type = "button";
+ minus.className = "counter-btn minus";
+ minus.textContent = "−";
 
-  let saving = false;
-  let cancelled = false;
+ minus.setAttribute(
+  "aria-label",
+  "Retirer une vente " + kpi.name
+ );
 
-  async function saveInput() {
+ const score = document.createElement("div");
+ score.className = "kpi-score";
 
-    if (saving || changingScore) return;
+ const input = document.createElement("input");
+ input.type = "number";
+ input.min = "0";
+ input.max = "100000";
+ input.step = "1";
+ input.value = actual;
 
-    if (cancelled) {
-      cancelled = false;
-      input.value = actual;
-      return;
-    }
+ input.setAttribute(
+  "aria-label",
+  "Modifier le compteur " + kpi.name
+ );
 
-    const raw = input.value.trim();
-    const value = Number(raw);
+ const small = document.createElement("span");
+ small.textContent = "/ " + target;
 
-    if (
-      !raw ||
-      !Number.isSafeInteger(value) ||
-      value < 0 ||
-      value > 100000
-    ) {
-      alert("Introduisez un entier entre 0 et 100000.");
-      input.value = actual;
-      return;
-    }
+ score.append(input, small);
 
-    if (value === actual) return;
+ const plus = document.createElement("button");
+ plus.type = "button";
+ plus.className = "counter-btn plus";
+ plus.textContent = "+";
 
-    saving = true;
-    input.disabled = true;
+ plus.setAttribute(
+  "aria-label",
+  "Ajouter une vente " + kpi.name
+ );
 
-    const success = await setScore(
-      kpi,
-      focus,
-      value,
-      currentPeriod
-    );
+ // Protection des boutons contre les clics rapides.
 
-    if (!success) {
-      input.value = actual;
-    }
+ async function handleCounterClick(delta) {
 
-    saving = false;
+  if (changingScore) return;
+
+  minus.disabled = true;
+  plus.disabled = true;
+
+  try {
+
+   await changeScore(kpi, focus, delta);
+
+  } finally {
+
+   minus.disabled = false;
+   plus.disabled = false;
+  }
+ }
+
+ minus.addEventListener("click", () => {
+  handleCounterClick(-1);
+ });
+
+ plus.addEventListener("click", () => {
+  handleCounterClick(1);
+ });
+
+ row.append(minus, score, plus);
+
+ // ==========================================
+ // SAISIE DIRECTE
+ // ==========================================
+
+ input.addEventListener("focus", () => {
+  input.select();
+ });
+
+ let saving = false;
+ let cancelled = false;
+
+ async function saveInput() {
+
+  if (saving || changingScore) return;
+
+  if (cancelled) {
+
+   cancelled = false;
+   input.value = actual;
+
+   return;
   }
 
-  input.addEventListener("keydown", event => {
+  const raw = input.value.trim();
+  const value = Number(raw);
 
-    if (event.key === "Enter") {
-      event.preventDefault();
-      input.blur();
-    }
+  if (
+   !raw ||
+   !Number.isSafeInteger(value) ||
+   value < 0 ||
+   value > 100000
+  ) {
 
-    if (event.key === "Escape") {
-      cancelled = true;
-      input.value = actual;
-      input.blur();
-    }
-  });
+   alert("Introduisez un entier entre 0 et 100000.");
 
-  input.addEventListener("blur", saveInput);
+   input.value = actual;
+   return;
+  }
 
-  // PROGRESSION
+  if (value === actual) return;
 
-  const progress = document.createElement("div");
-  progress.className = "progress";
+  saving = true;
+  input.disabled = true;
 
-  const fill = document.createElement("div");
-  fill.className = "progress-fill";
+  const success = await setScore(
+   kpi,
+   focus,
+   value,
+   currentPeriod
+  );
 
-  if (percent >= 100) {
-    fill.classList.add("reached");
-  } else if (percent < 50) {
-    fill.classList.add("behind");
+  if (!success) {
+   input.value = actual;
+  }
+
+  saving = false;
+ }
+
+ input.addEventListener("keydown", event => {
+
+  if (event.key === "Enter") {
+   event.preventDefault();
+   input.blur();
+  }
+
+  if (event.key === "Escape") {
+   cancelled = true;
+   input.value = actual;
+   input.blur();
+  }
+ });
+
+ input.addEventListener("blur", saveInput);
+
+ // ==========================================
+ // PROGRESSION
+ // ==========================================
+
+ const progress = document.createElement("div");
+ progress.className = "progress";
+
+ const fill = document.createElement("div");
+ fill.className = "progress-fill";
+
+ if (percent >= 100) {
+
+  fill.classList.add("reached");
+
+ } else if (percent < 50) {
+
+  fill.classList.add("behind");
+
+ } else {
+
+  fill.classList.add("ontrack");
+ }
+
+ fill.style.width =
+  Math.min(Math.max(percent, 0), 100) + "%";
+
+ progress.appendChild(fill);
+
+ const percentEl = document.createElement("div");
+ percentEl.className = "kpi-percent";
+
+ percentEl.textContent =
+  percent + "% de l'objectif";
+
+ if (percent >= 100) {
+  percentEl.classList.add("reached");
+ }
+
+ // ==========================================
+ // VENTES RESTANTES ET ENCOURAGEMENT
+ // ==========================================
+
+ const remainingEl = document.createElement("div");
+ remainingEl.className = "kpi-remaining";
+
+ if (actual === target) {
+  remainingEl.style.display = "none";
+ }
+
+ const remaining = Math.max(0, target - actual);
+ const exceeded = Math.max(0, actual - target);
+
+ if (actual > target) {
+
+  remainingEl.classList.add("reached");
+
+  remainingEl.textContent =
+   "🏆 Objectif dépassé de " + exceeded +
+   (exceeded === 1 ? " vente !" : " ventes !") +
+   " Excellent travail !";
+
+ } else if (actual === target) {
+
+  remainingEl.classList.add("reached");
+
+  remainingEl.textContent =
+   "🎉 Objectif atteint ! Bravo l'équipe !";
+
+ } else if (percent >= 80) {
+
+  remainingEl.classList.add("close");
+
+  remainingEl.textContent =
+   "🔥 Plus que " + remaining +
+   (remaining === 1 ? " vente !" : " ventes !") +
+   " Dernière ligne droite !";
+
+ } else if (percent >= 50) {
+
+  remainingEl.textContent =
+   "🚀 Encore " + remaining +
+   (remaining === 1 ? " vente !" : " ventes !") +
+   " Continuez comme ça !";
+
+ } else {
+
+  remainingEl.textContent =
+   "💪 Encore " + remaining +
+   (remaining === 1
+    ? " vente à réaliser !"
+    : " ventes à réaliser !") +
+   " On garde le cap !";
+ }
+
+ // ==========================================
+ // CELEBRATION
+ // ==========================================
+
+ const achievement = document.createElement("div");
+
+ if (actual >= target) {
+
+  achievement.className = "achievement";
+
+  achievement.textContent =
+   percent > 100
+    ? "🏆 Objectif dépassé ! " + percent + " %"
+    : "🎉 Objectif atteint ! Bravo !";
+
+  const key =
+   focus.id + ":" +
+   kpi.id + ":" +
+   currentPeriod + ":" +
+   startOfPeriod(currentPeriod);
+
+  if (!celebratedKpis.has(key)) {
+
+   celebratedKpis.add(key);
+
+   if (boardReady) {
+    achievement.classList.add("celebrate");
+   }
+  }
+
+ } else {
+
+  achievement.style.display = "none";
+ }
+
+ // ==========================================
+ // PROJECTIONS
+ // ==========================================
+
+ const showProjection =
+  currentPeriod !== "day" &&
+  (
+   type === "quarter" ||
+   currentPeriod === "week"
+  );
+
+ const projectionEl = document.createElement("div");
+ projectionEl.className = "projection";
+
+ if (showProjection) {
+
+  const projection = calculateProjection(
+   actual,
+   focus,
+   currentPeriod
+  );
+
+  if (projection) {
+
+   const projected = projection.projected;
+
+   const projectedPercent = Math.round(
+    projected / target * 100
+   );
+
+   const heading = document.createElement("div");
+   heading.className = "projection-heading";
+
+   heading.textContent =
+    "🚀 Projection fin de période";
+
+   const current = document.createElement("div");
+   current.className = "projection-current";
+
+   current.textContent = "Déjà réalisé : ";
+
+   const currentStrong = document.createElement("strong");
+
+   currentStrong.textContent =
+    actual + " / " + target;
+
+   current.appendChild(currentStrong);
+
+   const divider = document.createElement("div");
+   divider.className = "projection-divider";
+
+   const label = document.createElement("div");
+   label.className = "projection-label";
+
+   label.textContent =
+    "Si nous gardons ce rythme :";
+
+   const value = document.createElement("strong");
+   value.className = "projection-value";
+
+   value.textContent =
+    projected + " / " + target;
+
+   const status = document.createElement("div");
+   status.className = "projection-status";
+
+   if (projected >= target) {
+
+    status.classList.add("good");
+    status.textContent = "● Dans le bon rythme";
+
+   } else {
+
+    status.classList.add("bad");
+    status.textContent = "● Sous le rythme attendu";
+   }
+
+   const average = document.createElement("div");
+   average.className = "projection-detail";
+
+   average.textContent =
+    "Moyenne : " +
+    projection.average.toFixed(1) +
+    " / jour commercial";
+
+   const percentage = document.createElement("div");
+   percentage.className = "projection-percent";
+
+   percentage.textContent =
+    "Projection : " +
+    projectedPercent +
+    " % de l'objectif";
+
+   projectionEl.append(
+    heading,
+    current,
+    divider,
+    label,
+    value,
+    status,
+    average,
+    percentage
+   );
+
   } else {
-    fill.classList.add("ontrack");
+
+   projectionEl.textContent =
+    "Projection disponible après le premier jour commercial.";
   }
 
-  fill.style.width =
-    Math.min(Math.max(percent, 0), 100) + "%";
+ } else {
 
-  progress.appendChild(fill);
-
-  const percentEl = document.createElement("div");
-  percentEl.className = "kpi-percent";
-  percentEl.textContent =
-    percent + "% de l'objectif";
-
-  if (percent >= 100) {
-    percentEl.classList.add("reached");
-  }
-// ==========================================
-// VENTES RESTANTES ET ENCOURAGEMENT
-// ==========================================
-
-const remainingEl = document.createElement("div");
-remainingEl.className = "kpi-remaining";
-if (actual === target) {
- remainingEl.style.display = "none";
-}
-const remaining = Math.max(0, target - actual);
-const exceeded = Math.max(0, actual - target);
-
-if (actual > target) {
-
- remainingEl.classList.add("reached");
-
- remainingEl.textContent =
- "🏆 Objectif dépassé de " + exceeded +
- (exceeded === 1 ? " vente !" : " ventes !") +
- " Excellent travail !";
-
-} else if (actual === target) {
-
- remainingEl.classList.add("reached");
-
- remainingEl.textContent =
- "🎉 Objectif atteint ! Bravo l'équipe !";
-
-} else if (percent >= 80) {
-
- remainingEl.classList.add("close");
-
- remainingEl.textContent =
- "🔥 Plus que " + remaining +
- (remaining === 1 ? " vente !" : " ventes !") +
- " Dernière ligne droite !";
-
-} else if (percent >= 50) {
-
- remainingEl.textContent =
- "🚀 Encore " + remaining +
- (remaining === 1 ? " vente !" : " ventes !") +
- " Continuez comme ça !";
-
-} else {
-
- remainingEl.textContent =
- "💪 Encore " + remaining +
- (remaining === 1 ? " vente à réaliser !" : " ventes à réaliser !") +
- " On garde le cap !";
-}
-  // CELEBRATION
-
-  const achievement = document.createElement("div");
-
-  if (actual >= target) {
-
-    achievement.className = "achievement";
-
-    achievement.textContent =
-      percent > 100
-        ? "🏆 Objectif dépassé ! " + percent + " %"
-        : "🎉 Objectif atteint ! Bravo !";
-
-    const key =
-      focus.id + ":" +
-      kpi.id + ":" +
-      currentPeriod + ":" +
-      startOfPeriod(currentPeriod);
-
-    if (!celebratedKpis.has(key)) {
-
-      celebratedKpis.add(key);
-
-      if (boardReady) {
-        achievement.classList.add("celebrate");
-      }
-    }
-
-  } else {
-    achievement.style.display = "none";
-  }
-
-  // PROJECTION
-  //
-  // Focus Court :
-  // uniquement la vue Semaine.
-  //
-  // Focus Trimestre :
-  // Semaine, Mois et Trimestre.
-
-  const showProjection =
-    currentPeriod !== "day" &&
-    (
-      type === "quarter" ||
-      currentPeriod === "week"
-    );
-
-  const projectionEl = document.createElement("div");
-  projectionEl.className = "projection";
-
-  if (showProjection) {
-
-    const projection = calculateProjection(
-      actual,
-      focus,
-      currentPeriod
-    );
-
-    if (projection) {
-
-      const projected = projection.projected;
-
-      const projectedPercent = Math.round(
-        projected / target * 100
-      );
-
-      const heading = document.createElement("div");
-      heading.className = "projection-heading";
-      heading.textContent =
-        "🚀 Projection fin de période";
-
-      const current = document.createElement("div");
-      current.className = "projection-current";
-      current.textContent = "Déjà réalisé : ";
-
-      const currentStrong = document.createElement("strong");
-      currentStrong.textContent =
-        actual + " / " + target;
-
-      current.appendChild(currentStrong);
-
-      const divider = document.createElement("div");
-      divider.className = "projection-divider";
-
-      const label = document.createElement("div");
-      label.className = "projection-label";
-      label.textContent =
-        "Si nous gardons ce rythme :";
-
-      const value = document.createElement("strong");
-      value.className = "projection-value";
-      value.textContent =
-        projected + " / " + target;
-
-      const status = document.createElement("div");
-      status.className = "projection-status";
-
-      if (projected >= target) {
-        status.classList.add("good");
-        status.textContent = "● Dans le bon rythme";
-      } else {
-        status.classList.add("bad");
-        status.textContent = "● Sous le rythme attendu";
-      }
-
-      const average = document.createElement("div");
-      average.className = "projection-detail";
-      average.textContent =
-        "Moyenne : " +
-        projection.average.toFixed(1) +
-        " / jour commercial";
-
-      const percentage = document.createElement("div");
-      percentage.className = "projection-percent";
-      percentage.textContent =
-        "Projection : " +
-        projectedPercent +
-        " % de l'objectif";
-
-      projectionEl.append(
-        heading,
-        current,
-        divider,
-        label,
-        value,
-        status,
-        average,
-        percentage
-      );
-
-    } else {
-
-      projectionEl.textContent =
-        "Projection disponible après le premier jour commercial.";
-    }
-
-  } else {
-
-    projectionEl.style.display = "none";
-  }
+  projectionEl.style.display = "none";
+ }
 
  card.append(
- title,
- row,
- progress,
- percentEl,
- remainingEl,
- achievement,
- projectionEl
-);
+  title,
+  row,
+  progress,
+  percentEl,
+  remainingEl,
+  achievement,
+  projectionEl
+ );
 
-
-
-  return card;
+ return card;
 }
 
 // ==========================================
@@ -1976,54 +2108,88 @@ if (actual > target) {
 
 function createFocusSection(type) {
 
-  const focus = focuses[type];
+ const focus = focuses[type];
 
-  if (!focus) return null;
+ if (!focus) return null;
 
-  const section = document.createElement("section");
-  section.className = "focus-section " + type;
+ const section = document.createElement("section");
+ section.className = "focus-section " + type;
 
-  const heading = document.createElement("div");
-  heading.className = "focus-heading";
+ const heading = document.createElement("div");
+ heading.className = "focus-heading";
 
-  const title = document.createElement("h3");
+ const title = document.createElement("h3");
 
-  title.textContent =
-    type === "short"
-      ? "⚡ Focus Court"
-      : "📊 Focus Trimestre";
+ title.textContent =
+  type === "short"
+   ? "⚡ Focus Court"
+   : "📊 Focus Trimestre";
 
-  heading.appendChild(title);
+ heading.appendChild(title);
 
-  if (type === "short") {
+ if (type === "short") {
 
-    const badge = document.createElement("span");
-    badge.className = "priority-badge";
-    badge.textContent = "PRIORITÉ DU MOMENT";
+  const badge = document.createElement("span");
+  badge.className = "priority-badge";
 
-    heading.appendChild(badge);
-  }
+  badge.textContent = "PRIORITÉ DU MOMENT";
 
-  const name = document.createElement("div");
-  name.className = "focus-name";
-  name.textContent = focus.name;
+  heading.appendChild(badge);
+ }
 
-  const grid = document.createElement("div");
-  grid.className = "kpi-grid";
+ const name = document.createElement("div");
+ name.className = "focus-name";
+ name.textContent = focus.name;
 
-  kpisByType[type].forEach(kpi => {
-    grid.appendChild(
-      createKpiCard(kpi, focus, type)
-    );
+ const grid = document.createElement("div");
+ grid.className = "kpi-grid";
+
+ kpisByType[type].forEach(kpi => {
+
+  grid.appendChild(
+   createKpiCard(kpi, focus, type)
+  );
+ });
+
+ section.append(
+  heading,
+  name,
+  grid
+ );
+
+ // ==========================================
+ // NOTIFICATION INDEPENDANTE DU FOCUS
+ // ==========================================
+
+ if (
+  currentPeriod === "day" &&
+  kpisByType[type].length > 0
+ ) {
+
+  const allReached = kpisByType[type].every(kpi => {
+
+   const actual = salesForKpi(
+    kpi.id,
+    focus,
+    "day"
+   );
+
+   return (
+    kpi.daily_target > 0 &&
+    actual >= kpi.daily_target
+   );
   });
 
-  section.append(
-    heading,
-    name,
-    grid
-  );
+  if (allReached) {
 
-  return section;
+   const notification =
+    createFocusNotification(type);
+
+   section.appendChild(notification);
+  }
+ }
+
+ return section;
 }
 
 // ==========================================
@@ -2032,91 +2198,48 @@ function createFocusSection(type) {
 
 function renderBoard() {
 
-  updatePeriodLabel();
+ updatePeriodLabel();
 
-  if (changingScore) return;
+ if (changingScore) return;
 
-  const active = document.activeElement;
+ const active = document.activeElement;
 
-  if (
-    $("boardContent").contains(active) &&
-    active.matches(".kpi-score input")
-  ) {
-    reloadPending = true;
-    return;
-  }
+ if (
+  $("boardContent").contains(active) &&
+  active.matches(".kpi-score input")
+ ) {
 
-  const container = $("boardContent");
-  container.replaceChildren();
+  reloadPending = true;
+  return;
+ }
 
-  const shortSection = createFocusSection("short");
-  const quarterSection = createFocusSection("quarter");
+ const container = $("boardContent");
 
-  // Focus Court toujours en premier.
+ container.replaceChildren();
 
-  if (shortSection) {
-    container.appendChild(shortSection);
-  }
+ const shortSection = createFocusSection("short");
+ const quarterSection = createFocusSection("quarter");
 
-  if (quarterSection) {
-    container.appendChild(quarterSection);
-  }
+ // Focus Court toujours en premier.
+
+ if (shortSection) {
+  container.appendChild(shortSection);
+ }
+
+ if (quarterSection) {
+  container.appendChild(quarterSection);
+ }
 
  if (!shortSection && !quarterSection) {
 
- container.innerHTML =
- '<div class="empty">' +
- '🎯 Aucun focus actif pour ce shop.' +
- '<br>Le Manager peut en créer un.' +
- '</div>';
-}
-
-// ==========================================
-// NOTIFICATION COLLECTIVE
-// ==========================================
-
-if (currentPeriod === "day") {
-
- const activeTypes = ["short", "quarter"]
-  .filter(type => focuses[type] !== null);
-
- const hasGoals =
-  activeTypes.length > 0 &&
-  activeTypes.every(type =>
-   kpisByType[type].length > 0
-  );
-
- const allReached =
-  hasGoals &&
-  activeTypes.every(type => {
-
-   const focus = focuses[type];
-
-   return kpisByType[type].every(kpi => {
-
-    const actual = salesForKpi(
-     kpi.id,
-     focus,
-     "day"
-    );
-
-    return (
-     kpi.daily_target > 0 &&
-     actual >= kpi.daily_target
-    );
-   });
-  });
-
- if (allReached) {
-
-  const notification =
-   createCollectiveNotification();
-
-  container.appendChild(notification);
+  container.innerHTML =
+   '<div class="empty">' +
+   '🎯 Aucun focus actif pour ce shop.' +
+   '<br>Le Manager peut en créer un.' +
+   '</div>';
  }
-}
 
-boardReady = true;
+ boardReady = true;
 }
 
 // ==========================================
@@ -2125,25 +2248,31 @@ boardReady = true;
 
 document.querySelectorAll(".period").forEach(button => {
 
-  button.addEventListener("click", () => {
+ button.addEventListener("click", () => {
 
-    const active = document.activeElement;
+  const active = document.activeElement;
 
-    if (active &&
-        active.matches(".kpi-score input")) {
-      active.blur();
-    }
+  if (
+   active &&
+   active.matches(".kpi-score input")
+  ) {
+   active.blur();
+  }
 
-    if (changingScore) return;
+  if (changingScore) return;
 
-    currentPeriod = button.dataset.period;
+  currentPeriod = button.dataset.period;
 
-    document.querySelectorAll(".period").forEach(b => {
-      b.classList.toggle("active", b === button);
-    });
+  document.querySelectorAll(".period").forEach(b => {
 
-    renderBoard();
+   b.classList.toggle(
+    "active",
+    b === button
+   );
   });
+
+  renderBoard();
+ });
 });
 
 // ==========================================
@@ -2154,34 +2283,40 @@ let reloadTimer = null;
 
 function scheduleReload() {
 
-  clearTimeout(reloadTimer);
+ clearTimeout(reloadTimer);
 
-  reloadTimer = setTimeout(() => {
-    if (!changingScore) {
-      loadBoard();
-    } else {
-      reloadPending = true;
-    }
-  }, 350);
+ reloadTimer = setTimeout(() => {
+
+  if (!changingScore) {
+   loadBoard();
+  } else {
+   reloadPending = true;
+  }
+
+ }, 350);
 }
 
 db.channel("sales-board-w2-live")
-  .on("postgres_changes", {
-    event: "*",
-    schema: "public",
-    table: "sales_entries"
-  }, scheduleReload)
-  .on("postgres_changes", {
-    event: "*",
-    schema: "public",
-    table: "focuses"
-  }, scheduleReload)
-  .on("postgres_changes", {
-    event: "*",
-    schema: "public",
-    table: "focus_kpis"
-  }, scheduleReload)
-  .subscribe();
+
+ .on("postgres_changes", {
+  event: "*",
+  schema: "public",
+  table: "sales_entries"
+ }, scheduleReload)
+
+ .on("postgres_changes", {
+  event: "*",
+  schema: "public",
+  table: "focuses"
+ }, scheduleReload)
+
+ .on("postgres_changes", {
+  event: "*",
+  schema: "public",
+  table: "focus_kpis"
+ }, scheduleReload)
+
+ .subscribe();
 
 // ==========================================
 // CHANGEMENT DE JOUR
@@ -2191,13 +2326,18 @@ lastDate = todayKey();
 
 setInterval(() => {
 
-  const newDate = todayKey();
+ const newDate = todayKey();
 
-  if (newDate !== lastDate) {
-    lastDate = newDate;
-    celebratedKpis.clear();
-    loadBoard();
-  }
+ if (newDate !== lastDate) {
+
+  lastDate = newDate;
+
+  celebratedKpis.clear();
+
+  refreshNotificationCacheDate();
+
+  loadBoard();
+ }
 
 }, 30000);
 
@@ -2207,9 +2347,9 @@ setInterval(() => {
 
 document.addEventListener("visibilitychange", () => {
 
-  if (!document.hidden) {
-    loadBoard();
-  }
+ if (!document.hidden) {
+  loadBoard();
+ }
 });
 
 // ==========================================
@@ -2219,20 +2359,20 @@ document.addEventListener("visibilitychange", () => {
 updatePeriodLabel();
 
 if (
-  !Number.isInteger(shopId) ||
-  shopId < 1 ||
-  shopId > 12
+ !Number.isInteger(shopId) ||
+ shopId < 1 ||
+ shopId > 12
 ) {
 
-  $("shopName").textContent = "Shop inconnu";
+ $("shopName").textContent = "Shop inconnu";
 
-  $("boardContent").innerHTML =
-    '<div class="empty">Shop invalide.</div>';
+ $("boardContent").innerHTML =
+  '<div class="empty">Shop invalide.</div>';
 
 } else {
 
-  loadShop();
-  loadBoard();
+ loadShop();
+ loadBoard();
 }
 
 </script>
