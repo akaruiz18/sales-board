@@ -1308,7 +1308,8 @@ function createManagerNotification(kpi, focus, actual) {
 
  async function checkStatus() {
 
-  if (busy || !box.isConnected) return;
+ if (busy) return;
+
 
   const { data, error } = await db.rpc(
    "sb_notification_sent",
