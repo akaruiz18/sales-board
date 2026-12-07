@@ -1294,13 +1294,34 @@ function createKpiCard(kpi, focus, type) {
     "Ajouter une vente " + kpi.name
   );
 
-  minus.addEventListener("click", () => {
-    changeScore(kpi, focus, -1);
-  });
+  async function handleCounterClick(delta) {
 
-  plus.addEventListener("click", () => {
-    changeScore(kpi, focus, 1);
-  });
+ if (changingScore) return;
+
+ // Bloquer temporairement les boutons
+ minus.disabled = true;
+ plus.disabled = true;
+
+ try {
+
+  await changeScore(kpi, focus, delta);
+
+ } finally {
+
+  // Réactiver les boutons
+  minus.disabled = false;
+  plus.disabled = false;
+
+ }
+}
+
+minus.addEventListener("click", () => {
+ handleCounterClick(-1);
+});
+
+plus.addEventListener("click", () => {
+ handleCounterClick(1);
+});
 
   row.append(minus, score, plus);
 
