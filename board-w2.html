@@ -136,11 +136,7 @@ header p {
 
 .focus-section.short {
  border: 2px solid #e66a78;
- background: linear-gradient(
- 145deg,
- #fffafb,
- #faf7ff
- );
+ background: linear-gradient(145deg, #fffafb, #faf7ff);
  box-shadow:
  0 0 12px rgba(231, 85, 109, .13),
  0 5px 22px rgba(65, 30, 100, .06);
@@ -449,10 +445,6 @@ header p {
  font-size: 12px;
 }
 
-/* ==========================================
- NOTIFICATION FOCUS COURT
- ========================================== */
-
 .focus-section.short .manager-notification {
  background: linear-gradient(135deg, #fff0f3, #fff8fb);
  border: 1px solid #efbac3;
@@ -466,10 +458,6 @@ header p {
 .manager-notification-btn:not(:disabled):not(.pending) {
  background: linear-gradient(120deg, #b83c59, #e66a78);
 }
-
-/* ==========================================
- NOTIFICATION FOCUS TRIMESTRE
- ========================================== */
 
 .focus-section.quarter .manager-notification {
  background: linear-gradient(135deg, #f2edff, #faf8ff);
@@ -738,27 +726,17 @@ const MULTIPLIERS = {
 };
 
 // ==========================================
-// CACHE DES NOTIFICATIONS PAR FOCUS
+// CACHE DES NOTIFICATIONS PAR IDENTIFIANT
 // ==========================================
 
-const focusNotificationCache = {
- short: null,
- quarter: null
-};
+const notificationCache = new Map();
 
-let focusNotificationCacheDate = todayKey();
+function notificationKey(focus) {
+ return `${shopId}:${focus.id}:${todayKey()}`;
+}
 
-function refreshNotificationCacheDate() {
-
- const today = todayKey();
-
- if (focusNotificationCacheDate !== today) {
-
-  focusNotificationCacheDate = today;
-
-  focusNotificationCache.short = null;
-  focusNotificationCache.quarter = null;
- }
+function pendingKey(focus) {
+ return `sb-focus-pending-${notificationKey(focus)}`;
 }
 
 // ==========================================
@@ -1208,9 +1186,6 @@ async function loadBoard() {
 // SYNCHRONISATION DES VENTES
 // ==========================================
 
-// Fonction SQL sales_board_add_sales.
-// Synchronisation atomique des KPI communs.
-
 async function setScore(kpi, focus, newValue, period) {
 
  if (changingScore) return false;
@@ -1324,7 +1299,7 @@ async function changeScore(kpi, focus, delta) {
 }
 
 // ==========================================
-// NOTIFICATIONS INDEPENDANTES PAR FOCUS
+// NOTIFICATIONS PAR IDENTIFIANT DE FOCUS
 // ==========================================
 
 function createFocusNotification(type) {
@@ -1339,6 +1314,9 @@ function createFocusNotification(type) {
   ? "⚡"
   : "📊";
 
+ const key = notificationKey(focus);
+ const pending = pendingKey(focus);
+
  const box = document.createElement("div");
  box.className = "manager-notification";
 
@@ -1351,19 +1329,9 @@ function createFocusNotification(type) {
  const text = document.createElement("div");
  text.className = "manager-notification-text";
 
- text.textContent =
-  "Tous les objectifs journaliers de ce Focus sont atteints ! " +
-  "Partageons cette victoire avec le manager ! 🚀";
-
  const button = document.createElement("button");
-button.type = "button";
-button.className = "manager-notification-btn";
-button.disabled = true;
-button.textContent = "⏳ Vérification...";
-
-// Masquer le bloc tant que son statut
-// n'est pas connu.
-box.style.visibility = "hidden";
+ button.type = "button";
+ button.className = "manager-notification-btn";
 
  const errorEl = document.createElement("div");
  errorEl.className = "manager-notification-error";
@@ -1374,23 +1342,17 @@ box.style.visibility = "hidden";
  let state = "checking";
  let busy = false;
 
- refreshNotificationCacheDate();
-
- const pendingKey =
-  "sb-focus-pending-" +
-  shopId + "-" + type + "-" + todayKey();
-
  // ==========================================
- // AFFICHAGE DES ETATS
+ // ETAT MANAGER PREVENU
  // ==========================================
 
  function showSent() {
 
   state = "sent";
 
-  focusNotificationCache[type] = "sent";
+  notificationCache.set(key, "sent");
 
-  sessionStorage.removeItem(pendingKey);
+  sessionStorage.removeItem(pending);
 
   button.disabled = true;
   button.classList.remove("pending");
@@ -1402,9 +1364,15 @@ box.style.visibility = "hidden";
    "🏆 Bravo l'équipe ! Votre victoire a été partagée.";
  }
 
+ // ==========================================
+ // ETAT EN ATTENTE DE CONFIRMATION
+ // ==========================================
+
  function showPending() {
 
   state = "pending";
+
+  notificationCache.set(key, "pending");
 
   button.disabled = false;
   button.classList.add("pending");
@@ -1417,9 +1385,15 @@ box.style.visibility = "hidden";
    "puis revenez confirmer ici.";
  }
 
+ // ==========================================
+ // ETAT PRET A ENVOYER
+ // ==========================================
+
  function showReady() {
 
   state = "ready";
+
+  notificationCache.set(key, "ready");
 
   button.disabled = false;
   button.classList.remove("pending");
@@ -1432,15 +1406,48 @@ box.style.visibility = "hidden";
    "Partageons cette victoire avec le manager ! 🚀";
  }
 
- // Réaffichage immédiat du statut connu.
+ // ==========================================
+ // ETAT DE VERIFICATION
+ // ==========================================
 
- if (focusNotificationCache[type] === "sent") {
+ function showChecking() {
+
+  state = "checking";
+
+  button.disabled = true;
+  button.classList.remove("pending");
+
+  button.textContent =
+   "⏳ Vérification...";
+
+  text.textContent =
+   "Vérification de la notification...";
+ }
+
+ // ==========================================
+ // RESTAURATION IMMEDIATE DU STATUT
+ // ==========================================
+
+ const known = notificationCache.get(key);
+
+ if (known === "sent") {
 
   showSent();
 
- } else if (sessionStorage.getItem(pendingKey) === "1") {
+ } else if (
+  sessionStorage.getItem(pending) === "1" ||
+  known === "pending"
+ ) {
 
   showPending();
+
+ } else if (known === "ready") {
+
+  showReady();
+
+ } else {
+
+  showChecking();
  }
 
  // ==========================================
@@ -1449,50 +1456,56 @@ box.style.visibility = "hidden";
 
  async function checkStatus() {
 
-  if (busy) return;
+  if (busy || !box.isConnected) return;
 
-  const { data, error } = await db.rpc(
-   "sb_focus_notification_sent",
-   {
-    p_shop_id: shopId,
-    p_focus_type: type
+  try {
+
+   const { data, error } = await db.rpc(
+    "sb_instance_notification_sent",
+    {
+     p_shop_id: shopId,
+     p_focus_id: focus.id
+    }
+   );
+
+   if (!box.isConnected) return;
+
+   if (error) throw error;
+
+   errorEl.textContent = "";
+
+   if (data === true) {
+
+    showSent();
+
+   } else if (
+    sessionStorage.getItem(pending) === "1"
+   ) {
+
+    showPending();
+
+   } else {
+
+    showReady();
    }
-  );
 
-  if (!box.isConnected) return;
-
-  if (error) {
+  } catch (error) {
 
    console.error(error);
 
-   button.disabled = true;
-   button.textContent = "⚠️ Statut indisponible";
+   if (!box.isConnected) return;
 
    errorEl.textContent =
     "Impossible de vérifier la notification.";
 
-   return;
+   if (!notificationCache.has(key)) {
+
+    button.disabled = true;
+
+    button.textContent =
+     "⚠️ Statut indisponible";
+   }
   }
-
-  errorEl.textContent = "";
-
-  if (data === true) {
-
-   showSent();
-
-  } else if (sessionStorage.getItem(pendingKey) === "1") {
-
-   showPending();
-
-  } else {
-
-   focusNotificationCache[type] = null;
-
-   showReady();
-  }
-  // Afficher uniquement lorsque le statut
-// est correctement déterminé.
-box.style.visibility = "visible";
  }
 
  // ==========================================
@@ -1522,10 +1535,10 @@ box.style.visibility = "visible";
    if (state === "ready") {
 
     const { data: recipient, error } = await db.rpc(
-     "sb_prepare_focus_notification",
+     "sb_prepare_instance_notification",
      {
       p_shop_id: shopId,
-      p_focus_type: type
+      p_focus_id: focus.id
      }
     );
 
@@ -1533,11 +1546,10 @@ box.style.visibility = "visible";
 
     if (!recipient) {
 
-     state = "checking";
-
      errorEl.textContent =
       "Notification indisponible. Vérifiez les objectifs.";
 
+     showReady();
      return;
     }
 
@@ -1598,12 +1610,11 @@ box.style.visibility = "visible";
      "?subject=" + encodeURIComponent(subject) +
      "&body=" + encodeURIComponent(body);
 
-    sessionStorage.setItem(pendingKey, "1");
+    sessionStorage.setItem(pending, "1");
 
     showPending();
 
     window.location.href = mailto;
-
    }
 
    // ========================================
@@ -1620,10 +1631,10 @@ box.style.visibility = "visible";
     if (!confirmed) return;
 
     const { data, error } = await db.rpc(
-     "sb_confirm_focus_notification",
+     "sb_confirm_instance_notification",
      {
       p_shop_id: shopId,
-      p_focus_type: type
+      p_focus_id: focus.id
      }
     );
 
@@ -1634,8 +1645,6 @@ box.style.visibility = "visible";
      showSent();
 
     } else {
-
-     state = "checking";
 
      errorEl.textContent =
       "Confirmation non enregistrée. Vérifiez le statut.";
@@ -1664,8 +1673,13 @@ box.style.visibility = "visible";
   }
  });
 
- // Attendre l'insertion du bloc dans la page.
- setTimeout(checkStatus, 0);
+ // ==========================================
+ // VERIFICATION INITIALE
+ // ==========================================
+
+ if (known !== "sent") {
+  setTimeout(checkStatus, 0);
+ }
 
  return box;
 }
@@ -1748,7 +1762,7 @@ function createKpiCard(kpi, focus, type) {
   "Ajouter une vente " + kpi.name
  );
 
- // Protection des boutons contre les clics rapides.
+ // Protection contre les clics rapides
 
  async function handleCounterClick(delta) {
 
@@ -2227,7 +2241,7 @@ function renderBoard() {
  const shortSection = createFocusSection("short");
  const quarterSection = createFocusSection("quarter");
 
- // Focus Court toujours en premier.
+ // Focus Court toujours en premier
 
  if (shortSection) {
   container.appendChild(shortSection);
@@ -2341,7 +2355,7 @@ setInterval(() => {
 
   celebratedKpis.clear();
 
-  refreshNotificationCacheDate();
+  notificationCache.clear();
 
   loadBoard();
  }
