@@ -1276,20 +1276,24 @@ async function changeScore(kpi, focus, delta) {
 // NOTIFICATION MANAGER
 // ==========================================
 
-function createManagerNotification(kpi, focus, actual) {
+// ==========================================
+// NOTIFICATION COLLECTIVE MANAGER
+// ==========================================
+
+function createCollectiveNotification() {
 
  const box = document.createElement("div");
  box.className = "manager-notification";
 
  const title = document.createElement("div");
  title.className = "manager-notification-title";
- title.textContent = "🏆 MISSION ACCOMPLIE !";
+ title.textContent = "🏆 MISSION COLLECTIVE ACCOMPLIE ! 🎉";
 
  const text = document.createElement("div");
  text.className = "manager-notification-text";
  text.textContent =
- "🎉 L'objectif du jour est atteint ! " +
- "Partageons cette victoire avec le manager !";
+ "Tous les objectifs du jour sont atteints ! " +
+ "Partageons cette victoire avec le manager ! 🚀";
 
  const button = document.createElement("button");
  button.type = "button";
@@ -1306,17 +1310,19 @@ function createManagerNotification(kpi, focus, actual) {
  let state = "checking";
  let busy = false;
 
+ // Conserver une préparation en cours
+ // pendant les actualisations du tableau.
+
+ const pendingKey =
+  "sb-collective-pending-" + shopId + "-" + todayKey();
+
  async function checkStatus() {
 
- if (busy) return;
-
+  if (busy) return;
 
   const { data, error } = await db.rpc(
-   "sb_notification_sent",
-   {
-    p_shop_id: shopId,
-    p_kpi_id: kpi.id
-   }
+   "sb_shop_notification_sent",
+   { p_shop_id: shopId }
   );
 
   if (!box.isConnected) return;
@@ -1333,13 +1339,34 @@ function createManagerNotification(kpi, focus, actual) {
   errorEl.textContent = "";
 
   if (data === true) {
+
    state = "sent";
+   sessionStorage.removeItem(pendingKey);
+
    button.disabled = true;
+   button.classList.remove("pending");
    button.textContent = "✅ Manager prévenu ! 🎉";
-  } else if (state !== "pending") {
+
+   text.textContent =
+    "🏆 Bravo l'équipe ! Votre victoire a été partagée.";
+
+  } else if (sessionStorage.getItem(pendingKey) === "1") {
+
+   state = "pending";
+   button.disabled = false;
+   button.classList.add("pending");
+   button.textContent = "✅ J'ai envoyé le mail !";
+
+   text.textContent =
+    "📧 Envoyez le message depuis votre messagerie, " +
+    "puis revenez confirmer ici.";
+
+  } else {
+
    state = "ready";
    button.disabled = false;
-   button.textContent = "📣 Prévenir le manager ! 🚀";
+   button.textContent =
+    "📣 Annoncer notre victoire au manager ! 🚀";
   }
  }
 
@@ -1356,50 +1383,78 @@ function createManagerNotification(kpi, focus, actual) {
    if (state === "ready") {
 
     const { data: recipient, error } = await db.rpc(
-     "sb_prepare_notification",
-     {
-      p_shop_id: shopId,
-      p_kpi_id: kpi.id
-     }
+     "sb_prepare_shop_notification",
+     { p_shop_id: shopId }
     );
 
     if (error) throw error;
 
     if (!recipient) {
-     state = "ready";
-     await checkStatus();
+
+     state = "checking";
+     errorEl.textContent =
+      "Notification indisponible. Vérifiez les objectifs.";
+
      return;
     }
 
     const shopName =
      $("shopName").textContent.trim();
 
-    const target = kpi.daily_target;
-
-    const percent = Math.round(
-     actual / target * 100
-    );
-
     const subject =
      "🏆 MISSION ACCOMPLIE ! Focus du jour atteint à " +
      shopName + " !";
 
+    const results = [];
+
+    for (const type of ["short", "quarter"]) {
+
+     const focus = focuses[type];
+
+     if (!focus) continue;
+
+     results.push(
+      type === "short"
+       ? "⚡ FOCUS COURT : " + focus.name
+       : "📊 FOCUS TRIMESTRE : " + focus.name
+     );
+
+     for (const kpi of kpisByType[type]) {
+
+      const actual = salesForKpi(
+       kpi.id,
+       focus,
+       "day"
+      );
+
+      const target = kpi.daily_target;
+
+      const percent = Math.round(
+       actual / target * 100
+      );
+
+      results.push(
+       "🎯 " + kpi.name +
+       " : " + actual + "/" + target +
+       " ventes (" + percent + " %) ✅"
+      );
+     }
+
+     results.push("");
+    }
+
     const body = [
-     "🎉 BOOM ! OBJECTIF ATTEINT !",
+     "🎉 BOOM ! OBJECTIFS ATTEINTS !",
      "",
      "L'équipe de " + shopName +
      " vient de remplir sa mission du jour !",
      "",
-     "🎯 KPI : " + kpi.name,
+     "🏆 RÉSULTATS DU JOUR",
      "",
-     "✅ Objectif : " + target + " ventes",
-     "",
-     "🏆 Réalisé : " + actual +
-     " ventes (" + percent + " %)",
-     "",
+     ...results,
      "💪 Une belle victoire collective !",
      "",
-     "🚀 Et maintenant, pourquoi ne pas dépasser l'objectif ?",
+     "🚀 Et maintenant, pourquoi ne pas dépasser les objectifs ?",
      "",
      "📊 Consulter les résultats :",
      window.location.href
@@ -1410,33 +1465,30 @@ function createManagerNotification(kpi, focus, actual) {
      "?subject=" + encodeURIComponent(subject) +
      "&body=" + encodeURIComponent(body);
 
-    // Ouverture de la messagerie par défaut
-    window.location.href = mailto;
+    sessionStorage.setItem(pendingKey, "1");
 
     state = "pending";
     button.classList.add("pending");
-    button.disabled = false;
     button.textContent = "✅ J'ai envoyé le mail !";
 
     text.textContent =
      "📧 Envoyez le message depuis votre messagerie, " +
      "puis revenez confirmer ici.";
 
+    window.location.href = mailto;
+
    } else if (state === "pending") {
 
     const confirmed = window.confirm(
      "Avez-vous réellement envoyé l'e-mail " +
-     "au manager ?"
+     "récapitulatif au manager ?"
     );
 
     if (!confirmed) return;
 
     const { data, error } = await db.rpc(
-     "sb_confirm_notification",
-     {
-      p_shop_id: shopId,
-      p_kpi_id: kpi.id
-     }
+     "sb_confirm_shop_notification",
+     { p_shop_id: shopId }
     );
 
     if (error) throw error;
@@ -1444,6 +1496,8 @@ function createManagerNotification(kpi, focus, actual) {
     if (data === true) {
 
      state = "sent";
+     sessionStorage.removeItem(pendingKey);
+
      button.classList.remove("pending");
      button.textContent = "✅ Manager prévenu ! 🎉";
 
@@ -1453,8 +1507,10 @@ function createManagerNotification(kpi, focus, actual) {
     } else {
 
      state = "checking";
-     await checkStatus();
+     errorEl.textContent =
+      "Confirmation non enregistrée. Vérifiez le statut.";
 
+     setTimeout(checkStatus, 0);
     }
    }
 
@@ -1475,8 +1531,8 @@ function createManagerNotification(kpi, focus, actual) {
   }
  });
 
- // Vérification initiale du statut
- checkStatus();
+ // Attendre que le bloc soit ajouté à la page.
+ setTimeout(checkStatus, 0);
 
  return box;
 }
@@ -1885,21 +1941,7 @@ if (actual > target) {
  projectionEl
 );
 
-// Notification uniquement pour les objectifs journaliers atteints
-if (
- currentPeriod === "day" &&
- kpi.daily_target > 0 &&
- actual >= kpi.daily_target
-) {
 
- const notification = createManagerNotification(
-  kpi,
-  focus,
-  actual
- );
-
- card.appendChild(notification);
-}
 
   return card;
 }
@@ -1996,16 +2038,61 @@ function renderBoard() {
     container.appendChild(quarterSection);
   }
 
-  if (!shortSection && !quarterSection) {
+ if (!shortSection && !quarterSection) {
 
-    container.innerHTML =
-      '<div class="empty">' +
-      '🎯 Aucun focus actif pour ce shop.' +
-      '<br>Le Manager peut en créer un.' +
-      '</div>';
-  }
+ container.innerHTML =
+ '<div class="empty">' +
+ '🎯 Aucun focus actif pour ce shop.' +
+ '<br>Le Manager peut en créer un.' +
+ '</div>';
+}
 
-  boardReady = true;
+// ==========================================
+// NOTIFICATION COLLECTIVE
+// ==========================================
+
+if (currentPeriod === "day") {
+
+ const activeTypes = ["short", "quarter"]
+  .filter(type => focuses[type] !== null);
+
+ const hasGoals =
+  activeTypes.length > 0 &&
+  activeTypes.every(type =>
+   kpisByType[type].length > 0
+  );
+
+ const allReached =
+  hasGoals &&
+  activeTypes.every(type => {
+
+   const focus = focuses[type];
+
+   return kpisByType[type].every(kpi => {
+
+    const actual = salesForKpi(
+     kpi.id,
+     focus,
+     "day"
+    );
+
+    return (
+     kpi.daily_target > 0 &&
+     actual >= kpi.daily_target
+    );
+   });
+  });
+
+ if (allReached) {
+
+  const notification =
+   createCollectiveNotification();
+
+  container.appendChild(notification);
+ }
+}
+
+boardReady = true;
 }
 
 // ==========================================
