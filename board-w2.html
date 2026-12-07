@@ -392,6 +392,60 @@ header p {
  background: #e7f8ef;
  color: #15794e;
 }
+  /* ==========================================
+ NOTIFICATION MANAGER
+ ========================================== */
+
+.manager-notification {
+ margin-top: 15px;
+ padding: 16px;
+ border-radius: 14px;
+ background: linear-gradient(135deg, #f0fff5, #f2edff);
+ border: 1px solid #a9dfc4;
+ text-align: center;
+}
+
+.manager-notification-title {
+ font-size: 15px;
+ font-weight: bold;
+ color: #16825d;
+ margin-bottom: 8px;
+}
+
+.manager-notification-text {
+ font-size: 13px;
+ color: #51476a;
+ margin-bottom: 12px;
+ line-height: 1.5;
+}
+
+.manager-notification-btn {
+ width: 100%;
+ border: none;
+ border-radius: 10px;
+ background: linear-gradient(120deg, #4423a0, #7548d8);
+ color: white;
+ padding: 13px 10px;
+ font-size: 14px;
+ font-weight: bold;
+ cursor: pointer;
+}
+
+.manager-notification-btn:disabled {
+ background: #16825d;
+ cursor: default;
+ opacity: 1;
+}
+
+.manager-notification-btn.pending {
+ background: #a85b0c;
+}
+
+.manager-notification-error {
+ margin-top: 9px;
+ color: #a3354b;
+ font-size: 12px;
+}
 /* ==========================================
    PROJECTIONS
    ========================================== */
@@ -1218,7 +1272,213 @@ async function changeScore(kpi, focus, delta) {
     currentPeriod
   );
 }
+// ==========================================
+// NOTIFICATION MANAGER
+// ==========================================
 
+function createManagerNotification(kpi, focus, actual) {
+
+ const box = document.createElement("div");
+ box.className = "manager-notification";
+
+ const title = document.createElement("div");
+ title.className = "manager-notification-title";
+ title.textContent = "🏆 MISSION ACCOMPLIE !";
+
+ const text = document.createElement("div");
+ text.className = "manager-notification-text";
+ text.textContent =
+ "🎉 L'objectif du jour est atteint ! " +
+ "Partageons cette victoire avec le manager !";
+
+ const button = document.createElement("button");
+ button.type = "button";
+ button.className = "manager-notification-btn";
+ button.disabled = true;
+ button.textContent = "⏳ Vérification...";
+
+ const errorEl = document.createElement("div");
+ errorEl.className = "manager-notification-error";
+ errorEl.setAttribute("role", "status");
+
+ box.append(title, text, button, errorEl);
+
+ let state = "checking";
+ let busy = false;
+
+ async function checkStatus() {
+
+  if (busy || !box.isConnected) return;
+
+  const { data, error } = await db.rpc(
+   "sb_notification_sent",
+   {
+    p_shop_id: shopId,
+    p_kpi_id: kpi.id
+   }
+  );
+
+  if (!box.isConnected) return;
+
+  if (error) {
+   console.error(error);
+   button.disabled = true;
+   button.textContent = "⚠️ Statut indisponible";
+   errorEl.textContent =
+    "Impossible de vérifier la notification.";
+   return;
+  }
+
+  errorEl.textContent = "";
+
+  if (data === true) {
+   state = "sent";
+   button.disabled = true;
+   button.textContent = "✅ Manager prévenu ! 🎉";
+  } else if (state !== "pending") {
+   state = "ready";
+   button.disabled = false;
+   button.textContent = "📣 Prévenir le manager ! 🚀";
+  }
+ }
+
+ button.addEventListener("click", async () => {
+
+  if (busy || state === "sent") return;
+
+  busy = true;
+  button.disabled = true;
+  errorEl.textContent = "";
+
+  try {
+
+   if (state === "ready") {
+
+    const { data: recipient, error } = await db.rpc(
+     "sb_prepare_notification",
+     {
+      p_shop_id: shopId,
+      p_kpi_id: kpi.id
+     }
+    );
+
+    if (error) throw error;
+
+    if (!recipient) {
+     state = "ready";
+     await checkStatus();
+     return;
+    }
+
+    const shopName =
+     $("shopName").textContent.trim();
+
+    const target = kpi.daily_target;
+
+    const percent = Math.round(
+     actual / target * 100
+    );
+
+    const subject =
+     "🏆 MISSION ACCOMPLIE ! Focus du jour atteint à " +
+     shopName + " !";
+
+    const body = [
+     "🎉 BOOM ! OBJECTIF ATTEINT !",
+     "",
+     "L'équipe de " + shopName +
+     " vient de remplir sa mission du jour !",
+     "",
+     "🎯 KPI : " + kpi.name,
+     "",
+     "✅ Objectif : " + target + " ventes",
+     "",
+     "🏆 Réalisé : " + actual +
+     " ventes (" + percent + " %)",
+     "",
+     "💪 Une belle victoire collective !",
+     "",
+     "🚀 Et maintenant, pourquoi ne pas dépasser l'objectif ?",
+     "",
+     "📊 Consulter les résultats :",
+     window.location.href
+    ].join("\n");
+
+    const mailto =
+     "mailto:" + encodeURIComponent(recipient) +
+     "?subject=" + encodeURIComponent(subject) +
+     "&body=" + encodeURIComponent(body);
+
+    // Ouverture de la messagerie par défaut
+    window.location.href = mailto;
+
+    state = "pending";
+    button.classList.add("pending");
+    button.disabled = false;
+    button.textContent = "✅ J'ai envoyé le mail !";
+
+    text.textContent =
+     "📧 Envoyez le message depuis votre messagerie, " +
+     "puis revenez confirmer ici.";
+
+   } else if (state === "pending") {
+
+    const confirmed = window.confirm(
+     "Avez-vous réellement envoyé l'e-mail " +
+     "au manager ?"
+    );
+
+    if (!confirmed) return;
+
+    const { data, error } = await db.rpc(
+     "sb_confirm_notification",
+     {
+      p_shop_id: shopId,
+      p_kpi_id: kpi.id
+     }
+    );
+
+    if (error) throw error;
+
+    if (data === true) {
+
+     state = "sent";
+     button.classList.remove("pending");
+     button.textContent = "✅ Manager prévenu ! 🎉";
+
+     text.textContent =
+      "🏆 Bravo l'équipe ! Votre victoire a été partagée.";
+
+    } else {
+
+     state = "checking";
+     await checkStatus();
+
+    }
+   }
+
+  } catch (error) {
+
+   console.error(error);
+
+   errorEl.textContent =
+    "Une erreur est survenue. Réessayez.";
+
+  } finally {
+
+   busy = false;
+
+   if (state !== "sent" && box.isConnected) {
+    button.disabled = false;
+   }
+  }
+ });
+
+ // Vérification initiale du statut
+ checkStatus();
+
+ return box;
+}
 // ==========================================
 // CREATION DES CARTES KPI
 // ==========================================
@@ -1614,7 +1874,7 @@ if (actual > target) {
     projectionEl.style.display = "none";
   }
 
-  card.append(
+ card.append(
  title,
  row,
  progress,
@@ -1623,6 +1883,22 @@ if (actual > target) {
  achievement,
  projectionEl
 );
+
+// Notification uniquement pour les objectifs journaliers atteints
+if (
+ currentPeriod === "day" &&
+ kpi.daily_target > 0 &&
+ actual >= kpi.daily_target
+) {
+
+ const notification = createManagerNotification(
+  kpi,
+  focus,
+  actual
+ );
+
+ card.appendChild(notification);
+}
 
   return card;
 }
