@@ -367,7 +367,31 @@ header p {
     transform: scale(1);
   }
 }
+/* ==========================================
+ VENTES RESTANTES
+ ========================================== */
 
+.kpi-remaining {
+ margin-top: 12px;
+ padding: 11px 12px;
+ border-radius: 10px;
+ background: #f2effa;
+ color: #4423a0;
+ font-size: 13px;
+ font-weight: bold;
+ text-align: center;
+ line-height: 1.5;
+}
+
+.kpi-remaining.close {
+ background: #fff0dc;
+ color: #a85b0c;
+}
+
+.kpi-remaining.reached {
+ background: #e7f8ef;
+ color: #15794e;
+}
 /* ==========================================
    PROJECTIONS
    ========================================== */
@@ -1377,7 +1401,55 @@ function createKpiCard(kpi, focus, type) {
   if (percent >= 100) {
     percentEl.classList.add("reached");
   }
+// ==========================================
+// VENTES RESTANTES ET ENCOURAGEMENT
+// ==========================================
 
+const remainingEl = document.createElement("div");
+remainingEl.className = "kpi-remaining";
+
+const remaining = Math.max(0, target - actual);
+const exceeded = Math.max(0, actual - target);
+
+if (actual > target) {
+
+ remainingEl.classList.add("reached");
+
+ remainingEl.textContent =
+ "🏆 Objectif dépassé de " + exceeded +
+ (exceeded === 1 ? " vente !" : " ventes !") +
+ " Excellent travail !";
+
+} else if (actual === target) {
+
+ remainingEl.classList.add("reached");
+
+ remainingEl.textContent =
+ "🎉 Objectif atteint ! Bravo l'équipe !";
+
+} else if (percent >= 80) {
+
+ remainingEl.classList.add("close");
+
+ remainingEl.textContent =
+ "🔥 Plus que " + remaining +
+ (remaining === 1 ? " vente !" : " ventes !") +
+ " Dernière ligne droite !";
+
+} else if (percent >= 50) {
+
+ remainingEl.textContent =
+ "🚀 Encore " + remaining +
+ (remaining === 1 ? " vente !" : " ventes !") +
+ " Continuez comme ça !";
+
+} else {
+
+ remainingEl.textContent =
+ "💪 Encore " + remaining +
+ (remaining === 1 ? " vente à réaliser !" : " ventes à réaliser !") +
+ " On garde le cap !";
+}
   // CELEBRATION
 
   const achievement = document.createElement("div");
@@ -1520,13 +1592,14 @@ function createKpiCard(kpi, focus, type) {
   }
 
   card.append(
-    title,
-    row,
-    progress,
-    percentEl,
-    achievement,
-    projectionEl
-  );
+ title,
+ row,
+ progress,
+ percentEl,
+ remainingEl,
+ achievement,
+ projectionEl
+);
 
   return card;
 }
