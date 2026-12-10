@@ -2399,5 +2399,455 @@ if (
 }
 
 </script>
+ <script>
+"use strict";
+
+// ==========================================
+// SALES BOARD - CLOTURE QUOTIDIENNE
+// ==========================================
+
+(() => {
+
+  const box = document.createElement("section");
+  box.id = "dailyClosingBox";
+  box.hidden = true;
+
+  box.innerHTML = `
+    <button
+      id="dailyClosingButton"
+      type="button"
+      disabled
+    ></button>
+
+    <div
+      id="dailyClosingInfo"
+      role="status"
+      aria-live="polite"
+    ></div>
+  `;
+
+  document.getElementById("periodLabel")
+    .insertAdjacentElement("afterend", box);
+
+  const button =
+    document.getElementById("dailyClosingButton");
+
+  const info =
+    document.getElementById("dailyClosingInfo");
+
+  const style = document.createElement("style");
+
+  style.textContent = `
+    #dailyClosingBox {
+      margin: -10px 0 25px;
+      text-align: center;
+    }
+
+    #dailyClosingBox[hidden] {
+      display: none;
+    }
+
+    #dailyClosingButton {
+      width: 100%;
+      padding: 17px;
+      border: none;
+      border-radius: 13px;
+      font-size: 15px;
+      font-weight: bold;
+      line-height: 1.5;
+      cursor: pointer;
+      background: linear-gradient(
+        120deg, #4423a0, #7548d8
+      );
+      color: white;
+      box-shadow: 0 6px 22px rgba(68,35,160,.2);
+    }
+
+    #dailyClosingButton:disabled {
+      cursor: default;
+    }
+
+    #dailyClosingButton.locked {
+      background: #e7e3ee;
+      color: #777087;
+      box-shadow: none;
+    }
+
+    #dailyClosingButton.ready {
+      background: linear-gradient(
+        120deg, #4423a0, #8559df
+      );
+      box-shadow: 0 7px 25px rgba(68,35,160,.28);
+    }
+
+    #dailyClosingButton.pending {
+      background: #a85b0c;
+    }
+
+    #dailyClosingButton.sent {
+      background: #16825d;
+      box-shadow: none;
+    }
+
+    #dailyClosingInfo {
+      margin-top: 9px;
+      font-size: 12px;
+      color: #777087;
+      line-height: 1.5;
+    }
+
+    #dailyClosingButton:focus-visible {
+      outline: 3px solid #a782f0;
+      outline-offset: 3px;
+    }
+  `;
+
+  document.head.appendChild(style);
+
+  let state = "locked";
+  let busy = false;
+  let statusDate = "";
+  let sent = false;
+  let statusChecking = false;
+
+  function belgianTime() {
+    const parts = new Intl.DateTimeFormat(
+      "en-GB",
+      {
+        timeZone: "Europe/Brussels",
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit",
+        hourCycle: "h23"
+      }
+    ).formatToParts(new Date());
+
+    const values = {};
+
+    parts.forEach(part => {
+      values[part.type] = part.value;
+    });
+
+    return (
+      Number(values.hour) * 3600 +
+      Number(values.minute) * 60 +
+      Number(values.second)
+    );
+  }
+
+  function pendingKey() {
+    return "sb-daily-closing-pending-" +
+      shopId + "-" + todayKey();
+  }
+
+  function activeFocusTypes() {
+    return ["short", "quarter"].filter(type =>
+      focuses[type] &&
+      kpisByType[type].length > 0
+    );
+  }
+
+  function setState(nextState, text) {
+    state = nextState;
+
+    button.className = nextState;
+
+    button.disabled =
+      nextState === "locked" ||
+      nextState === "sent" ||
+      nextState === "checking" ||
+      busy;
+
+    button.textContent = text;
+  }
+
+  async function checkSentStatus() {
+    if (statusChecking) return;
+
+    statusChecking = true;
+
+    try {
+      const { data, error } = await db.rpc(
+        "sb_daily_report_status",
+        { p_shop_id: shopId }
+      );
+
+      if (error) throw error;
+
+      sent = data === true;
+      statusDate = todayKey();
+
+    } catch (error) {
+      console.error("Clôture :", error);
+
+      statusDate = "";
+      info.textContent =
+        "Impossible de vérifier la clôture.";
+
+    } finally {
+      statusChecking = false;
+    }
+  }
+
+  async function updateClosing() {
+    if (!Number.isInteger(shopId) ||
+        shopId < 1 || shopId > 12) return;
+
+    const types = activeFocusTypes();
+
+    if (!types.length) {
+      box.hidden = true;
+      return;
+    }
+
+    box.hidden = false;
+
+    const seconds = belgianTime();
+    const unlock = 18 * 3600;
+
+    if (statusDate !== todayKey()) {
+      sent = false;
+      statusDate = "";
+
+      await checkSentStatus();
+    }
+
+    if (!statusDate) {
+      setState(
+        "checking",
+        "⏳ Vérification de la clôture..."
+      );
+      return;
+    }
+
+    if (sent) {
+      setState(
+        "sent",
+        "✅ Rapport de clôture envoyé"
+      );
+
+      info.textContent =
+        "La clôture du jour a été confirmée.";
+      return;
+    }
+
+    if (seconds < unlock) {
+      const remaining = unlock - seconds;
+
+      const hours = Math.floor(remaining / 3600);
+      const minutes = Math.ceil(
+        (remaining % 3600) / 60
+      );
+
+      setState(
+        "locked",
+        "🔒 Clôture de journée · " +
+        "Disponible en fin de journée"
+      );
+
+      info.textContent =
+        "⏳ Disponible dans " +
+        hours + "h " +
+        String(minutes).padStart(2, "0") +
+        "min";
+
+      return;
+    }
+
+    if (sessionStorage.getItem(pendingKey()) === "1") {
+      setState(
+        "pending",
+        "✅ J'ai envoyé le mail !"
+      );
+
+      info.textContent =
+        "Confirmez l'envoi après avoir envoyé " +
+        "le rapport depuis votre messagerie.";
+
+      return;
+    }
+
+    setState(
+      "ready",
+      "📧 Journée terminée ? " +
+      "Envoyez votre rapport au Manager"
+    );
+
+    info.textContent =
+      "Envoyez votre rapport dès que votre " +
+      "journée de travail est terminée.";
+  }
+
+  function buildReport() {
+    const shopName =
+      document.getElementById("shopName")
+        .textContent.trim();
+
+    const date = new Intl.DateTimeFormat(
+      "fr-BE",
+      {
+        timeZone: "Europe/Brussels",
+        day: "numeric",
+        month: "long",
+        year: "numeric"
+      }
+    ).format(new Date());
+
+    const lines = [
+      "RAPPORT DE CLÔTURE DE JOURNÉE",
+      "",
+      "Shop : " + shopName,
+      "Date : " + date,
+      "",
+      "RÉSULTATS DU JOUR",
+      ""
+    ];
+
+    for (const type of activeFocusTypes()) {
+      const focus = focuses[type];
+
+      lines.push(
+        type === "short"
+          ? "⚡ FOCUS COURT"
+          : "📊 FOCUS TRIMESTRE"
+      );
+
+      lines.push(focus.name);
+      lines.push("");
+
+      for (const kpi of kpisByType[type]) {
+        const actual = salesForKpi(
+          kpi.id,
+          focus,
+          "day"
+        );
+
+        const target = kpi.daily_target;
+
+        const percent = target > 0
+          ? Math.round(actual / target * 100)
+          : 0;
+
+        lines.push(
+          "• " + kpi.name +
+          " : " + actual + "/" + target +
+          " (" + percent + " %)"
+        );
+      }
+
+      lines.push("");
+    }
+
+    lines.push(
+      "Consulter Sales Board :",
+      window.location.href
+    );
+
+    return {
+      subject:
+        "Clôture de journée - " +
+        shopName + " - " + date,
+      body: lines.join("\n")
+    };
+  }
+
+  button.addEventListener("click", async () => {
+    if (busy || sent || belgianTime() < 18 * 3600) {
+      return;
+    }
+
+    if (!activeFocusTypes().length) return;
+
+    busy = true;
+    button.disabled = true;
+
+    try {
+      if (state === "ready") {
+        const { data: recipient, error } =
+          await db.rpc(
+            "sb_prepare_daily_report",
+            { p_shop_id: shopId }
+          );
+
+        if (error) throw error;
+
+        if (!recipient) {
+          info.textContent =
+            "Rapport indisponible. " +
+            "Vérifiez l'heure et la configuration.";
+          return;
+        }
+
+        const report = buildReport();
+
+        const mailto =
+          "mailto:" +
+          encodeURIComponent(recipient) +
+          "?subject=" +
+          encodeURIComponent(report.subject) +
+          "&body=" +
+          encodeURIComponent(report.body);
+
+        sessionStorage.setItem(pendingKey(), "1");
+
+        window.location.href = mailto;
+      }
+
+      else if (state === "pending") {
+        const confirmed = window.confirm(
+          "Avez-vous réellement envoyé " +
+          "le rapport de clôture au Manager ?"
+        );
+
+        if (!confirmed) return;
+
+        const { data, error } = await db.rpc(
+          "sb_confirm_daily_report",
+          { p_shop_id: shopId }
+        );
+
+        if (error) throw error;
+
+        if (data !== true) {
+          throw new Error(
+            "Confirmation non enregistrée."
+          );
+        }
+
+        sent = true;
+        statusDate = todayKey();
+
+        sessionStorage.removeItem(pendingKey());
+      }
+
+    } catch (error) {
+      console.error(error);
+
+      info.textContent =
+        "Une erreur est survenue. Réessayez.";
+
+    } finally {
+      busy = false;
+      await updateClosing();
+    }
+  });
+
+  // Vérification initiale et changement d'heure.
+  updateClosing();
+
+  setInterval(updateClosing, 10000);
+
+  document.addEventListener(
+    "visibilitychange",
+    () => {
+      if (!document.hidden) {
+        statusDate = "";
+        updateClosing();
+      }
+    }
+  );
+
+})();
+</script>
 </body>
 </html>
