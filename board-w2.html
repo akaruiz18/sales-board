@@ -2598,10 +2598,23 @@ if (
 
     const types = activeFocusTypes();
 
-    if (!types.length) {
-      box.hidden = true;
-      return;
-    }
+   if (!types.length) {
+
+  if (!boardReady) {
+    box.hidden = false;
+
+    setState(
+      "checking",
+      "⏳ Vérification de la clôture de journée..."
+    );
+
+    info.textContent = "";
+    return;
+  }
+
+  box.hidden = true;
+  return;
+}
 
     box.hidden = false;
 
