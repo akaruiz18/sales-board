@@ -2408,16 +2408,19 @@ if (
 
 (() => {
 
-  const box = document.createElement("section");
+    const box = document.createElement("section");
   box.id = "dailyClosingBox";
-  box.hidden = true;
+  box.hidden = false;
 
-  box.innerHTML = `
+    box.innerHTML = `
     <button
       id="dailyClosingButton"
       type="button"
+      class="locked"
       disabled
-    ></button>
+    >
+      ⏳ Vérification de la clôture de journée...
+    </button>
 
     <div
       id="dailyClosingInfo"
