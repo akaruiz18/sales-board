@@ -175,7 +175,16 @@
       { name: "Wavre", id: 11 },
       { name: "Flying", id: 12 }
     ];
+shops.sort((a, b) => {
 
+ if (a.name === "Flying") return 1;
+ if (b.name === "Flying") return -1;
+
+ return a.name.localeCompare(b.name, "fr", {
+  sensitivity: "base"
+ });
+
+});
     const container = document.getElementById("shops");
 
     shops.forEach(shop => {
