@@ -1,190 +1,403 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Sales Board | Wallonie 2</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Sales Board | Sélection du district</title>
+
 <link rel="icon" type="image/png" sizes="32x32" href="favicon.png">
-  <style>
-    * {
-      box-sizing: border-box;
-    }
 
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background: #f5f3fb;
-      color: #25213a;
-    }
+<style>
+* {
+    box-sizing: border-box;
+}
 
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f5f3fb;
+    color: #25213a;
+}
+
+/* NAVIGATION */
+
+.top-navigation {
+    padding: 15px 20px;
+}
+
+.salesbox-button {
+    display: inline-block;
+    padding: 11px 18px;
+    background: #4423a0;
+    color: white;
+    border-radius: 10px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.salesbox-button:hover {
+    background: #32138c;
+}
+
+/* HEADER */
+
+header {
+    background: linear-gradient(120deg, #32138c, #7548d8);
+    color: white;
+    text-align: center;
+    padding: 48px 20px;
+}
+
+header h1 {
+    font-size: 38px;
+    margin: 0 0 10px;
+    letter-spacing: 2px;
+}
+
+header p {
+    font-size: 16px;
+    opacity: 0.9;
+    margin: 0;
+}
+
+/* CONTENU */
+
+.container {
+    max-width: 1100px;
+    margin: 35px auto;
+    padding: 0 20px;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 32px;
+}
+
+.section-title h2 {
+    font-size: 26px;
+    color: #32138c;
+    margin-bottom: 10px;
+}
+
+.section-title p {
+    color: #777087;
+    line-height: 1.6;
+}
+
+/* DISTRICTS */
+
+.districts {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.district {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 195px;
+    padding: 25px 15px;
+
+    background: white;
+    border: 1px solid #eae5f5;
+    border-radius: 18px;
+
+    text-align: center;
+    text-decoration: none;
+    color: inherit;
+
+    box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+
+    transition:
+        transform 0.2s,
+        box-shadow 0.2s,
+        border-color 0.2s;
+}
+
+.district-icon {
+    font-size: 38px;
+    margin-bottom: 17px;
+}
+
+.district-name {
+    font-size: 19px;
+    font-weight: bold;
+    color: #32138c;
+    margin-bottom: 15px;
+}
+
+.district-status {
+    font-size: 12px;
+    font-weight: bold;
+    padding: 8px 13px;
+    border-radius: 20px;
+}
+
+/* WALLONIE 2 DISPONIBLE */
+
+.district.available {
+    background: #f5f0ff;
+    border: 2px solid #bba4f1;
+    cursor: pointer;
+}
+
+.district.available:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(70,30,150,0.15);
+    border-color: #7548d8;
+}
+
+.available .district-status {
+    background: #dcf5e6;
+    color: #17824a;
+}
+
+/* DISTRICTS À VENIR */
+
+.district.soon {
+    opacity: 0.65;
+    cursor: default;
+}
+
+.soon .district-status {
+    background: #eeeaf3;
+    color: #82798e;
+}
+
+/* ACCESSIBILITÉ */
+
+.district:focus-visible,
+.salesbox-button:focus-visible {
+    outline: 3px solid #7548d8;
+    outline-offset: 4px;
+}
+
+/* INFORMATION */
+
+.info {
+    margin-top: 30px;
+    padding: 22px;
+    background: #eee8fb;
+    border-radius: 15px;
+    text-align: center;
+    color: #66577f;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+    color: #999;
+    padding: 35px 15px;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* TABLETTE */
+
+@media (max-width: 950px) {
+    .districts {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* SMARTPHONE */
+
+@media (max-width: 650px) {
     header {
-      background: linear-gradient(120deg, #32138c, #7548d8);
-      color: white;
-      text-align: center;
-      padding: 48px 20px;
+        padding: 40px 15px;
     }
 
     header h1 {
-      font-size: 38px;
-      margin: 0 0 10px;
-      letter-spacing: 2px;
-    }
-
-    header p {
-      font-size: 16px;
-      opacity: 0.9;
-      margin: 0;
+        font-size: 28px;
     }
 
     .container {
-      max-width: 1050px;
-      margin: 35px auto;
-      padding: 0 20px;
+        padding: 0 15px;
     }
 
-    .section-title {
-      text-align: center;
-      margin-bottom: 28px;
+    .districts {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
     }
 
-    .section-title h2 {
-      font-size: 24px;
-      margin-bottom: 8px;
+    .district {
+        min-height: 165px;
+        padding: 20px 10px;
     }
 
-    .section-title p {
-      color: #777;
+    .district-icon {
+        font-size: 30px;
     }
 
-    .shops {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-      gap: 18px;
+    .district-name {
+        font-size: 16px;
     }
 
-    .shop {
-      background: white;
-      border-radius: 16px;
-      padding: 28px 20px;
-      text-align: center;
-      text-decoration: none;
-      color: #32138c;
-      box-shadow: 0 4px 16px rgba(0,0,0,0.06);
-      border: 1px solid #eae5f5;
-      transition: 0.2s;
+    .district-status {
+        font-size: 11px;
     }
+}
 
-    .shop:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 8px 25px rgba(70,30,150,0.15);
-      border-color: #7548d8;
+@media (max-width: 360px) {
+    .districts {
+        grid-template-columns: 1fr;
     }
+}
 
-    .shop-icon {
-      font-size: 34px;
-      margin-bottom: 14px;
+@media (prefers-reduced-motion: reduce) {
+    .district {
+        transition: none;
     }
-
-    .shop-name {
-      font-size: 17px;
-      font-weight: bold;
-    }
-
-    .shop-arrow {
-      margin-top: 14px;
-      font-size: 22px;
-      color: #8758e8;
-    }
-
-    footer {
-      text-align: center;
-      color: #999;
-      padding: 35px 15px;
-      font-size: 13px;
-    }
-  </style>
+}
+</style>
 </head>
 
 <body>
-  <a href="https://akaruiz18.github.io/sales-box/"
-   style="
-     display: inline-block;
-     margin: 15px 20px;
-     padding: 11px 18px;
-     background: #4423a0;
-     color: white;
-     border-radius: 10px;
-     text-decoration: none;
-     font-family: Arial, sans-serif;
-     font-size: 13px;
-     font-weight: bold;
-   ">
-  Retour à Sales Box 📦
-</a>
 
-  <header>
+<!-- RETOUR SALES BOX -->
+
+<div class="top-navigation">
+    <a
+        class="salesbox-button"
+        href="https://akaruiz18.github.io/sales-box/"
+    >
+        📦 Retour à Sales Box
+    </a>
+</div>
+
+<!-- HEADER -->
+
+<header>
     <h1>🎯 SALES BOARD 🎯</h1>
     <p>Every Sale Counts.</p>
-  </header>
+</header>
 
-  <main class="container">
+<main class="container">
 
     <div class="section-title">
-      <h2>Wallonie 2</h2>
-      <p>Sélectionnez votre shop pour suivre vos objectifs.</p>
+        <h2>Sélectionnez votre district</h2>
+        <p>
+            Accédez aux objectifs commerciaux
+            et aux performances de votre shop.
+        </p>
     </div>
 
-    <div class="shops" id="shops"></div>
+    <div class="districts">
 
-  </main>
+        <!-- WALLONIE 1 -->
 
-  <footer>
-    Sales Board • Wallonie 2
-  <br>
-  <span style="font-size: 11px; color: #8b849b;">
-    Designed &amp; Developed by Jordi Meda
-  </span>
-  </footer>
+        <div class="district soon">
+            <div class="district-icon">🏪</div>
+            <div class="district-name">Wallonie 1</div>
+            <div class="district-status">
+                Bientôt disponible
+            </div>
+        </div>
 
-  <script>
-    const shops = [
-      { name: "Charleroi Rive Gauche", id: 1 },
-      { name: "Arlon", id: 2 },
-      { name: "Bastogne", id: 3 },
-      { name: "Châtelineau", id: 4 },
-      { name: "Corbais", id: 5 },
-      { name: "Dinant", id: 6 },
-      { name: "Louvain-la-Neuve", id: 7 },
-      { name: "Marche-en-Famenne", id: 8 },
-      { name: "Namur", id: 9 },
-      { name: "BelleFleur", id: 10 },
-      { name: "Wavre", id: 11 },
-      { name: "Flying", id: 12 }
-    ];
+        <!-- WALLONIE 2 -->
 
-    const container = document.getElementById("shops");
+        <a
+            class="district available"
+            href="shops-w2.html"
+            aria-label="Accéder à Wallonie 2"
+        >
+            <div class="district-icon">🏪</div>
+            <div class="district-name">Wallonie 2</div>
+            <div class="district-status">
+                ✅ Disponible
+            </div>
+        </a>
 
-    shops.forEach(shop => {
-      const link = document.createElement("a");
-      link.className = "shop";
-      link.href = "board-w2.html?shop=" + shop.id;
+        <!-- WALLONIE 3 -->
 
-      const icon = document.createElement("div");
-      icon.className = "shop-icon";
-      icon.textContent = shop.name === "Flying" ? "✈️" : "🏬";
+        <div class="district soon">
+            <div class="district-icon">🏪</div>
+            <div class="district-name">Wallonie 3</div>
+            <div class="district-status">
+                Bientôt disponible
+            </div>
+        </div>
 
-      const name = document.createElement("div");
-      name.className = "shop-name";
-      name.textContent = shop.name;
+        <!-- VLAANDEREN 1 -->
 
-      const arrow = document.createElement("div");
-      arrow.className = "shop-arrow";
-      arrow.textContent = "→";
+        <div class="district soon">
+            <div class="district-icon">🏪</div>
+            <div class="district-name">Vlaanderen 1</div>
+            <div class="district-status">
+                Bientôt disponible
+            </div>
+        </div>
 
-      link.append(icon, name, arrow);
-      container.appendChild(link);
-    });
-  </script>
+        <!-- VLAANDEREN 2 -->
+
+        <div class="district soon">
+            <div class="district-icon">🏪</div>
+            <div class="district-name">Vlaanderen 2</div>
+            <div class="district-status">
+                Bientôt disponible
+            </div>
+        </div>
+
+        <!-- VLAANDEREN 3 -->
+
+        <div class="district soon">
+            <div class="district-icon">🏪</div>
+            <div class="district-name">Vlaanderen 3</div>
+            <div class="district-status">
+                Bientôt disponible
+            </div>
+        </div>
+
+        <!-- VLAANDEREN 4 -->
+
+        <div class="district soon">
+            <div class="district-icon">🏪</div>
+            <div class="district-name">Vlaanderen 4</div>
+            <div class="district-status">
+                Bientôt disponible
+            </div>
+        </div>
+
+        <!-- BRUXELLES -->
+
+        <div class="district soon">
+            <div class="district-icon">🏙️</div>
+            <div class="district-name">Bruxelles</div>
+            <div class="district-status">
+                Bientôt disponible
+            </div>
+        </div>
+
+    </div>
+
+    <!-- INFORMATION -->
+
+    <div class="info">
+        🚀 Sales Board poursuit son développement !
+        <br><br>
+        <strong>Wallonie 2 est actuellement disponible.</strong>
+        <br>
+        Les autres districts seront ajoutés progressivement.
+    </div>
+
+</main>
+
+<footer>
+    Sales Board • Every Sale Counts.
+    <br>
+    <span style="font-size:11px;color:#8b849b;">
+        Designed &amp; Developed by Jordi Meda
+    </span>
+</footer>
 
 </body>
 </html>
