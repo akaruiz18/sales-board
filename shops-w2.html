@@ -210,6 +210,19 @@ footer {
   transition: none;
  }
 }
+ /* NAVIGATION - ESPACEMENT UNIFORME */
+
+.nav-buttons {
+ display:flex;
+ align-items:center;
+ gap:20px;
+ flex-wrap:wrap;
+ padding:15px 20px;
+}
+
+.nav-buttons a {
+ margin:0 !important;
+}
 </style>
 </head>
 
@@ -217,10 +230,17 @@ footer {
 
 <!-- NAVIGATION -->
 
-<a href="https://akaruiz18.github.io/sales-box/"
-style="
+<div style="
+ display:flex;
+ align-items:center;
+ gap:20px;
+ flex-wrap:wrap;
+ padding:15px 20px;
+">
+
+ <a href="https://akaruiz18.github.io/sales-box/"
+ style="
  display:inline-block;
- margin:15px 20px;
  padding:11px 18px;
  background:#4423a0;
  color:white;
@@ -229,14 +249,13 @@ style="
  font-family:Arial,sans-serif;
  font-size:13px;
  font-weight:bold;
-">
+ ">
  Retour à Sales Box 📦
-</a>
+ </a>
 
-<a href="index.html"
-style="
+ <a href="index.html"
+ style="
  display:inline-block;
- margin:15px 20px;
  padding:11px 18px;
  background:#ece5fc;
  color:#5325b5;
@@ -245,9 +264,11 @@ style="
  font-family:Arial,sans-serif;
  font-size:13px;
  font-weight:bold;
-">
+ ">
  ← Retour aux districts
-</a>
+ </a>
+
+</div>
 
 <!-- HEADER -->
 
