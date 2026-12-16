@@ -1,213 +1,547 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Sales Board | Wallonie 2</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Sales Board | Wallonie 2</title>
 <link rel="icon" type="image/png" sizes="32x32" href="favicon.png">
-  <style>
-    * {
-      box-sizing: border-box;
-    }
 
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background: #f5f3fb;
-      color: #25213a;
-    }
+<style>
+* {
+ box-sizing: border-box;
+}
 
-    header {
-      background: linear-gradient(120deg, #32138c, #7548d8);
-      color: white;
-      text-align: center;
-      padding: 48px 20px;
-    }
+body {
+ margin: 0;
+ font-family: Arial, sans-serif;
+ background: #f5f3fb;
+ color: #25213a;
+}
 
-    header h1 {
-      font-size: 38px;
-      margin: 0 0 10px;
-      letter-spacing: 2px;
-    }
+/* HEADER */
 
-    header p {
-      font-size: 16px;
-      opacity: 0.9;
-      margin: 0;
-    }
+header {
+ background: linear-gradient(120deg, #32138c, #7548d8);
+ color: white;
+ text-align: center;
+ padding: 48px 20px;
+}
 
-    .container {
-      max-width: 1050px;
-      margin: 35px auto;
-      padding: 0 20px;
-    }
+header h1 {
+ font-size: 38px;
+ margin: 0 0 10px;
+ letter-spacing: 2px;
+}
 
-    .section-title {
-      text-align: center;
-      margin-bottom: 28px;
-    }
+header p {
+ font-size: 16px;
+ opacity: 0.9;
+ margin: 0;
+}
 
-    .section-title h2 {
-      font-size: 24px;
-      margin-bottom: 8px;
-    }
+/* CONTENU */
 
-    .section-title p {
-      color: #777;
-    }
+.container {
+ max-width: 1050px;
+ margin: 35px auto;
+ padding: 0 20px;
+}
 
-    .shops {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-      gap: 18px;
-    }
+.section-title {
+ text-align: center;
+ margin-bottom: 28px;
+}
 
-    .shop {
-      background: white;
-      border-radius: 16px;
-      padding: 28px 20px;
-      text-align: center;
-      text-decoration: none;
-      color: #32138c;
-      box-shadow: 0 4px 16px rgba(0,0,0,0.06);
-      border: 1px solid #eae5f5;
-      transition: 0.2s;
-    }
+.section-title h2 {
+ font-size: 24px;
+ margin-bottom: 8px;
+}
 
-    .shop:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 8px 25px rgba(70,30,150,0.15);
-      border-color: #7548d8;
-    }
+.section-title p {
+ color: #777;
+}
 
-    .shop-icon {
-      font-size: 34px;
-      margin-bottom: 14px;
-    }
+.favorite-help {
+ color: #91899b;
+ font-size: 12px;
+ margin-top: 12px;
+}
 
-    .shop-name {
-      font-size: 17px;
-      font-weight: bold;
-    }
+/* SHOPS */
 
-    .shop-arrow {
-      margin-top: 14px;
-      font-size: 22px;
-      color: #8758e8;
-    }
+.shops {
+ display: grid;
+ grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+ gap: 18px;
+}
 
-    footer {
-      text-align: center;
-      color: #999;
-      padding: 35px 15px;
-      font-size: 13px;
-    }
-  </style>
+.shop-card {
+ position: relative;
+ background: white;
+ border-radius: 16px;
+ border: 2px solid #eae5f5;
+ box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+ transition:
+  transform 0.2s,
+  box-shadow 0.2s,
+  border-color 0.2s;
+}
+
+.shop-card:hover {
+ transform: translateY(-5px);
+ box-shadow: 0 8px 25px rgba(70,30,150,0.15);
+ border-color: #7548d8;
+}
+
+.shop {
+ display: block;
+ padding: 28px 20px;
+ text-align: center;
+ text-decoration: none;
+ color: #32138c;
+ border-radius: 14px;
+}
+
+.shop-icon {
+ font-size: 34px;
+ margin-bottom: 14px;
+}
+
+.shop-name {
+ font-size: 17px;
+ font-weight: bold;
+}
+
+.shop-arrow {
+ margin-top: 14px;
+ font-size: 22px;
+ color: #8758e8;
+}
+
+/* FAVORIS */
+
+.shop-card.favorite {
+ border-color: #e5ad24;
+ background: #fffdf5;
+ box-shadow: 0 4px 16px rgba(229,173,36,0.13);
+}
+
+.shop-card.favorite:hover {
+ border-color: #d49c12;
+ box-shadow: 0 8px 25px rgba(229,173,36,0.20);
+}
+
+.favorite-button {
+ position: absolute;
+ top: 9px;
+ right: 10px;
+ z-index: 2;
+ display: flex;
+ align-items: center;
+ justify-content: center;
+ width: 34px;
+ height: 34px;
+ border: none;
+ border-radius: 8px;
+ background: transparent;
+ color: #b8b0bf;
+ font-size: 27px;
+ cursor: pointer;
+ transition:
+  transform 0.15s,
+  color 0.15s;
+}
+
+.favorite-button:hover {
+ transform: scale(1.15);
+ color: #e5ad24;
+}
+
+.favorite-button[aria-pressed="true"] {
+ color: #e5ad24;
+}
+
+.favorite-button:focus-visible,
+.shop:focus-visible {
+ outline: 3px solid #7548d8;
+ outline-offset: 3px;
+}
+
+/* FOOTER */
+
+footer {
+ text-align: center;
+ color: #999;
+ padding: 35px 15px;
+ font-size: 13px;
+}
+
+/* MOBILE */
+
+@media (max-width: 650px) {
+
+ header {
+  padding: 38px 20px;
+ }
+
+ header h1 {
+  font-size: 29px;
+ }
+
+ .container {
+  margin-top: 28px;
+ }
+
+ .shops {
+  grid-template-columns: 1fr;
+  gap: 13px;
+ }
+
+ .shop {
+  padding: 23px 20px;
+ }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+ .shop-card,
+ .favorite-button {
+  transition: none;
+ }
+}
+</style>
 </head>
 
 <body>
-  <a href="https://akaruiz18.github.io/sales-box/"
-   style="
-     display: inline-block;
-     margin: 15px 20px;
-     padding: 11px 18px;
-     background: #4423a0;
-     color: white;
-     border-radius: 10px;
-     text-decoration: none;
-     font-family: Arial, sans-serif;
-     font-size: 13px;
-     font-weight: bold;
-   ">
-  Retour à Sales Box 📦
+
+<!-- NAVIGATION -->
+
+<a href="https://akaruiz18.github.io/sales-box/"
+style="
+ display:inline-block;
+ margin:15px 20px;
+ padding:11px 18px;
+ background:#4423a0;
+ color:white;
+ border-radius:10px;
+ text-decoration:none;
+ font-family:Arial,sans-serif;
+ font-size:13px;
+ font-weight:bold;
+">
+ Retour à Sales Box 📦
 </a>
+
 <a href="index.html"
-   style="
-   display:inline-block;
-   margin:15px 20px;
-   padding:11px 18px;
-   background:#ece5fc;
-   color:#5325b5;
-   border-radius:10px;
-   text-decoration:none;
-   font-family:Arial,sans-serif;
-   font-size:13px;
-   font-weight:bold;
-   ">
-   ← Retour aux districts
+style="
+ display:inline-block;
+ margin:15px 20px;
+ padding:11px 18px;
+ background:#ece5fc;
+ color:#5325b5;
+ border-radius:10px;
+ text-decoration:none;
+ font-family:Arial,sans-serif;
+ font-size:13px;
+ font-weight:bold;
+">
+ ← Retour aux districts
 </a>
-  <header>
-    <h1>🎯 SALES BOARD 🎯</h1>
-    <p>Every Sale Counts.</p>
-  </header>
 
-  <main class="container">
+<!-- HEADER -->
 
-    <div class="section-title">
-      <h2>Wallonie 2</h2>
-      <p>Sélectionnez votre shop pour suivre vos objectifs.</p>
-    </div>
+<header>
+ <h1>🎯 SALES BOARD 🎯</h1>
+ <p>Every Sale Counts.</p>
+</header>
 
-    <div class="shops" id="shops"></div>
+<!-- CONTENU -->
 
-  </main>
+<main class="container">
 
-  <footer>
-    Sales Board • Wallonie 2
-  <br>
-  <span style="font-size: 11px; color: #8b849b;">
-    Designed &amp; Developed by Jordi Meda
-  </span>
-  </footer>
+ <div class="section-title">
 
-  <script>
-    const shops = [
-      { name: "Charleroi Rive Gauche", id: 1 },
-      { name: "Arlon", id: 2 },
-      { name: "Bastogne", id: 3 },
-      { name: "Châtelineau", id: 4 },
-      { name: "Corbais", id: 5 },
-      { name: "Dinant", id: 6 },
-      { name: "Louvain-la-Neuve", id: 7 },
-      { name: "Marche-en-Famenne", id: 8 },
-      { name: "Namur", id: 9 },
-      { name: "BelleFleur", id: 10 },
-      { name: "Wavre", id: 11 },
-      { name: "Flying", id: 12 }
-    ];
-shops.sort((a, b) => {
+  <h2>Wallonie 2</h2>
 
- if (a.name === "Flying") return 1;
- if (b.name === "Flying") return -1;
+  <p>
+   Sélectionnez votre shop pour suivre vos objectifs.
+  </p>
 
- return a.name.localeCompare(b.name, "fr", {
-  sensitivity: "base"
+  <div class="favorite-help">
+   ☆ Clique sur une étoile pour ajouter un shop à tes favoris.
+  </div>
+
+ </div>
+
+ <div class="shops" id="shops"></div>
+
+</main>
+
+<!-- FOOTER -->
+
+<footer>
+ Sales Board • Wallonie 2
+ <br>
+ <span style="font-size:11px;color:#8b849b;">
+  Designed &amp; Developed by Jordi Meda
+ </span>
+</footer>
+
+<script>
+"use strict";
+
+// ==========================================
+// SHOPS WALLONIE 2
+// ==========================================
+
+const shops = [
+ { name: "Charleroi Rive Gauche", id: 1 },
+ { name: "Arlon", id: 2 },
+ { name: "Bastogne", id: 3 },
+ { name: "Châtelineau", id: 4 },
+ { name: "Corbais", id: 5 },
+ { name: "Dinant", id: 6 },
+ { name: "Louvain-la-Neuve", id: 7 },
+ { name: "Marche-en-Famenne", id: 8 },
+ { name: "Namur", id: 9 },
+ { name: "BelleFleur", id: 10 },
+ { name: "Wavre", id: 11 },
+ { name: "Flying", id: 12 }
+];
+
+// ==========================================
+// FAVORIS
+// ==========================================
+
+const FAVORITES_KEY = "sales_board_w2_favorites";
+
+let favorites = [];
+
+function loadFavorites() {
+
+ try {
+
+  const saved = JSON.parse(
+   localStorage.getItem(FAVORITES_KEY) || "[]"
+  );
+
+  if (Array.isArray(saved)) {
+
+   favorites = saved.filter(id =>
+    shops.some(shop => shop.id === id)
+   );
+
+  }
+
+ } catch (error) {
+
+  favorites = [];
+
+  console.warn(
+   "Impossible de charger les favoris :",
+   error
+  );
+
+ }
+
+}
+
+function saveFavorites() {
+
+ try {
+
+  localStorage.setItem(
+   FAVORITES_KEY,
+   JSON.stringify(favorites)
+  );
+
+ } catch (error) {
+
+  console.warn(
+   "Impossible de mémoriser les favoris :",
+   error
+  );
+
+ }
+
+}
+
+// ==========================================
+// TRI DES SHOPS
+// ==========================================
+
+function sortShops() {
+
+ return [...shops].sort((a, b) => {
+
+  const favoriteA = favorites.includes(a.id);
+  const favoriteB = favorites.includes(b.id);
+
+  // Favoris en premier.
+
+  if (favoriteA && !favoriteB) return -1;
+  if (!favoriteA && favoriteB) return 1;
+
+  // Flying à la fin de son groupe.
+
+  if (a.name === "Flying") return 1;
+  if (b.name === "Flying") return -1;
+
+  // Ordre alphabétique.
+
+  return a.name.localeCompare(b.name, "fr", {
+   sensitivity: "base"
+  });
+
  });
 
-});
-    const container = document.getElementById("shops");
+}
 
-    shops.forEach(shop => {
-      const link = document.createElement("a");
-      link.className = "shop";
-      link.href = "board-w2.html?shop=" + shop.id;
+// ==========================================
+// AJOUT / RETRAIT FAVORI
+// ==========================================
 
-      const icon = document.createElement("div");
-      icon.className = "shop-icon";
-      icon.textContent = shop.name === "Flying" ? "✈️" : "🏬";
+function toggleFavorite(shopId) {
 
-      const name = document.createElement("div");
-      name.className = "shop-name";
-      name.textContent = shop.name;
+ if (favorites.includes(shopId)) {
 
-      const arrow = document.createElement("div");
-      arrow.className = "shop-arrow";
-      arrow.textContent = "→";
+  favorites = favorites.filter(
+   id => id !== shopId
+  );
 
-      link.append(icon, name, arrow);
-      container.appendChild(link);
-    });
-  </script>
+ } else {
+
+  favorites.push(shopId);
+
+ }
+
+ saveFavorites();
+
+ renderShops();
+
+}
+
+// ==========================================
+// AFFICHAGE DES SHOPS
+// ==========================================
+
+function renderShops() {
+
+ const container =
+  document.getElementById("shops");
+
+ if (!container) return;
+
+ container.replaceChildren();
+
+ const sortedShops = sortShops();
+
+ sortedShops.forEach(shop => {
+
+  const isFavorite =
+   favorites.includes(shop.id);
+
+  // Carte extérieure.
+
+  const card = document.createElement("div");
+
+  card.className = "shop-card";
+
+  if (isFavorite) {
+   card.classList.add("favorite");
+  }
+
+  // Lien vers le Sales Board du shop.
+
+  const link = document.createElement("a");
+
+  link.className = "shop";
+
+  link.href =
+   "board-w2.html?shop=" + shop.id;
+
+  // Icône.
+
+  const icon = document.createElement("div");
+
+  icon.className = "shop-icon";
+
+  icon.textContent =
+   shop.name === "Flying" ? "✈️" : "🏬";
+
+  // Nom du shop.
+
+  const name = document.createElement("div");
+
+  name.className = "shop-name";
+
+  name.textContent = shop.name;
+
+  // Flèche.
+
+  const arrow = document.createElement("div");
+
+  arrow.className = "shop-arrow";
+
+  arrow.textContent = "→";
+
+  link.append(icon, name, arrow);
+
+  // Bouton favori indépendant du lien.
+
+  const favoriteButton =
+   document.createElement("button");
+
+  favoriteButton.type = "button";
+
+  favoriteButton.className =
+   "favorite-button";
+
+  favoriteButton.textContent =
+   isFavorite ? "★" : "☆";
+
+  favoriteButton.setAttribute(
+   "aria-pressed",
+   String(isFavorite)
+  );
+
+  favoriteButton.setAttribute(
+   "aria-label",
+   isFavorite
+    ? "Retirer " + shop.name + " des favoris"
+    : "Ajouter " + shop.name + " aux favoris"
+  );
+
+  favoriteButton.title =
+   isFavorite
+    ? "Retirer des favoris"
+    : "Ajouter aux favoris";
+
+  favoriteButton.addEventListener(
+   "click",
+   () => toggleFavorite(shop.id)
+  );
+
+  // Assemblage de la carte.
+
+  card.append(link, favoriteButton);
+
+  container.appendChild(card);
+
+ });
+
+}
+
+// ==========================================
+// INITIALISATION
+// ==========================================
+
+loadFavorites();
+
+renderShops();
+
+</script>
 
 </body>
 </html>
